@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Fixed
+- Fixed `pk-radio` centring its control on a label that wraps or includes a description, and shrinking the control when the label is long. The control now sits beside the label's first line.
+
 ## 2.2.2 - 2026-11-19
 
 ### Added
