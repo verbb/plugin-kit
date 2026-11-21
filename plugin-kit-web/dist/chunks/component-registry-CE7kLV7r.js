@@ -8,6 +8,7 @@ var COMPONENT_MODULE_PATHS = {
 	"pk-state-panel": "components/state-panel/state-panel.js",
 	"pk-spinner": "components/spinner/spinner.js",
 	"pk-icon": "components/icon/icon.js",
+	"pk-browser-frame": "components/browser-frame/browser-frame.js",
 	"pk-button": "components/button/button.js",
 	"pk-checkbox": "components/checkbox/checkbox.js",
 	"pk-checkbox-select": "components/checkbox-select/checkbox-select.js",
@@ -78,6 +79,7 @@ var LOADER_COMPONENT_ENTRIES = {
 	"components/state-panel/state-panel": "src/components/state-panel/pk-state-panel.ts",
 	"components/spinner/spinner": "src/components/spinner/pk-spinner.ts",
 	"components/icon/icon": "src/components/icon/pk-icon-loader.ts",
+	"components/browser-frame/browser-frame": "src/components/browser-frame/pk-browser-frame.ts",
 	"components/button/button": "src/components/button/pk-button.ts",
 	"components/checkbox/checkbox": "src/components/checkbox/pk-checkbox.ts",
 	"components/checkbox-select/checkbox-select": "src/components/checkbox-select/pk-checkbox-select.ts",
@@ -158,4 +160,4 @@ var BUNDLER_TAG_IMPORT_PATHS = Object.fromEntries(Object.keys(BUNDLER_COMPONENT_
 //#endregion
 export { COMPONENT_MODULE_PATHS as n, BUNDLER_TAG_IMPORT_PATHS as t };
 
-//# sourceMappingURL=component-registry-2AzJzAys.js.map
+//# sourceMappingURL=component-registry-CE7kLV7r.js.map

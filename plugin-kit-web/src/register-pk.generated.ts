@@ -15,6 +15,11 @@ export async function registerPkBarChart(): Promise<void> {
     await import('./components/chart/pk-bar-chart.js');
 }
 
+/** Register `pk-browser-frame` only (async side-effect import). */
+export async function registerPkBrowserFrame(): Promise<void> {
+    await import('./components/browser-frame/pk-browser-frame.js');
+}
+
 /** Register `pk-button` only (async side-effect import). */
 export async function registerPkButton(): Promise<void> {
     await import('./components/button/pk-button.js');

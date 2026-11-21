@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Added
+- Added `BrowserFrame`, a facade over the new `pk-browser-frame`.
+
 ## 2.2.2 - 2026-11-19
 
 ### Added

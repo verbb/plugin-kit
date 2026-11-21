@@ -4,6 +4,8 @@ export declare function registerPkAlert(): Promise<void>;
 export declare function registerPkAutocomplete(): Promise<void>;
 /** Register `pk-bar-chart` only (async side-effect import). */
 export declare function registerPkBarChart(): Promise<void>;
+/** Register `pk-browser-frame` only (async side-effect import). */
+export declare function registerPkBrowserFrame(): Promise<void>;
 /** Register `pk-button` only (async side-effect import). */
 export declare function registerPkButton(): Promise<void>;
 /** Register `pk-button-group` only (async side-effect import). */

@@ -119,6 +119,7 @@ const reactAppItems = [
 const reactComponentItems = [
     { text: 'Alert', link: '/react/components/alert' },
     { text: 'Autocomplete', link: '/react/components/autocomplete' },
+    { text: 'Browser Frame', link: '/react/components/browser-frame' },
     { text: 'Button', link: '/react/components/button' },
     { text: 'Button Group', link: '/react/components/button-group' },
     { text: 'Calendar', link: '/react/components/calendar' },
@@ -175,6 +176,7 @@ const vueComponentItems = reactComponentItems
 const webComponentItems = [
     { text: 'Alert', link: '/web/components/alert' },
     { text: 'Autocomplete', link: '/web/components/autocomplete' },
+    { text: 'Browser Frame', link: '/web/components/browser-frame' },
     { text: 'Button', link: '/web/components/button' },
     { text: 'Button Group', link: '/web/components/button-group' },
     { text: 'Calendar', link: '/web/components/calendar' },

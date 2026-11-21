@@ -3,6 +3,7 @@ import '@verbb/plugin-kit-icons/all.js';
 
 import { PkAlert } from './components/alert/pk-alert.js';
 import { PkStatePanel } from './components/state-panel/pk-state-panel.js';
+import { PkBrowserFrame } from './components/browser-frame/pk-browser-frame.js';
 import { PkButton } from './components/button/pk-button.js';
 import { PkButtonGroup } from './components/button-group/pk-button-group.js';
 import { PkButtonGroupSeparator } from './components/button-group/pk-button-group-separator.js';
@@ -59,6 +60,7 @@ import { PkTooltip } from './components/tooltip/pk-tooltip.js';
 
 export * from './components/alert/index.js';
 export * from './components/state-panel/index.js';
+export * from './components/browser-frame/index.js';
 export * from './components/button/index.js';
 export * from './components/button-group/index.js';
 export * from './components/checkbox/index.js';
@@ -93,6 +95,7 @@ export * from './components/tiptap/index.js';
 
 export {
     PkAlert,
+    PkBrowserFrame,
     PkStatePanel,
     PkButton,
     PkButtonGroup,
@@ -152,6 +155,7 @@ const COMPONENTS: [string, CustomElementConstructor][] = [
     ['pk-state-panel', PkStatePanel],
     ['pk-spinner', PkSpinner],
     ['pk-icon', PkIcon],
+    ['pk-browser-frame', PkBrowserFrame],
     ['pk-button', PkButton],
     ['pk-checkbox', PkCheckbox],
     ['pk-checkbox-select', PkCheckboxSelect],

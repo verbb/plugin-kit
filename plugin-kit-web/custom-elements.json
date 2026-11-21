@@ -3539,6 +3539,570 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/browser-frame/pk-browser-frame.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A browser window around a preview: an address bar with window dots, and either slotted\ncontent or a page loaded from `src`. Optional device buttons narrow the preview to tablet\nor phone width.",
+          "name": "PkBrowserFrame",
+          "cssProperties": [
+            {
+              "description": "Height of the iframe. Slotted content sizes itself.",
+              "name": "--pk-browser-frame-height"
+            },
+            {
+              "description": "Preview width for the tablet device.",
+              "name": "--pk-browser-frame-tablet-width"
+            },
+            {
+              "description": "Preview width for the phone device.",
+              "name": "--pk-browser-frame-phone-width"
+            },
+            {
+              "description": "Address bar background.",
+              "name": "--pk-browser-frame-bar-background"
+            },
+            {
+              "description": "Preview background.",
+              "name": "--pk-browser-frame-background"
+            },
+            {
+              "description": "Window corner radius.",
+              "name": "--pk-browser-frame-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "Window container.",
+              "name": "base"
+            },
+            {
+              "description": "The address bar.",
+              "name": "bar"
+            },
+            {
+              "description": "The three window dots.",
+              "name": "dots"
+            },
+            {
+              "description": "The address text or link.",
+              "name": "address"
+            },
+            {
+              "description": "The device buttons.",
+              "name": "devices"
+            },
+            {
+              "description": "The Refresh button and slotted actions.",
+              "name": "actions"
+            },
+            {
+              "description": "The loading line under the bar.",
+              "name": "progress"
+            },
+            {
+              "description": "Area around the preview, visible at tablet and phone widths.",
+              "name": "viewport"
+            },
+            {
+              "description": "The preview itself.",
+              "name": "content"
+            },
+            {
+              "description": "The iframe, when `src` is set.",
+              "name": "frame"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Preview content, used when `src` is empty.",
+              "name": ""
+            },
+            {
+              "description": "Extra buttons at the end of the address bar. Use `pk-button` with `variant=\"transparent\"`, which takes the bar's button styling.",
+              "name": "actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "hasSlotController",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, 'actions')"
+            },
+            {
+              "kind": "field",
+              "name": "url",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Address shown in the bar.",
+              "attribute": "url"
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Makes the address a link that opens in a new tab.",
+              "attribute": "href"
+            },
+            {
+              "kind": "field",
+              "name": "dots",
+              "type": {
+                "text": "PkBrowserFrameDots"
+              },
+              "default": "'neutral'",
+              "description": "`neutral` grey dots, `color` red, amber and green dots, or `none`.",
+              "attribute": "dots",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "src",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Page to load in an iframe instead of the slotted content.",
+              "attribute": "src"
+            },
+            {
+              "kind": "field",
+              "name": "frameTitle",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name for the iframe. Defaults to the address.",
+              "attribute": "frame-title"
+            },
+            {
+              "kind": "field",
+              "name": "sandbox",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Iframe sandbox tokens. Leave unset for none.",
+              "attribute": "sandbox"
+            },
+            {
+              "kind": "field",
+              "name": "devices",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows the desktop, tablet and phone buttons in the bar.",
+              "attribute": "devices",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "device",
+              "type": {
+                "text": "PkBrowserFrameDevice"
+              },
+              "default": "'desktop'",
+              "description": "Width the preview is shown at.",
+              "attribute": "device",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "refreshable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows a Refresh button in the bar. It reloads a page from `src` and fires `pk-refresh`.",
+              "attribute": "refreshable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows the loading line. Set automatically while a page from `src` loads.",
+              "attribute": "loading",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "desktopLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Desktop'",
+              "attribute": "desktop-label"
+            },
+            {
+              "kind": "field",
+              "name": "tabletLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Tablet'",
+              "attribute": "tablet-label"
+            },
+            {
+              "kind": "field",
+              "name": "phoneLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Phone'",
+              "attribute": "phone-label"
+            },
+            {
+              "kind": "field",
+              "name": "refreshLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Refresh'",
+              "attribute": "refresh-label"
+            },
+            {
+              "kind": "field",
+              "name": "openLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Open in a new tab'",
+              "attribute": "open-label"
+            },
+            {
+              "kind": "field",
+              "name": "frameLoading",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "iframe",
+              "type": {
+                "text": "HTMLIFrameElement | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "reload",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Reload the page from `src`."
+            },
+            {
+              "kind": "method",
+              "name": "handleFrameLoad",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "handleRefresh",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderActions",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "setDevice",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "device",
+                  "type": {
+                    "text": "PkBrowserFrameDevice"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderAddress",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderDevices",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ mode: 'open', delegatesFocus: true, }",
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "pkRenderFailed",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false",
+              "description": "When set, subclasses should skip normal render — base shows a minimal error shell.",
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "handleRenderFailure",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "error",
+                  "type": {
+                    "text": "unknown"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "load",
+              "type": {
+                "text": "Event"
+              },
+              "description": "The page loaded from `src` finished loading."
+            },
+            {
+              "name": "pk-refresh",
+              "type": {
+                "text": "Event"
+              },
+              "description": "The Refresh button was pressed. A page from `src` reloads by itself; listen for this to refresh slotted content."
+            },
+            {
+              "name": "pk-change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "The device changed through the device buttons."
+            },
+            {
+              "name": "pk-error",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "url",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Address shown in the bar.",
+              "fieldName": "url"
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Makes the address a link that opens in a new tab.",
+              "fieldName": "href"
+            },
+            {
+              "name": "dots",
+              "type": {
+                "text": "PkBrowserFrameDots"
+              },
+              "default": "'neutral'",
+              "description": "`neutral` grey dots, `color` red, amber and green dots, or `none`.",
+              "fieldName": "dots"
+            },
+            {
+              "name": "src",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Page to load in an iframe instead of the slotted content.",
+              "fieldName": "src"
+            },
+            {
+              "name": "frame-title",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name for the iframe. Defaults to the address.",
+              "fieldName": "frameTitle"
+            },
+            {
+              "name": "sandbox",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Iframe sandbox tokens. Leave unset for none.",
+              "fieldName": "sandbox"
+            },
+            {
+              "name": "devices",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows the desktop, tablet and phone buttons in the bar.",
+              "fieldName": "devices"
+            },
+            {
+              "name": "device",
+              "type": {
+                "text": "PkBrowserFrameDevice"
+              },
+              "default": "'desktop'",
+              "description": "Width the preview is shown at.",
+              "fieldName": "device"
+            },
+            {
+              "name": "refreshable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows a Refresh button in the bar. It reloads a page from `src` and fires `pk-refresh`.",
+              "fieldName": "refreshable"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows the loading line. Set automatically while a page from `src` loads.",
+              "fieldName": "loading"
+            },
+            {
+              "name": "desktop-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Desktop'",
+              "fieldName": "desktopLabel"
+            },
+            {
+              "name": "tablet-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Tablet'",
+              "fieldName": "tabletLabel"
+            },
+            {
+              "name": "phone-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Phone'",
+              "fieldName": "phoneLabel"
+            },
+            {
+              "name": "refresh-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Refresh'",
+              "fieldName": "refreshLabel"
+            },
+            {
+              "name": "open-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Open in a new tab'",
+              "fieldName": "openLabel"
+            }
+          ],
+          "superclass": {
+            "name": "PkElement",
+            "module": "/src/base/pk-element.js"
+          },
+          "tagName": "pk-browser-frame",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PkBrowserFrame",
+          "declaration": {
+            "name": "PkBrowserFrame",
+            "module": "src/components/browser-frame/pk-browser-frame.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "pk-browser-frame",
+          "declaration": {
+            "name": "PkBrowserFrame",
+            "module": "src/components/browser-frame/pk-browser-frame.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/button-group/pk-button-group-separator.ts",
       "declarations": [
         {

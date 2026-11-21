@@ -51,6 +51,7 @@ export * from './EditableTable.js';
 export * from './DropdownMenu.js';
 export * from './Select.js';
 export * from './Tabs.js';
+export * from './BrowserFrame.js';
 
 // Tier D — convenience wrappers matching plugin-kit-react's *Input contracts
 export * from './CheckboxInput.js';

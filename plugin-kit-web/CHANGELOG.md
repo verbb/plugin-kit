@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Added
+- Added `pk-browser-frame`, a browser window around a preview. It shows an address bar with `neutral`, `color` or no window dots, an address that can link to the page, an optional Refresh button and an `actions` slot. It holds slotted content or loads `src` in an iframe with a loading line, and `devices` adds desktop, tablet and phone buttons that narrow the preview.
+
 ### Fixed
 - Fixed `pk-radio` centring its control on a label that wraps or includes a description, and shrinking the control when the label is long. The control now sits beside the label's first line.
 

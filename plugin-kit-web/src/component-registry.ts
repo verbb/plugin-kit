@@ -7,6 +7,7 @@ export const COMPONENT_MODULE_PATHS: Record<string, string> = {
     'pk-state-panel': 'components/state-panel/state-panel.js',
     'pk-spinner': 'components/spinner/spinner.js',
     'pk-icon': 'components/icon/icon.js',
+    'pk-browser-frame': 'components/browser-frame/browser-frame.js',
     'pk-button': 'components/button/button.js',
     'pk-checkbox': 'components/checkbox/checkbox.js',
     'pk-checkbox-select': 'components/checkbox-select/checkbox-select.js',
@@ -84,6 +85,7 @@ export const LOADER_COMPONENT_ENTRIES: Record<string, string> = {
     'components/spinner/spinner': 'src/components/spinner/pk-spinner.ts',
     // Loader ships the full icon set; bundler family `components/icon.js` stays opt-in.
     'components/icon/icon': 'src/components/icon/pk-icon-loader.ts',
+    'components/browser-frame/browser-frame': 'src/components/browser-frame/pk-browser-frame.ts',
     'components/button/button': 'src/components/button/pk-button.ts',
     'components/checkbox/checkbox': 'src/components/checkbox/pk-checkbox.ts',
     'components/checkbox-select/checkbox-select': 'src/components/checkbox-select/pk-checkbox-select.ts',
@@ -184,6 +186,7 @@ export type PkComponentTag = keyof typeof BUNDLER_TAG_IMPORT_PATHS;
 export const COMPONENT_FAMILY_ENTRIES: Record<string, string> = {
     'alert': 'src/components/alert/index.ts',
     'state-panel': 'src/components/state-panel/index.ts',
+    'browser-frame': 'src/components/browser-frame/index.ts',
     'button': 'src/components/button/index.ts',
     'button-group': 'src/components/button-group/index.ts',
     'calendar': 'src/components/calendar/index.ts',

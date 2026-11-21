@@ -104,6 +104,16 @@
             "import": "./dist/components/autocomplete/pk-autocomplete.js",
             "default": "./dist/components/autocomplete/pk-autocomplete.js"
         },
+        "./components/browser-frame/pk-browser-frame.js": {
+            "types": "./dist/components/browser-frame/pk-browser-frame.d.ts",
+            "import": "./dist/components/browser-frame/pk-browser-frame.js",
+            "default": "./dist/components/browser-frame/pk-browser-frame.js"
+        },
+        "./components/browser-frame/pk-browser-frame": {
+            "types": "./dist/components/browser-frame/pk-browser-frame.d.ts",
+            "import": "./dist/components/browser-frame/pk-browser-frame.js",
+            "default": "./dist/components/browser-frame/pk-browser-frame.js"
+        },
         "./components/button-group/pk-button-group.js": {
             "types": "./dist/components/button-group/pk-button-group.d.ts",
             "import": "./dist/components/button-group/pk-button-group.js",
@@ -763,6 +773,16 @@
             "types": "./dist/components/autocomplete.d.ts",
             "import": "./dist/components/autocomplete.js",
             "default": "./dist/components/autocomplete.js"
+        },
+        "./components/browser-frame.js": {
+            "types": "./dist/components/browser-frame.d.ts",
+            "import": "./dist/components/browser-frame.js",
+            "default": "./dist/components/browser-frame.js"
+        },
+        "./components/browser-frame": {
+            "types": "./dist/components/browser-frame.d.ts",
+            "import": "./dist/components/browser-frame.js",
+            "default": "./dist/components/browser-frame.js"
         },
         "./components/button.js": {
             "types": "./dist/components/button.d.ts",
