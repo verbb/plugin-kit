@@ -48,6 +48,8 @@ export const COMPONENT_MODULE_PATHS: Record<string, string> = {
     'pk-tab-heading': 'components/tabs/tab-heading.js',
     'pk-tab-panel': 'components/tabs/tab-panel.js',
     'pk-tabs': 'components/tabs/tabs.js',
+    'pk-wizard': 'components/wizard/wizard.js',
+    'pk-wizard-step': 'components/wizard/wizard-step.js',
     'pk-scroll-area': 'components/scroll-area/scroll-area.js',
     'pk-option': 'components/select/option.js',
     'pk-option-group': 'components/select/option-group.js',
@@ -126,6 +128,8 @@ export const LOADER_COMPONENT_ENTRIES: Record<string, string> = {
     'components/tabs/tab-heading': 'src/components/tabs/pk-tab-heading.ts',
     'components/tabs/tab-panel': 'src/components/tabs/pk-tab-panel.ts',
     'components/tabs/tabs': 'src/components/tabs/pk-tabs.ts',
+    'components/wizard/wizard': 'src/components/wizard/pk-wizard.ts',
+    'components/wizard/wizard-step': 'src/components/wizard/pk-wizard-step.ts',
     'components/scroll-area/scroll-area': 'src/components/scroll-area/pk-scroll-area.ts',
     'components/select/option': 'src/components/select/pk-option.ts',
     'components/select/option-group': 'src/components/select/pk-option-group.ts',
@@ -229,4 +233,5 @@ export const COMPONENT_FAMILY_ENTRIES: Record<string, string> = {
     'toggle': 'src/components/toggle/index.ts',
     'toggle-group': 'src/components/toggle-group/index.ts',
     'tooltip': 'src/components/tooltip/index.ts',
+    'wizard': 'src/components/wizard/index.ts',
 };

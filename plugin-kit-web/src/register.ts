@@ -3,6 +3,8 @@ import '@verbb/plugin-kit-icons/all.js';
 
 import { PkAlert } from './components/alert/pk-alert.js';
 import { PkStatePanel } from './components/state-panel/pk-state-panel.js';
+import { PkWizard } from './components/wizard/pk-wizard.js';
+import { PkWizardStep } from './components/wizard/pk-wizard-step.js';
 import { PkBrowserFrame } from './components/browser-frame/pk-browser-frame.js';
 import { PkButton } from './components/button/pk-button.js';
 import { PkButtonGroup } from './components/button-group/pk-button-group.js';
@@ -60,6 +62,7 @@ import { PkTooltip } from './components/tooltip/pk-tooltip.js';
 
 export * from './components/alert/index.js';
 export * from './components/state-panel/index.js';
+export * from './components/wizard/index.js';
 export * from './components/browser-frame/index.js';
 export * from './components/button/index.js';
 export * from './components/button-group/index.js';
@@ -148,6 +151,8 @@ export {
     PkToggle,
     PkToggleGroup,
     PkTooltip,
+    PkWizard,
+    PkWizardStep,
 };
 
 const COMPONENTS: [string, CustomElementConstructor][] = [
@@ -196,6 +201,8 @@ const COMPONENTS: [string, CustomElementConstructor][] = [
     ['pk-tab-heading', PkTabHeading],
     ['pk-tab-panel', PkTabPanel],
     ['pk-tabs', PkTabs],
+    ['pk-wizard-step', PkWizardStep],
+    ['pk-wizard', PkWizard],
     ['pk-scroll-area', PkScrollArea],
     ['pk-option', PkOption],
     ['pk-option-group', PkOptionGroup],

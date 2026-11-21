@@ -49,6 +49,8 @@ var COMPONENT_MODULE_PATHS = {
 	"pk-tab-heading": "components/tabs/tab-heading.js",
 	"pk-tab-panel": "components/tabs/tab-panel.js",
 	"pk-tabs": "components/tabs/tabs.js",
+	"pk-wizard": "components/wizard/wizard.js",
+	"pk-wizard-step": "components/wizard/wizard-step.js",
 	"pk-scroll-area": "components/scroll-area/scroll-area.js",
 	"pk-option": "components/select/option.js",
 	"pk-option-group": "components/select/option-group.js",
@@ -120,6 +122,8 @@ var LOADER_COMPONENT_ENTRIES = {
 	"components/tabs/tab-heading": "src/components/tabs/pk-tab-heading.ts",
 	"components/tabs/tab-panel": "src/components/tabs/pk-tab-panel.ts",
 	"components/tabs/tabs": "src/components/tabs/pk-tabs.ts",
+	"components/wizard/wizard": "src/components/wizard/pk-wizard.ts",
+	"components/wizard/wizard-step": "src/components/wizard/pk-wizard-step.ts",
 	"components/scroll-area/scroll-area": "src/components/scroll-area/pk-scroll-area.ts",
 	"components/select/option": "src/components/select/pk-option.ts",
 	"components/select/option-group": "src/components/select/pk-option-group.ts",
@@ -160,4 +164,4 @@ var BUNDLER_TAG_IMPORT_PATHS = Object.fromEntries(Object.keys(BUNDLER_COMPONENT_
 //#endregion
 export { COMPONENT_MODULE_PATHS as n, BUNDLER_TAG_IMPORT_PATHS as t };
 
-//# sourceMappingURL=component-registry-CE7kLV7r.js.map
+//# sourceMappingURL=component-registry-D9CIy2p2.js.map

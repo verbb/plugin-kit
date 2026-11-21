@@ -162,6 +162,7 @@ const reactComponentItems = [
     { text: 'Toggle', link: '/react/components/toggle' },
     { text: 'Toggle Group', link: '/react/components/toggle-group' },
     { text: 'Tooltip', link: '/react/components/tooltip' },
+    { text: 'Wizard', link: '/react/components/wizard' },
 ];
 
 /** Vue mirrors React component docs (minus React-only convenience wrappers). */
@@ -219,6 +220,7 @@ const webComponentItems = [
     { text: 'Toggle', link: '/web/components/toggle' },
     { text: 'Toggle Group', link: '/web/components/toggle-group' },
     { text: 'Tooltip', link: '/web/components/tooltip' },
+    { text: 'Wizard', link: '/web/components/wizard' },
 ];
 
 const formsItems = [

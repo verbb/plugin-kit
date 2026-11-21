@@ -132,4 +132,8 @@ export declare function registerPkToggle(): Promise<void>;
 export declare function registerPkToggleGroup(): Promise<void>;
 /** Register `pk-tooltip` only (async side-effect import). */
 export declare function registerPkTooltip(): Promise<void>;
+/** Register `pk-wizard` only (async side-effect import). */
+export declare function registerPkWizard(): Promise<void>;
+/** Register `pk-wizard-step` only (async side-effect import). */
+export declare function registerPkWizardStep(): Promise<void>;
 //# sourceMappingURL=register-pk.generated.d.ts.map

@@ -334,3 +334,13 @@ export async function registerPkToggleGroup(): Promise<void> {
 export async function registerPkTooltip(): Promise<void> {
     await import('./components/tooltip/pk-tooltip.js');
 }
+
+/** Register `pk-wizard` only (async side-effect import). */
+export async function registerPkWizard(): Promise<void> {
+    await import('./components/wizard/pk-wizard.js');
+}
+
+/** Register `pk-wizard-step` only (async side-effect import). */
+export async function registerPkWizardStep(): Promise<void> {
+    await import('./components/wizard/pk-wizard-step.js');
+}

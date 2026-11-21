@@ -754,6 +754,26 @@
             "import": "./dist/components/tooltip/pk-tooltip.js",
             "default": "./dist/components/tooltip/pk-tooltip.js"
         },
+        "./components/wizard/pk-wizard.js": {
+            "types": "./dist/components/wizard/pk-wizard.d.ts",
+            "import": "./dist/components/wizard/pk-wizard.js",
+            "default": "./dist/components/wizard/pk-wizard.js"
+        },
+        "./components/wizard/pk-wizard": {
+            "types": "./dist/components/wizard/pk-wizard.d.ts",
+            "import": "./dist/components/wizard/pk-wizard.js",
+            "default": "./dist/components/wizard/pk-wizard.js"
+        },
+        "./components/wizard/pk-wizard-step.js": {
+            "types": "./dist/components/wizard/pk-wizard-step.d.ts",
+            "import": "./dist/components/wizard/pk-wizard-step.js",
+            "default": "./dist/components/wizard/pk-wizard-step.js"
+        },
+        "./components/wizard/pk-wizard-step": {
+            "types": "./dist/components/wizard/pk-wizard-step.d.ts",
+            "import": "./dist/components/wizard/pk-wizard-step.js",
+            "default": "./dist/components/wizard/pk-wizard-step.js"
+        },
         "./components/alert.js": {
             "types": "./dist/components/alert.d.ts",
             "import": "./dist/components/alert.js",
@@ -1193,6 +1213,16 @@
             "types": "./dist/components/tooltip.d.ts",
             "import": "./dist/components/tooltip.js",
             "default": "./dist/components/tooltip.js"
+        },
+        "./components/wizard.js": {
+            "types": "./dist/components/wizard.d.ts",
+            "import": "./dist/components/wizard.js",
+            "default": "./dist/components/wizard.js"
+        },
+        "./components/wizard": {
+            "types": "./dist/components/wizard.d.ts",
+            "import": "./dist/components/wizard.js",
+            "default": "./dist/components/wizard.js"
         }
     },
     "scripts": {

@@ -89,6 +89,7 @@ const PAGE_APIS = {
     'toggle-group.md': { tags: ['pk-toggle-group'] },
     'tooltip.md': { tags: ['pk-tooltip'] },
     'browser-frame.md': { tags: ['pk-browser-frame'] },
+    'wizard.md': { tags: ['pk-wizard', 'pk-wizard-step'] },
 };
 
 /** Fields that are Lit/runtime internals, not consumer API. */

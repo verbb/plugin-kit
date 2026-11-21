@@ -53205,6 +53205,1269 @@
           }
         }
       ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/wizard/pk-wizard-step.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One step of a `pk-wizard`. Only the active step's content is shown; the wizard renders\nthe step list, heading and footer from these properties.",
+          "name": "PkWizardStep",
+          "slots": [
+            {
+              "description": "The step's content.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Identifies the step. Defaults to its position when empty.",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "summary",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "One line describing what was chosen, shown by the `rail` layout once the step is done.",
+              "attribute": "summary"
+            },
+            {
+              "kind": "field",
+              "name": "state",
+              "type": {
+                "text": "PkWizardStepState"
+              },
+              "default": "''",
+              "description": "Overrides the state the wizard works out from the step's position. `error` marks a\nstep that needs attention, and `skipped` a step that doesn't apply.",
+              "attribute": "state",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "nextLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Label for the primary button while this step is active. Falls back to the wizard's labels.",
+              "attribute": "next-label"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "active",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Set by `pk-wizard` on the step being shown.",
+              "attribute": "active",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ mode: 'open', delegatesFocus: true, }",
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "pkRenderFailed",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false",
+              "description": "When set, subclasses should skip normal render — base shows a minimal error shell.",
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "handleRenderFailure",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "error",
+                  "type": {
+                    "text": "unknown"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "pk-wizard-step-update",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "pk-error",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Identifies the step. Defaults to its position when empty.",
+              "fieldName": "value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "summary",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "One line describing what was chosen, shown by the `rail` layout once the step is done.",
+              "fieldName": "summary"
+            },
+            {
+              "name": "state",
+              "type": {
+                "text": "PkWizardStepState"
+              },
+              "default": "''",
+              "description": "Overrides the state the wizard works out from the step's position. `error` marks a\nstep that needs attention, and `skipped` a step that doesn't apply.",
+              "fieldName": "state"
+            },
+            {
+              "name": "next-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Label for the primary button while this step is active. Falls back to the wizard's labels.",
+              "fieldName": "nextLabel"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "active",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Set by `pk-wizard` on the step being shown.",
+              "fieldName": "active"
+            }
+          ],
+          "superclass": {
+            "name": "PkElement",
+            "module": "/src/base/pk-element.js"
+          },
+          "tagName": "pk-wizard-step",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PkWizardStep",
+          "declaration": {
+            "name": "PkWizardStep",
+            "module": "src/components/wizard/pk-wizard-step.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "pk-wizard-step",
+          "declaration": {
+            "name": "PkWizardStep",
+            "module": "src/components/wizard/pk-wizard-step.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/wizard/pk-wizard.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Multi-step flow with a step list, the active step's content and a footer with Back,\nCancel and the primary action.\n\nSteps switch in the browser by default. With `submit`, every move posts the closest\nform instead, so the server can validate each step and render the next one.",
+          "name": "PkWizard",
+          "cssProperties": [
+            {
+              "description": "Current step colour.",
+              "name": "--pk-wizard-accent"
+            },
+            {
+              "description": "Finished step colour.",
+              "name": "--pk-wizard-done"
+            },
+            {
+              "description": "Colour of a step with an error.",
+              "name": "--pk-wizard-error"
+            },
+            {
+              "description": "Inline padding of the header, content and footer.",
+              "name": "--pk-wizard-padding"
+            },
+            {
+              "description": "Width of the `rail` layout's step list.",
+              "name": "--pk-wizard-rail-width"
+            },
+            {
+              "description": "Footer background.",
+              "name": "--pk-wizard-footer-background"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "Root container.",
+              "name": "base"
+            },
+            {
+              "description": "The step list.",
+              "name": "steps"
+            },
+            {
+              "description": "One item in the step list.",
+              "name": "step"
+            },
+            {
+              "description": "A step's number, tick or warning sign.",
+              "name": "marker"
+            },
+            {
+              "description": "A finished step's summary in the `rail` layout.",
+              "name": "summary"
+            },
+            {
+              "description": "The segmented bar in the `compact` layout.",
+              "name": "progress"
+            },
+            {
+              "description": "The heading area above the content in `rail` and `compact`.",
+              "name": "header"
+            },
+            {
+              "description": "The heading.",
+              "name": "heading"
+            },
+            {
+              "description": "The active step's content.",
+              "name": "panel"
+            },
+            {
+              "description": "The footer.",
+              "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`pk-wizard-step` elements, in order.",
+              "name": ""
+            },
+            {
+              "description": "Extra buttons after Back in the footer.",
+              "name": "footer-start"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "hasSlotController",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, 'footer-start')"
+            },
+            {
+              "kind": "field",
+              "name": "baseId",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "layout",
+              "type": {
+                "text": "PkWizardLayout"
+              },
+              "default": "'stepper'",
+              "description": "`stepper` (connected steps across the top), `rail` (steps down the side with summaries) or `compact` (a progress bar, for dialogs).",
+              "attribute": "layout",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Value of the active step. Defaults to the first step that isn't skipped.",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "navigation",
+              "type": {
+                "text": "PkWizardNavigation"
+              },
+              "default": "'linear'",
+              "description": "`linear` lets people revisit only earlier steps. `free` lets them open any step.",
+              "attribute": "navigation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Title shown by the `compact` layout and used as the step list's accessible name.",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "headingLevel",
+              "type": {
+                "text": "PkWizardHeadingLevel"
+              },
+              "default": "2",
+              "attribute": "heading-level"
+            },
+            {
+              "kind": "field",
+              "name": "submit",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Post the closest form, or the one named by `form`, on every move instead of switching\nsteps in the browser. The form receives `{action-name}[direction]` (`next`, `back`,\n`jump` or `finish`) and `{action-name}[step]` (the step being opened).",
+              "attribute": "submit",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "ID of the form to post when `submit` is set. Defaults to the closest form.",
+              "attribute": "form"
+            },
+            {
+              "kind": "field",
+              "name": "actionName",
+              "type": {
+                "text": "string"
+              },
+              "default": "'wizard'",
+              "attribute": "action-name"
+            },
+            {
+              "kind": "field",
+              "name": "hideFooter",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "hide-footer",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows the primary button's spinner, for example while a step is posting.",
+              "attribute": "loading",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "backLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Back'",
+              "attribute": "back-label"
+            },
+            {
+              "kind": "field",
+              "name": "nextLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Continue'",
+              "attribute": "next-label"
+            },
+            {
+              "kind": "field",
+              "name": "finishLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Finish'",
+              "attribute": "finish-label"
+            },
+            {
+              "kind": "field",
+              "name": "cancelLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Label for a Cancel button. Leave empty for none.",
+              "attribute": "cancel-label"
+            },
+            {
+              "kind": "field",
+              "name": "progressLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Step {current} of {total}'",
+              "description": "Progress text. `{current}`, `{total}` and `{label}` are replaced.",
+              "attribute": "progress-label"
+            },
+            {
+              "kind": "field",
+              "name": "doneLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Completed'",
+              "attribute": "done-label"
+            },
+            {
+              "kind": "field",
+              "name": "errorLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Needs attention'",
+              "attribute": "error-label"
+            },
+            {
+              "kind": "field",
+              "name": "skippedLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Skipped'",
+              "attribute": "skipped-label"
+            },
+            {
+              "kind": "field",
+              "name": "steps",
+              "type": {
+                "text": "PkWizardStep[]"
+              },
+              "privacy": "private",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "panel",
+              "type": {
+                "text": "HTMLElement | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "focusPanelAfterUpdate",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "handleStepUpdate",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "collectSteps",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "handleSlotChange",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "stepValue",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "step",
+                  "type": {
+                    "text": "PkWizardStep"
+                  }
+                },
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "isSkipped",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "step",
+                  "type": {
+                    "text": "PkWizardStep"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "currentIndex",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "currentStep",
+              "type": {
+                "text": "string"
+              },
+              "description": "Value of the active step.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "view",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "StepView"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "canOpen",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "findOpen",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "from",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "direction",
+                  "type": {
+                    "text": "1 | -1"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "isLast",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "isFirst",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "next",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Move to the next step that isn't skipped, or finish on the last one."
+            },
+            {
+              "kind": "method",
+              "name": "back",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Move to the previous step that isn't skipped."
+            },
+            {
+              "kind": "method",
+              "name": "goTo",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Open a step by value, if the navigation mode allows it."
+            },
+            {
+              "kind": "method",
+              "name": "move",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "direction",
+                  "type": {
+                    "text": "PkWizardDirection"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "finish",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "cancel",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resolveForm",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLFormElement | null"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setHiddenInput",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "form",
+                  "type": {
+                    "text": "HTMLFormElement"
+                  }
+                },
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "postForm",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "direction",
+                  "type": {
+                    "text": "PkWizardDirection | 'finish'"
+                  }
+                },
+                {
+                  "name": "step",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "progressText",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "stateText",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "view",
+                  "type": {
+                    "text": "StepView"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderMarker",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "view",
+                  "type": {
+                    "text": "StepView"
+                  }
+                },
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderStepItem",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "step",
+                  "type": {
+                    "text": "PkWizardStep"
+                  }
+                },
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderStepList",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderHeading",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "text",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "id",
+                  "optional": true,
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderFooter",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderPanel",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "labelledBy",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ mode: 'open', delegatesFocus: true, }",
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "pkRenderFailed",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false",
+              "description": "When set, subclasses should skip normal render — base shows a minimal error shell.",
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "handleRenderFailure",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "error",
+                  "type": {
+                    "text": "unknown"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "PkWizardCancelEvent"
+              }
+            },
+            {
+              "description": "Before the wizard moves to another step. Cancelable.",
+              "name": "pk-step-change"
+            },
+            {
+              "description": "The primary action was pressed on the last step. Cancelable.",
+              "name": "pk-wizard-finish"
+            },
+            {
+              "description": "The Cancel button was pressed. Cancelable.",
+              "name": "pk-wizard-cancel"
+            },
+            {
+              "name": "pk-error",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "layout",
+              "type": {
+                "text": "PkWizardLayout"
+              },
+              "default": "'stepper'",
+              "description": "`stepper` (connected steps across the top), `rail` (steps down the side with summaries) or `compact` (a progress bar, for dialogs).",
+              "fieldName": "layout"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Value of the active step. Defaults to the first step that isn't skipped.",
+              "fieldName": "value"
+            },
+            {
+              "name": "navigation",
+              "type": {
+                "text": "PkWizardNavigation"
+              },
+              "default": "'linear'",
+              "description": "`linear` lets people revisit only earlier steps. `free` lets them open any step.",
+              "fieldName": "navigation"
+            },
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Title shown by the `compact` layout and used as the step list's accessible name.",
+              "fieldName": "heading"
+            },
+            {
+              "name": "heading-level",
+              "type": {
+                "text": "PkWizardHeadingLevel"
+              },
+              "default": "2",
+              "fieldName": "headingLevel"
+            },
+            {
+              "name": "submit",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Post the closest form, or the one named by `form`, on every move instead of switching\nsteps in the browser. The form receives `{action-name}[direction]` (`next`, `back`,\n`jump` or `finish`) and `{action-name}[step]` (the step being opened).",
+              "fieldName": "submit"
+            },
+            {
+              "name": "form",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "ID of the form to post when `submit` is set. Defaults to the closest form.",
+              "fieldName": "form"
+            },
+            {
+              "name": "action-name",
+              "type": {
+                "text": "string"
+              },
+              "default": "'wizard'",
+              "fieldName": "actionName"
+            },
+            {
+              "name": "hide-footer",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "hideFooter"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows the primary button's spinner, for example while a step is posting.",
+              "fieldName": "loading"
+            },
+            {
+              "name": "back-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Back'",
+              "fieldName": "backLabel"
+            },
+            {
+              "name": "next-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Continue'",
+              "fieldName": "nextLabel"
+            },
+            {
+              "name": "finish-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Finish'",
+              "fieldName": "finishLabel"
+            },
+            {
+              "name": "cancel-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Label for a Cancel button. Leave empty for none.",
+              "fieldName": "cancelLabel"
+            },
+            {
+              "name": "progress-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Step {current} of {total}'",
+              "description": "Progress text. `{current}`, `{total}` and `{label}` are replaced.",
+              "fieldName": "progressLabel"
+            },
+            {
+              "name": "done-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Completed'",
+              "fieldName": "doneLabel"
+            },
+            {
+              "name": "error-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Needs attention'",
+              "fieldName": "errorLabel"
+            },
+            {
+              "name": "skipped-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Skipped'",
+              "fieldName": "skippedLabel"
+            }
+          ],
+          "superclass": {
+            "name": "PkElement",
+            "module": "/src/base/pk-element.js"
+          },
+          "dependencies": [
+            {
+              "name": "pk-button",
+              "description": "Footer actions."
+            }
+          ],
+          "tagName": "pk-wizard",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PkWizard",
+          "declaration": {
+            "name": "PkWizard",
+            "module": "src/components/wizard/pk-wizard.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "pk-wizard",
+          "declaration": {
+            "name": "PkWizard",
+            "module": "src/components/wizard/pk-wizard.ts"
+          }
+        }
+      ]
     }
   ]
 }

@@ -4,6 +4,7 @@
 
 ### Added
 - Added `BrowserFrame`, a facade over the new `pk-browser-frame`.
+- Added `Wizard` and `WizardStep`, facades over the new `pk-wizard` and `pk-wizard-step`.
 
 ## 2.2.2 - 2026-11-19
 

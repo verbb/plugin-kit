@@ -4,6 +4,7 @@
 
 ### Added
 - Added `pk-browser-frame`, a browser window around a preview. It shows an address bar with `neutral`, `color` or no window dots, an address that can link to the page, an optional Refresh button and an `actions` slot. It holds slotted content or loads `src` in an iframe with a loading line, and `devices` adds desktop, tablet and phone buttons that narrow the preview.
+- Added `pk-wizard` and `pk-wizard-step` for multi-step flows such as imports and migrations. Three layouts: `stepper` (connected steps across the top, the default), `rail` (steps down the side, with a one-line summary of each finished step) and `compact` (a heading, “Step 2 of 4” and a progress bar, for dialogs). Steps switch in the browser, or with `submit` every move posts the closest form with the direction and target step, so the server validates each step. Steps can be marked `error` or `skipped`, `navigation="free"` lets people open any step, and `pk-step-change`, `pk-wizard-finish` and `pk-wizard-cancel` are cancelable.
 
 ### Fixed
 - Fixed `pk-radio` centring its control on a label that wraps or includes a description, and shrinking the control when the label is long. The control now sits beside the label's first line.
