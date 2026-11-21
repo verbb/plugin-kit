@@ -93,7 +93,7 @@ import "./components/popover.js";
 import "./components/popup.js";
 import { t as PkTooltip } from "./chunks/pk-tooltip-83H2ZGGB.js";
 import "./components/tooltip.js";
-import { t as PkRadio } from "./chunks/pk-radio-D0eqmnlH.js";
+import { t as PkRadio } from "./chunks/pk-radio-DGABEd3l.js";
 import { t as PkRadioGroup } from "./chunks/pk-radio-group-BAqRdR_z.js";
 import "./components/radio-group.js";
 import { t as PkTab } from "./chunks/pk-tab-CnKRDQbV.js";

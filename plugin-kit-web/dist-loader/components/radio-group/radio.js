@@ -29,12 +29,20 @@ var pkRadioStyles = i`
             cursor: not-allowed;
         }
 
+        /* The control sits beside the first line, so a label that wraps or carries a description below it
+           doesn't pull the control down to its middle. The offset centres it on that first line. */
         .item--with-label {
+            align-items: flex-start;
             gap: 0.5rem;
+        }
+
+        .item--with-label .control {
+            margin-block-start: calc((var(--pk-line-height) * 1em - 1rem) / 2);
         }
 
         .control {
             display: inline-flex;
+            flex-shrink: 0;
             align-items: center;
             justify-content: center;
             width: 1rem;
