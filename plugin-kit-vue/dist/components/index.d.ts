@@ -43,6 +43,7 @@ export * from './DropdownMenu.js';
 export * from './Select.js';
 export * from './Tabs.js';
 export * from './Wizard.js';
+export * from './SetupChecklist.js';
 export * from './BrowserFrame.js';
 export * from './CheckboxInput.js';
 export * from './ComboboxInput.js';

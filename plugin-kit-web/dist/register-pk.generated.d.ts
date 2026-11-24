@@ -98,6 +98,10 @@ export declare function registerPkScrollArea(): Promise<void>;
 export declare function registerPkSelect(): Promise<void>;
 /** Register `pk-separator` only (async side-effect import). */
 export declare function registerPkSeparator(): Promise<void>;
+/** Register `pk-setup-checklist` only (async side-effect import). */
+export declare function registerPkSetupChecklist(): Promise<void>;
+/** Register `pk-setup-step` only (async side-effect import). */
+export declare function registerPkSetupStep(): Promise<void>;
 /** Register `pk-sparkline` only (async side-effect import). */
 export declare function registerPkSparkline(): Promise<void>;
 /** Register `pk-spinner` only (async side-effect import). */

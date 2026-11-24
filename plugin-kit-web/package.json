@@ -594,6 +594,26 @@
             "import": "./dist/components/separator/pk-separator.js",
             "default": "./dist/components/separator/pk-separator.js"
         },
+        "./components/setup-checklist/pk-setup-checklist.js": {
+            "types": "./dist/components/setup-checklist/pk-setup-checklist.d.ts",
+            "import": "./dist/components/setup-checklist/pk-setup-checklist.js",
+            "default": "./dist/components/setup-checklist/pk-setup-checklist.js"
+        },
+        "./components/setup-checklist/pk-setup-checklist": {
+            "types": "./dist/components/setup-checklist/pk-setup-checklist.d.ts",
+            "import": "./dist/components/setup-checklist/pk-setup-checklist.js",
+            "default": "./dist/components/setup-checklist/pk-setup-checklist.js"
+        },
+        "./components/setup-checklist/pk-setup-step.js": {
+            "types": "./dist/components/setup-checklist/pk-setup-step.d.ts",
+            "import": "./dist/components/setup-checklist/pk-setup-step.js",
+            "default": "./dist/components/setup-checklist/pk-setup-step.js"
+        },
+        "./components/setup-checklist/pk-setup-step": {
+            "types": "./dist/components/setup-checklist/pk-setup-step.d.ts",
+            "import": "./dist/components/setup-checklist/pk-setup-step.js",
+            "default": "./dist/components/setup-checklist/pk-setup-step.js"
+        },
         "./components/spinner/pk-spinner.js": {
             "types": "./dist/components/spinner/pk-spinner.d.ts",
             "import": "./dist/components/spinner/pk-spinner.js",
@@ -1083,6 +1103,16 @@
             "types": "./dist/components/separator.d.ts",
             "import": "./dist/components/separator.js",
             "default": "./dist/components/separator.js"
+        },
+        "./components/setup-checklist.js": {
+            "types": "./dist/components/setup-checklist.d.ts",
+            "import": "./dist/components/setup-checklist.js",
+            "default": "./dist/components/setup-checklist.js"
+        },
+        "./components/setup-checklist": {
+            "types": "./dist/components/setup-checklist.d.ts",
+            "import": "./dist/components/setup-checklist.js",
+            "default": "./dist/components/setup-checklist.js"
         },
         "./components/spinner.js": {
             "types": "./dist/components/spinner.d.ts",

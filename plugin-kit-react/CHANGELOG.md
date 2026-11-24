@@ -5,6 +5,7 @@
 ### Added
 - Added `BrowserFrame`, a facade over the new `pk-browser-frame`, with `onPkChange`, `onPkRefresh` and `onLoad`.
 - Added `Wizard` and `WizardStep`, with `onPkStepChange`, `onPkWizardFinish` and `onPkWizardCancel`, facades over the new `pk-wizard` and `pk-wizard-step`.
+- Added `SetupChecklist` and `SetupStep`, with `onPkCopy` and `onPkCopyError`, facades over the new `pk-setup-checklist` and `pk-setup-step`.
 
 ## 2.2.2 - 2026-11-19
 

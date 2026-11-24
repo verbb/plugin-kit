@@ -90,6 +90,7 @@ const PAGE_APIS = {
     'tooltip.md': { tags: ['pk-tooltip'] },
     'browser-frame.md': { tags: ['pk-browser-frame'] },
     'wizard.md': { tags: ['pk-wizard', 'pk-wizard-step'] },
+    'setup-checklist.md': { tags: ['pk-setup-checklist', 'pk-setup-step'] },
 };
 
 /** Fields that are Lit/runtime internals, not consumer API. */

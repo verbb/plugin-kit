@@ -250,6 +250,16 @@ export async function registerPkSeparator(): Promise<void> {
     await import('./components/separator/pk-separator.js');
 }
 
+/** Register `pk-setup-checklist` only (async side-effect import). */
+export async function registerPkSetupChecklist(): Promise<void> {
+    await import('./components/setup-checklist/pk-setup-checklist.js');
+}
+
+/** Register `pk-setup-step` only (async side-effect import). */
+export async function registerPkSetupStep(): Promise<void> {
+    await import('./components/setup-checklist/pk-setup-step.js');
+}
+
 /** Register `pk-sparkline` only (async side-effect import). */
 export async function registerPkSparkline(): Promise<void> {
     await import('./components/chart/pk-sparkline.js');

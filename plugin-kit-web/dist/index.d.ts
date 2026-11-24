@@ -31,6 +31,7 @@ export * from './components/tooltip/index.js';
 export * from './components/radio-group/index.js';
 export * from './components/tabs/index.js';
 export * from './components/wizard/index.js';
+export * from './components/setup-checklist/index.js';
 export * from './components/scroll-area/index.js';
 export * from './components/color-input/index.js';
 export * from './components/calendar/index.js';

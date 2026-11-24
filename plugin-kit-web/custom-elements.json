@@ -42608,6 +42608,793 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/setup-checklist/pk-setup-checklist.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "The first-run checklist a plugin shows on its landing page until its first real outcome, such as\nthe first thing it was installed to collect or send. Each `pk-setup-step` says whether it's done, and\nthe checklist numbers the steps, counts them and marks the first one not done as current.\n\nThe current step's action is the page's primary button unless `primary-action=\"none\"`, which suits a page\nwhose header already has a primary button. A `pk-button` gets `variant=\"primary\"`, and anything else gets\n`primary-class` (Craft's `submit` by default).\n\nPut an optional `aside` beside the card for something the steps can't say, such as a few facts\nworth knowing first or a preview of what people see right now. Without one, the card takes the\nfull width. The aside moves below the card in narrow containers.",
+          "name": "PkSetupChecklist",
+          "cssProperties": [
+            {
+              "description": "Inline padding of each card. With `appearance=\"plain\"`, how far the current step's highlight reaches past the checklist on each side, such as Craft's `--pane-padding`.",
+              "name": "--pk-setup-checklist-padding"
+            },
+            {
+              "description": "Marker colour of the current step.",
+              "name": "--pk-setup-checklist-accent"
+            },
+            {
+              "description": "Marker colour of a done step.",
+              "name": "--pk-setup-checklist-done"
+            },
+            {
+              "description": "Background of the current step's row.",
+              "name": "--pk-setup-checklist-current-background"
+            },
+            {
+              "description": "Card background.",
+              "name": "--pk-setup-checklist-card-background"
+            },
+            {
+              "description": "Card border and shadow.",
+              "name": "--pk-setup-checklist-card-shadow"
+            },
+            {
+              "description": "Minimum width of the aside beside the card.",
+              "name": "--pk-setup-checklist-aside-width"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The grid holding the card and the aside.",
+              "name": "base"
+            },
+            {
+              "description": "The checklist card.",
+              "name": "card"
+            },
+            {
+              "description": "The heading, intro and count.",
+              "name": "header"
+            },
+            {
+              "description": "The checklist's heading.",
+              "name": "heading"
+            },
+            {
+              "description": "The intro wrapper.",
+              "name": "intro"
+            },
+            {
+              "description": "The \"{done} of {total} done\" text.",
+              "name": "count"
+            },
+            {
+              "description": "The list of steps.",
+              "name": "steps"
+            },
+            {
+              "description": "The aside card.",
+              "name": "aside"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`pk-setup-step` elements, in order.",
+              "name": ""
+            },
+            {
+              "description": "One sentence saying what will appear on this page once setup is done.",
+              "name": "intro"
+            },
+            {
+              "description": "Optional content for a second card beside the checklist, including its own heading.",
+              "name": "aside"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "hasSlotController",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, 'intro', 'aside')"
+            },
+            {
+              "kind": "field",
+              "name": "headingId",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Names the outcome in Title Case, such as \"Start Sending Newsletters\". Leave out the number of steps.",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "headingLevel",
+              "type": {
+                "text": "PkSetupChecklistHeadingLevel"
+              },
+              "default": "2",
+              "description": "Steps use one level below this.",
+              "attribute": "heading-level"
+            },
+            {
+              "kind": "field",
+              "name": "countLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "'{done} of {total} done'",
+              "description": "Progress text. `{done}` and `{total}` are replaced.",
+              "attribute": "count-label"
+            },
+            {
+              "kind": "field",
+              "name": "doneLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "'(done)'",
+              "description": "Read out after a done step's heading.",
+              "attribute": "done-label"
+            },
+            {
+              "kind": "field",
+              "name": "copyLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Copy'",
+              "description": "Accessible name of a step snippet's copy button.",
+              "attribute": "copy-label"
+            },
+            {
+              "kind": "field",
+              "name": "copiedLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Copied'",
+              "description": "The copy button's accessible name just after a step's snippet is copied.",
+              "attribute": "copied-label"
+            },
+            {
+              "kind": "field",
+              "name": "primaryAction",
+              "type": {
+                "text": "PkSetupChecklistPrimaryAction"
+              },
+              "default": "'current'",
+              "description": "`current` makes the current step's action the primary button. Use `none` when the page header already has one.",
+              "attribute": "primary-action",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "primaryClass",
+              "type": {
+                "text": "string"
+              },
+              "default": "'submit'",
+              "description": "Class that makes a slotted button primary. A `pk-button` gets `variant=\"primary\"` instead.",
+              "attribute": "primary-class"
+            },
+            {
+              "kind": "field",
+              "name": "appearance",
+              "type": {
+                "text": "PkSetupChecklistAppearance"
+              },
+              "default": "'card'",
+              "description": "`card` draws the checklist and aside as cards. `plain` drops the cards, for a checklist inside a pane that is already one.",
+              "attribute": "appearance",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "steps",
+              "type": {
+                "text": "PkSetupStep[]"
+              },
+              "privacy": "private",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "doneCount",
+              "type": {
+                "text": "number"
+              },
+              "description": "How many steps are done.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "currentPosition",
+              "type": {
+                "text": "number"
+              },
+              "description": "Position of the current step, starting at 1, or 0 once every step is done.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "handleStepUpdate",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "collectSteps",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncPrimaryAction",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Gives the current step's action the primary treatment and takes it from every other step. Only changes the\nchecklist made itself are undone, so a class or variant the page set stays put."
+            },
+            {
+              "kind": "method",
+              "name": "renderCount",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ mode: 'open', delegatesFocus: true, }",
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "pkRenderFailed",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false",
+              "description": "When set, subclasses should skip normal render — base shows a minimal error shell.",
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "handleRenderFailure",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "error",
+                  "type": {
+                    "text": "unknown"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Names the outcome in Title Case, such as \"Start Sending Newsletters\". Leave out the number of steps.",
+              "fieldName": "heading"
+            },
+            {
+              "name": "heading-level",
+              "type": {
+                "text": "PkSetupChecklistHeadingLevel"
+              },
+              "default": "2",
+              "description": "Steps use one level below this.",
+              "fieldName": "headingLevel"
+            },
+            {
+              "name": "count-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'{done} of {total} done'",
+              "description": "Progress text. `{done}` and `{total}` are replaced.",
+              "fieldName": "countLabel"
+            },
+            {
+              "name": "done-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'(done)'",
+              "description": "Read out after a done step's heading.",
+              "fieldName": "doneLabel"
+            },
+            {
+              "name": "copy-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Copy'",
+              "description": "Accessible name of a step snippet's copy button.",
+              "fieldName": "copyLabel"
+            },
+            {
+              "name": "copied-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Copied'",
+              "description": "The copy button's accessible name just after a step's snippet is copied.",
+              "fieldName": "copiedLabel"
+            },
+            {
+              "name": "primary-action",
+              "type": {
+                "text": "PkSetupChecklistPrimaryAction"
+              },
+              "default": "'current'",
+              "description": "`current` makes the current step's action the primary button. Use `none` when the page header already has one.",
+              "fieldName": "primaryAction"
+            },
+            {
+              "name": "primary-class",
+              "type": {
+                "text": "string"
+              },
+              "default": "'submit'",
+              "description": "Class that makes a slotted button primary. A `pk-button` gets `variant=\"primary\"` instead.",
+              "fieldName": "primaryClass"
+            },
+            {
+              "name": "appearance",
+              "type": {
+                "text": "PkSetupChecklistAppearance"
+              },
+              "default": "'card'",
+              "description": "`card` draws the checklist and aside as cards. `plain` drops the cards, for a checklist inside a pane that is already one.",
+              "fieldName": "appearance"
+            }
+          ],
+          "superclass": {
+            "name": "PkElement",
+            "module": "/src/base/pk-element.js"
+          },
+          "tagName": "pk-setup-checklist",
+          "customElement": true,
+          "events": [
+            {
+              "name": "pk-error",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PkSetupChecklist",
+          "declaration": {
+            "name": "PkSetupChecklist",
+            "module": "src/components/setup-checklist/pk-setup-checklist.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "pk-setup-checklist",
+          "declaration": {
+            "name": "PkSetupChecklist",
+            "module": "src/components/setup-checklist/pk-setup-checklist.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/setup-checklist/pk-setup-step.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One step of a `pk-setup-checklist`. The step's done state comes from the plugin's real data,\nand the checklist works out its number and whether it's the current step.\n\nThe action is hidden once the step is done, and the `change` slot shows instead. A `snippet` uses Plugin Kit's\ncopy pattern: a one-line snippet sits in a read-only `pk-input` with `pk-copy-button` in its end slot, and a\nlonger one in a code block with the copy button in its corner.",
+          "name": "PkSetupStep",
+          "cssParts": [
+            {
+              "description": "The step's row.",
+              "name": "base"
+            },
+            {
+              "description": "The step's number, or a tick once it's done.",
+              "name": "marker"
+            },
+            {
+              "description": "The heading, description and snippet.",
+              "name": "body"
+            },
+            {
+              "description": "The step's heading.",
+              "name": "heading"
+            },
+            {
+              "description": "The description wrapper.",
+              "name": "description"
+            },
+            {
+              "description": "The template snippet and its copy button.",
+              "name": "snippet"
+            },
+            {
+              "description": "The action or change link.",
+              "name": "actions"
+            }
+          ],
+          "slots": [
+            {
+              "description": "One sentence describing the step, or what was set once it's done.",
+              "name": ""
+            },
+            {
+              "description": "One button or link that goes to where the step is done. Hidden once the step is done.",
+              "name": "action"
+            },
+            {
+              "description": "A small link to revisit a done step, such as \"Change\". Shown only once the step is done.",
+              "name": "change"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "hasSlotController",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, 'action', 'change')"
+            },
+            {
+              "kind": "field",
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The step as an action in sentence case, such as \"Create a mailing list\".",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "done",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the plugin has seen this step done.",
+              "attribute": "done",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "snippet",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "A short template tag to copy, shown with a copy button until the step is done.",
+              "attribute": "snippet"
+            },
+            {
+              "kind": "field",
+              "name": "position",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Set by `pk-setup-checklist` to the step's position, starting at 1.",
+              "attribute": "position",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "current",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Set by `pk-setup-checklist` on the first step that isn't done.",
+              "attribute": "current",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "headingLevel",
+              "type": {
+                "text": "PkSetupStepHeadingLevel"
+              },
+              "default": "3",
+              "description": "Set by `pk-setup-checklist` to one level below its own heading.",
+              "attribute": "heading-level"
+            },
+            {
+              "kind": "field",
+              "name": "doneLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "'(done)'",
+              "description": "Set by `pk-setup-checklist`. Read out after a done step's heading.",
+              "attribute": "done-label"
+            },
+            {
+              "kind": "field",
+              "name": "copyLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Copy'",
+              "description": "Set by `pk-setup-checklist`. The snippet copy button's accessible name.",
+              "attribute": "copy-label"
+            },
+            {
+              "kind": "field",
+              "name": "copiedLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Copied'",
+              "description": "Set by `pk-setup-checklist`. The copy button's accessible name just after copying.",
+              "attribute": "copied-label"
+            },
+            {
+              "kind": "field",
+              "name": "handleActionSlotChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderSnippet",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderActions",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ mode: 'open', delegatesFocus: true, }",
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "pkRenderFailed",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false",
+              "description": "When set, subclasses should skip normal render — base shows a minimal error shell.",
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "handleRenderFailure",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "error",
+                  "type": {
+                    "text": "unknown"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "pk-setup-step-update",
+              "type": {
+                "text": "Event"
+              },
+              "description": "Internal. Tells the parent checklist to recount after `done` or the action changes."
+            },
+            {
+              "description": "The snippet was copied. Fired by its `pk-copy-button`.",
+              "name": "pk-copy"
+            },
+            {
+              "description": "The snippet couldn't be copied. Fired by its `pk-copy-button`.",
+              "name": "pk-copy-error"
+            },
+            {
+              "name": "pk-error",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The step as an action in sentence case, such as \"Create a mailing list\".",
+              "fieldName": "heading"
+            },
+            {
+              "name": "done",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the plugin has seen this step done.",
+              "fieldName": "done"
+            },
+            {
+              "name": "snippet",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "A short template tag to copy, shown with a copy button until the step is done.",
+              "fieldName": "snippet"
+            },
+            {
+              "name": "position",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Set by `pk-setup-checklist` to the step's position, starting at 1.",
+              "fieldName": "position"
+            },
+            {
+              "name": "current",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Set by `pk-setup-checklist` on the first step that isn't done.",
+              "fieldName": "current"
+            },
+            {
+              "name": "heading-level",
+              "type": {
+                "text": "PkSetupStepHeadingLevel"
+              },
+              "default": "3",
+              "description": "Set by `pk-setup-checklist` to one level below its own heading.",
+              "fieldName": "headingLevel"
+            },
+            {
+              "name": "done-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'(done)'",
+              "description": "Set by `pk-setup-checklist`. Read out after a done step's heading.",
+              "fieldName": "doneLabel"
+            },
+            {
+              "name": "copy-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Copy'",
+              "description": "Set by `pk-setup-checklist`. The snippet copy button's accessible name.",
+              "fieldName": "copyLabel"
+            },
+            {
+              "name": "copied-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Copied'",
+              "description": "Set by `pk-setup-checklist`. The copy button's accessible name just after copying.",
+              "fieldName": "copiedLabel"
+            }
+          ],
+          "superclass": {
+            "name": "PkElement",
+            "module": "/src/base/pk-element.js"
+          },
+          "dependencies": [
+            {
+              "name": "pk-input",
+              "description": "Holds a one-line snippet."
+            },
+            {
+              "name": "pk-copy-button",
+              "description": "Copies the snippet."
+            }
+          ],
+          "tagName": "pk-setup-step",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PkSetupStep",
+          "declaration": {
+            "name": "PkSetupStep",
+            "module": "src/components/setup-checklist/pk-setup-step.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "pk-setup-step",
+          "declaration": {
+            "name": "PkSetupStep",
+            "module": "src/components/setup-checklist/pk-setup-step.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/spinner/pk-spinner.ts",
       "declarations": [
         {
