@@ -1,12 +1,8 @@
-import { n as PkElement, t as __decorate } from "./decorate-Br_PE9pq.js";
-import { n as query, r as state, t as property } from "./decorators-BkErmuYK.js";
-import "./pk-spinner-Bxkn4iVO.js";
-import "./pk-state-panel-D9aZunDN.js";
-import { a as observeChartTheme, l as valueLabelPlugin, o as readEnvironment, r as crosshairPlugin, s as resolveColumns } from "./shared-CZaI81TK.js";
-import { css, html, nothing } from "lit";
-import { styleMap } from "lit/directives/style-map.js";
-import { classMap } from "lit/directives/class-map.js";
-import { Chart, Tooltip } from "chart.js";
+import { _ as i, c as r, g as b, l as n, m as A, o as e, s as e$1, t as o } from "./lit-VNWk8W1D.js";
+import { c as __decorate, l as PkElement } from "./pk-base-BZ-cbOC_.js";
+import "./pk-spinner-CAy9QhxF.js";
+import "./pk-state-panel-_vilwoDu.js";
+import { S as plugin_tooltip, a as observeChartTheme, h as Chart, l as valueLabelPlugin, o as readEnvironment, r as crosshairPlugin, s as resolveColumns } from "./shared-B5LmQVDq.js";
 //#region src/events/pk-chart.ts
 /** Emitted when a point, bar, segment or stage is clicked, or chosen with Enter or Space. */
 var PkPointSelectEvent = class extends Event {
@@ -33,7 +29,7 @@ var PkLegendToggleEvent = class extends Event {
 //#endregion
 //#region src/components/chart/styles.ts
 /** Styles shared by the line, bar, donut and funnel chart elements. */
-var pkChartStyles = css`
+var pkChartStyles = i`
     @layer pk-component {
         :host {
             display: block;
@@ -358,7 +354,7 @@ var pkChartStyles = css`
 `;
 //#endregion
 //#region src/components/chart/pk-chart-element.ts
-Chart.register(Tooltip);
+Chart.register(plugin_tooltip);
 var PRESENTATION_PROPERTIES = /* @__PURE__ */ new Set([
 	"label",
 	"state",
@@ -468,7 +464,7 @@ var PkChartElement = class extends PkElement {
 	}
 	/** Content centred over the plot, such as a donut total. */
 	renderOverlay() {
-		return nothing;
+		return A;
 	}
 	/**
 	* Whether the element draws its plot as HTML from `renderPlot()` instead of a Chart.js
@@ -480,11 +476,11 @@ var PkChartElement = class extends PkElement {
 	}
 	/** The plot's content when `htmlPlot` is true. */
 	renderPlot() {
-		return nothing;
+		return A;
 	}
 	/** Content after the plot, such as a side legend or funnel stage labels. */
 	renderSupplement(_legend) {
-		return nothing;
+		return A;
 	}
 	/** Where the legend renders: the toolbar above the plot, or the element's own supplement. */
 	get legendInToolbar() {
@@ -787,10 +783,10 @@ var PkChartElement = class extends PkElement {
 		if (detail) this.dispatchEvent(new PkPointSelectEvent(detail));
 	}
 	renderLegend(items, className = "legend") {
-		if (!items.length) return nothing;
-		return html`
+		if (!items.length) return A;
+		return b`
             <div class=${className} part="legend" role="group" aria-label=${this.seriesLabel}>
-                ${items.map((item) => html`
+                ${items.map((item) => b`
                     <button
                         type="button"
                         class="legend-item"
@@ -798,36 +794,36 @@ var PkChartElement = class extends PkElement {
                         @click=${() => this.toggleLegend(item)}
                     >
                         <span
-                            class=${classMap({
+                            class=${e({
 			key: true,
 			line: item.shape === "line",
 			dash: item.shape === "dash"
 		})}
-                            style=${styleMap({ "--_key-color": item.color })}
+                            style=${o({ "--_key-color": item.color })}
                         ></span>
                         <span class="legend-label">${item.label}</span>
-                        ${item.value ? html`<span class="legend-value">${item.value}</span>` : nothing}
-                        ${item.share ? html`<span class="legend-share">${item.share}</span>` : nothing}
+                        ${item.value ? b`<span class="legend-value">${item.value}</span>` : A}
+                        ${item.share ? b`<span class="legend-share">${item.share}</span>` : A}
                     </button>
                 `)}
             </div>
         `;
 	}
 	renderTable() {
-		if (!this.env || !this.resolved) return nothing;
+		if (!this.env || !this.resolved) return A;
 		const model = this.buildTable(this.env, this.resolved);
-		return html`
+		return b`
             <table>
                 <caption>${this.label}</caption>
                 <thead>
                     <tr>
-                        ${model.head.map((cell) => html`<th scope="col" class=${cell.numeric ? "numeric" : ""}>${cell.text}</th>`)}
+                        ${model.head.map((cell) => b`<th scope="col" class=${cell.numeric ? "numeric" : ""}>${cell.text}</th>`)}
                     </tr>
                 </thead>
                 <tbody>
-                    ${model.rows.map((row) => html`
+                    ${model.rows.map((row) => b`
                         <tr>
-                            ${row.map((cell, index) => index === 0 ? html`<th scope="row">${cell}</th>` : html`<td class=${model.head[index]?.numeric ? "numeric" : ""}>${cell}</td>`)}
+                            ${row.map((cell, index) => index === 0 ? b`<th scope="row">${cell}</th>` : b`<td class=${model.head[index]?.numeric ? "numeric" : ""}>${cell}</td>`)}
                         </tr>
                     `)}
                 </tbody>
@@ -835,14 +831,14 @@ var PkChartElement = class extends PkElement {
         `;
 	}
 	renderState(mode) {
-		if (mode === "loading") return html`
+		if (mode === "loading") return b`
                 <pk-state-panel class="loading" part="state" size="sm" heading=${this.loadingLabel}>
                     <pk-spinner slot="icon" size="xs"></pk-spinner>
                 </pk-state-panel>
             `;
 		const error = mode === "error";
 		const message = error ? this.errorMessage : this.emptyMessage;
-		return html`
+		return b`
             <pk-state-panel
                 part="state"
                 size="sm"
@@ -850,8 +846,8 @@ var PkChartElement = class extends PkElement {
                 heading=${error ? this.errorHeading : this.emptyHeading}
                 announce=${error ? "polite" : "off"}
             >
-                <slot name=${mode}>${message ? html`<p>${message}</p>` : nothing}</slot>
-                ${error ? html`<slot name="state-actions" slot="actions"></slot>` : nothing}
+                <slot name=${mode}>${message ? b`<p>${message}</p>` : A}</slot>
+                ${error ? b`<slot name="state-actions" slot="actions"></slot>` : A}
             </pk-state-panel>
         `;
 	}
@@ -862,29 +858,29 @@ var PkChartElement = class extends PkElement {
 		const legend = ready && this.env && this.resolved && this.legend !== "none" ? this.buildLegend(this.env, this.resolved) : [];
 		const toolbarLegend = this.legendInToolbar && !table ? legend : [];
 		const showToolbar = ready && (toolbarLegend.length > 0 || this.tableToggle);
-		return html`
+		return b`
             <div
                 part="base"
-                class=${classMap({
+                class=${e({
 			base: true,
 			refreshing: ready && this.state === "loading"
 		})}
                 aria-busy=${this.state === "loading" ? "true" : "false"}
             >
-                ${showToolbar ? html`
+                ${showToolbar ? b`
                     <div class="toolbar" part="toolbar">
                         ${this.renderLegend(toolbarLegend)}
-                        ${this.tableToggle ? html`
+                        ${this.tableToggle ? b`
                             <div class="toggle" role="group" aria-label=${this.viewLabel}>
                                 <button type="button" aria-pressed=${table ? "false" : "true"} @click=${() => this.setView("chart")}>${this.chartLabel}</button>
                                 <button type="button" aria-pressed=${table ? "true" : "false"} @click=${() => this.setView("table")}>${this.tableLabel}</button>
                             </div>
-                        ` : nothing}
+                        ` : A}
                     </div>
-                ` : nothing}
+                ` : A}
                 <div class="body" part="body">
                     <div
-                        class=${classMap({
+                        class=${e({
 			plot: true,
 			"html-plot": this.htmlPlot
 		})}
@@ -892,59 +888,57 @@ var PkChartElement = class extends PkElement {
                         role="img"
                         aria-roledescription="chart"
                         aria-label=${`${this.label}. ${this.tableAvailableLabel}`}
-                        aria-describedby=${this.description ? "description" : nothing}
+                        aria-describedby=${this.description ? "description" : A}
                         tabindex=${ready && !table && !this.htmlPlot ? "0" : "-1"}
                         ?hidden=${!ready || table}
                         @keydown=${this.handleKeydown}
                         @blur=${this.clearActive}
                     >
-                        ${this.htmlPlot ? ready ? this.renderPlot() : nothing : html`
+                        ${this.htmlPlot ? ready ? this.renderPlot() : A : b`
                             <canvas aria-hidden="true"></canvas>
-                            <div class="overlay" aria-hidden="true">${ready ? this.renderOverlay() : nothing}</div>
+                            <div class="overlay" aria-hidden="true">${ready ? this.renderOverlay() : A}</div>
                             <div class="tooltip" part="tooltip" aria-hidden="true"></div>
                         `}
                     </div>
-                    ${ready && !table ? this.renderSupplement(legend) : nothing}
+                    ${ready && !table ? this.renderSupplement(legend) : A}
                     <div class=${table ? "table-wrap" : "table-wrap sr-only"} part="table" ?hidden=${!ready}>
-                        ${ready ? this.renderTable() : nothing}
+                        ${ready ? this.renderTable() : A}
                     </div>
-                    ${ready ? nothing : this.renderState(mode)}
+                    ${ready ? A : this.renderState(mode)}
                 </div>
-                ${this.description ? html`<p id="description" class="sr-only">${this.description}</p>` : nothing}
+                ${this.description ? b`<p id="description" class="sr-only">${this.description}</p>` : A}
                 <div class="live sr-only" aria-live="polite"></div>
             </div>
         `;
 	}
 };
-__decorate([property({ type: Object })], PkChartElement.prototype, "data", void 0);
-__decorate([property()], PkChartElement.prototype, "label", void 0);
-__decorate([property({ reflect: true })], PkChartElement.prototype, "state", void 0);
-__decorate([property({ reflect: true })], PkChartElement.prototype, "view", void 0);
-__decorate([property({
+__decorate([n({ type: Object })], PkChartElement.prototype, "data", void 0);
+__decorate([n()], PkChartElement.prototype, "label", void 0);
+__decorate([n({ reflect: true })], PkChartElement.prototype, "state", void 0);
+__decorate([n({ reflect: true })], PkChartElement.prototype, "view", void 0);
+__decorate([n({
 	type: Boolean,
 	attribute: "table-toggle",
 	reflect: true
 })], PkChartElement.prototype, "tableToggle", void 0);
-__decorate([property()], PkChartElement.prototype, "legend", void 0);
-__decorate([property()], PkChartElement.prototype, "locale", void 0);
-__decorate([property({ attribute: "empty-heading" })], PkChartElement.prototype, "emptyHeading", void 0);
-__decorate([property({ attribute: "empty-message" })], PkChartElement.prototype, "emptyMessage", void 0);
-__decorate([property({ attribute: "error-heading" })], PkChartElement.prototype, "errorHeading", void 0);
-__decorate([property({ attribute: "error-message" })], PkChartElement.prototype, "errorMessage", void 0);
-__decorate([property({ attribute: "loading-label" })], PkChartElement.prototype, "loadingLabel", void 0);
-__decorate([property({ attribute: "chart-label" })], PkChartElement.prototype, "chartLabel", void 0);
-__decorate([property({ attribute: "table-label" })], PkChartElement.prototype, "tableLabel", void 0);
-__decorate([property({ attribute: "view-label" })], PkChartElement.prototype, "viewLabel", void 0);
-__decorate([property({ attribute: "series-label" })], PkChartElement.prototype, "seriesLabel", void 0);
-__decorate([property()], PkChartElement.prototype, "description", void 0);
-__decorate([property({ attribute: "table-available-label" })], PkChartElement.prototype, "tableAvailableLabel", void 0);
-__decorate([property({ attribute: "total-label" })], PkChartElement.prototype, "totalLabel", void 0);
-__decorate([state()], PkChartElement.prototype, "hiddenKeys", void 0);
-__decorate([query("canvas")], PkChartElement.prototype, "canvas", void 0);
-__decorate([query(".plot")], PkChartElement.prototype, "plot", void 0);
-__decorate([query(".tooltip")], PkChartElement.prototype, "tooltipElement", void 0);
-__decorate([query(".live")], PkChartElement.prototype, "liveRegion", void 0);
+__decorate([n()], PkChartElement.prototype, "legend", void 0);
+__decorate([n()], PkChartElement.prototype, "locale", void 0);
+__decorate([n({ attribute: "empty-heading" })], PkChartElement.prototype, "emptyHeading", void 0);
+__decorate([n({ attribute: "empty-message" })], PkChartElement.prototype, "emptyMessage", void 0);
+__decorate([n({ attribute: "error-heading" })], PkChartElement.prototype, "errorHeading", void 0);
+__decorate([n({ attribute: "error-message" })], PkChartElement.prototype, "errorMessage", void 0);
+__decorate([n({ attribute: "loading-label" })], PkChartElement.prototype, "loadingLabel", void 0);
+__decorate([n({ attribute: "chart-label" })], PkChartElement.prototype, "chartLabel", void 0);
+__decorate([n({ attribute: "table-label" })], PkChartElement.prototype, "tableLabel", void 0);
+__decorate([n({ attribute: "view-label" })], PkChartElement.prototype, "viewLabel", void 0);
+__decorate([n({ attribute: "series-label" })], PkChartElement.prototype, "seriesLabel", void 0);
+__decorate([n()], PkChartElement.prototype, "description", void 0);
+__decorate([n({ attribute: "table-available-label" })], PkChartElement.prototype, "tableAvailableLabel", void 0);
+__decorate([n({ attribute: "total-label" })], PkChartElement.prototype, "totalLabel", void 0);
+__decorate([r()], PkChartElement.prototype, "hiddenKeys", void 0);
+__decorate([e$1("canvas")], PkChartElement.prototype, "canvas", void 0);
+__decorate([e$1(".plot")], PkChartElement.prototype, "plot", void 0);
+__decorate([e$1(".tooltip")], PkChartElement.prototype, "tooltipElement", void 0);
+__decorate([e$1(".live")], PkChartElement.prototype, "liveRegion", void 0);
 //#endregion
-export { PkPointSelectEvent as a, PkLegendToggleEvent as i, datasetMeta as n, pkChartStyles as r, PkChartElement as t };
-
-//# sourceMappingURL=pk-chart-element-C6SgC5pf.js.map
+export { datasetMeta as n, pkChartStyles as r, PkChartElement as t };

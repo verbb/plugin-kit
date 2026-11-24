@@ -3,6 +3,7 @@ export type PkStatePanelVariant = 'empty' | 'info' | 'success' | 'warning' | 'er
 export type PkStatePanelAnnouncement = 'off' | 'polite' | 'assertive';
 export type PkStatePanelHeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
 export type PkStatePanelSize = 'sm' | 'default' | 'lg';
+export type PkStatePanelLayout = 'region' | 'page';
 /**
  * Centered replacement surface for empty, unavailable, completed or failed content regions.
  *
@@ -32,6 +33,8 @@ export type PkStatePanelSize = 'sm' | 'default' | 'lg';
  * @cssproperty --pk-state-panel-title-color - Heading colour.
  * @cssproperty --pk-state-panel-title-size - Heading font size.
  * @cssproperty --pk-state-panel-icon-background - Icon container background.
+ * @cssproperty --pk-state-panel-ring-color - Colour of the `page` layout's rings.
+ * @cssproperty --pk-state-panel-ring-fill - Colour that fills the `page` layout's rings, strongest at the centre.
  * @cssproperty --pk-state-panel-icon-shell-size - Icon container width and height.
  * @cssproperty --pk-state-panel-icon-size - Icon width and height.
  * @cssproperty --pk-state-panel-icon-radius - Icon container radius.
@@ -49,6 +52,11 @@ export declare class PkStatePanel extends PkElement {
     variant: PkStatePanelVariant;
     /** Overall density, including typography, icons, spacing, details, and actions. */
     size: PkStatePanelSize;
+    /**
+     * `region` replaces part of a page, such as a table or card. `page` is the whole page's content, with a larger
+     * icon or spot illustration set in fading rings and its own scale, so `size` has no effect.
+     */
+    layout: PkStatePanelLayout;
     heading: string;
     headingLevel: PkStatePanelHeadingLevel;
     /** Registered icon name. A custom `icon` slot takes precedence. */

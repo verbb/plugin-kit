@@ -1,2 +1,2 @@
-export { PkStatePanel, type PkStatePanelAnnouncement, type PkStatePanelHeadingLevel, type PkStatePanelVariant, } from './pk-state-panel.js';
+export { PkStatePanel, type PkStatePanelAnnouncement, type PkStatePanelHeadingLevel, type PkStatePanelLayout, type PkStatePanelVariant, } from './pk-state-panel.js';
 //# sourceMappingURL=index.d.ts.map

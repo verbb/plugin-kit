@@ -147,6 +147,76 @@ export const pkStatePanelStyles = css`
             );
         }
 
+        /* A page-level state has nothing around it, so it gets more presence: a larger icon, or a plugin's own spot
+           illustration in the icon slot, centred in concentric rings that fade outward. The icon sits straight on
+           the page, without a shell. After the size and variant rules, so its scale wins. */
+        :host([layout='page']) {
+            overflow: hidden;
+            --pk-state-panel-icon-background: transparent;
+            --_pk-state-panel-font-size: var(--pk-font-size-base);
+            --_pk-state-panel-title-size: 1.125rem;
+            --_pk-state-panel-content-width: 30rem;
+            --_pk-state-panel-min-height: 22rem;
+            /* The top leaves room for the filled rings, three gaps out from the icon's centre, so none is cut off. */
+            --_pk-state-panel-padding: calc(var(--_pk-state-panel-ring-gap) * 3 - 2rem) 1rem 4rem;
+            --_pk-state-panel-icon-shell-size: 4rem;
+            --_pk-state-panel-icon-size: 2rem;
+            --_pk-state-panel-icon-radius: 0;
+            --_pk-state-panel-icon-margin-bottom: 1.75rem;
+            --_pk-state-panel-body-margin-top: 0.5rem;
+            --_pk-state-panel-ring-gap: 3rem;
+        }
+
+        /* Slotted art fills the whole icon area, keeping its own proportions. */
+        :host([layout='page']) .icon:has(slot[name='icon']) {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* The panel holds the rings' stacking, so they paint under the shell's background and over nothing outside. */
+        :host([layout='page']) .panel {
+            position: relative;
+            z-index: 0;
+        }
+
+        :host([layout='page']) .icon-shell {
+            position: relative;
+        }
+
+        /* Absolutely positioned, so the rings never change the panel's size. The first ring clears the icon. Each
+           ring's band is filled, whitest at the centre and stepping down outward, under the ring lines. */
+        :host([layout='page']) .icon-shell::before {
+            --_pk-state-panel-ring-fill: var(--pk-state-panel-ring-fill, var(--pk-color-white));
+            content: '';
+            position: absolute;
+            z-index: -1;
+            top: 50%;
+            left: 50%;
+            width: 24rem;
+            height: 24rem;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            background:
+                repeating-radial-gradient(
+                    circle,
+                    transparent 0 calc(var(--_pk-state-panel-ring-gap) - 1px),
+                    var(--pk-state-panel-ring-color, var(--pk-color-gray-200))
+                        calc(var(--_pk-state-panel-ring-gap) - 1px) var(--_pk-state-panel-ring-gap)
+                ),
+                radial-gradient(
+                    circle,
+                    color-mix(in srgb, var(--_pk-state-panel-ring-fill) 90%, transparent) 0
+                        var(--_pk-state-panel-ring-gap),
+                    color-mix(in srgb, var(--_pk-state-panel-ring-fill) 50%, transparent)
+                        var(--_pk-state-panel-ring-gap) calc(var(--_pk-state-panel-ring-gap) * 2),
+                    color-mix(in srgb, var(--_pk-state-panel-ring-fill) 25%, transparent)
+                        calc(var(--_pk-state-panel-ring-gap) * 2) calc(var(--_pk-state-panel-ring-gap) * 3),
+                    transparent calc(var(--_pk-state-panel-ring-gap) * 3)
+                );
+            mask-image: radial-gradient(circle closest-side, #000 15%, transparent 100%);
+            pointer-events: none;
+        }
+
         .panel {
             display: flex;
             flex-direction: column;

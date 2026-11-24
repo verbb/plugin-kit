@@ -26,6 +26,14 @@ Use the default size for ordinary panels and slide-outs. `sm` provides a compact
 
 <ComponentPreview src="./examples/state-panel-sizes.preview.web.ts" />
 
+## Page Layout
+
+By default a state panel replaces part of a page, such as a table, list or card, where the surrounding interface already says what belongs there. Set `layout="page"` when the panel is the whole page's content instead, such as a report with no data yet or a plugin's landing page before its first item. It sits straight on the control panel's background with no card, sets a larger icon in concentric rings that fade outward, and uses its own scale, so `size` has no effect.
+
+Choose an icon that names what's missing, or put a small spot illustration in the `icon` slot, which fills the icon area at its own proportions. The rings are filled white, strongest at the centre and stepping down outward, which reads against the control panel's grey page background. Set `--pk-state-panel-ring-color` to change the rings' colour and `--pk-state-panel-ring-fill` to change their fill.
+
+<ComponentPreview src="./examples/state-panel-layouts.preview.web.ts" />
+
 ## Error States and Details
 
 Use the `error` variant when the panel replaces content that failed to load or render. Technical information belongs in the `details` slot, while the default slot stays safe and useful for the person using the interface. Set `copyable` to add a compact copy button inside the details area. Its icon changes to a check after success, the result is announced, and failures remain visibly explained.
@@ -69,6 +77,7 @@ Use `announce="polite"` for an asynchronous state change that can wait and `anno
 | `headingLevel` `heading-level` | <small><strong>Type</strong> <code>PkStatePanelHeadingLevel</code></small><br><small><strong>Default</strong> <code>2</code></small> |
 | `hideIcon` `hide-icon` | <small><strong>Type</strong> <code>boolean</code></small><br><small><strong>Default</strong> <code>false</code></small> |
 | `icon` | Registered icon name. A custom `icon` slot takes precedence.<br><small><strong>Type</strong> <code>string</code></small> |
+| `layout` | `region` replaces part of a page, such as a table or card. `page` is the whole page's content, with a larger icon or spot illustration set in fading rings and its own scale, so `size` has no effect.<br><small><strong>Type</strong> <code>PkStatePanelLayout</code></small><br><small><strong>Default</strong> <code>region</code></small> |
 | `size` | Overall density, including typography, icons, spacing, details, and actions.<br><small><strong>Type</strong> <code>PkStatePanelSize</code></small><br><small><strong>Default</strong> <code>default</code></small> |
 | `variant` | Semantic colour and fallback icon for the replacement state.<br><small><strong>Type</strong> <code>PkStatePanelVariant</code></small><br><small><strong>Default</strong> <code>empty</code></small> |
 
@@ -99,6 +108,8 @@ Use `announce="polite"` for an asynchronous state change that can wait and `anno
 | `--pk-state-panel-icon-size` | Icon width and height. |
 | `--pk-state-panel-min-height` | Minimum component height. |
 | `--pk-state-panel-padding` | Component padding. |
+| `--pk-state-panel-ring-color` | Colour of the `page` layout's rings. |
+| `--pk-state-panel-ring-fill` | Colour that fills the `page` layout's rings, strongest at the centre. |
 | `--pk-state-panel-title-color` | Heading colour. |
 | `--pk-state-panel-title-size` | Heading font size. |
 

@@ -1,12 +1,14 @@
-import { _ as i, c as r, d as o, g as b, l as n, m as A, s as e, u as customElement } from "./lit-VNWk8W1D.js";
-import { c as __decorate, l as PkElement } from "./pk-base-BZ-cbOC_.js";
-import { i as PkCopyEvent, n as copyToClipboard, r as PkCopyErrorEvent } from "./pk-copy-button-C7H5w59r.js";
-import { D as emptySet, it as triangleExclamation, x as circleInfo, y as circleCheck } from "./svg-C4lXkZYF.js";
-import { n as renderIconHtml } from "./render-Cdi93GN8.js";
+import { t as icons_exports } from "./icons-k1pvx6yX.js";
+import { n as renderIconHtml } from "./render-DQZp_Rak.js";
+import { i as customElement, n as PkElement, t as __decorate } from "./decorate-Br_PE9pq.js";
+import { n as query, r as state, t as property } from "./decorators-BkErmuYK.js";
 import { t as HasSlotController } from "./has-slot-DJv86HKx.js";
-import "./pk-icon-C4hKVbpx.js";
+import { a as PkCopyEvent, i as PkCopyErrorEvent, n as copyToClipboard } from "./pk-copy-button-Dfji6-PV.js";
+import "../components/icon/pk-icon.js";
+import { css, html, nothing } from "lit";
+import { unsafeSVG } from "lit/directives/unsafe-svg.js";
 //#region src/components/state-panel/pk-state-panel.styles.ts
-var pkStatePanelStyles = i`
+var pkStatePanelStyles = css`
     @layer pk-component {
         :host {
             display: flex;
@@ -151,6 +153,76 @@ var pkStatePanelStyles = i`
                 var(--pk-color-rose-500) 12%,
                 transparent
             );
+        }
+
+        /* A page-level state has nothing around it, so it gets more presence: a larger icon, or a plugin's own spot
+           illustration in the icon slot, centred in concentric rings that fade outward. The icon sits straight on
+           the page, without a shell. After the size and variant rules, so its scale wins. */
+        :host([layout='page']) {
+            overflow: hidden;
+            --pk-state-panel-icon-background: transparent;
+            --_pk-state-panel-font-size: var(--pk-font-size-base);
+            --_pk-state-panel-title-size: 1.125rem;
+            --_pk-state-panel-content-width: 30rem;
+            --_pk-state-panel-min-height: 22rem;
+            /* The top leaves room for the filled rings, three gaps out from the icon's centre, so none is cut off. */
+            --_pk-state-panel-padding: calc(var(--_pk-state-panel-ring-gap) * 3 - 2rem) 1rem 4rem;
+            --_pk-state-panel-icon-shell-size: 4rem;
+            --_pk-state-panel-icon-size: 2rem;
+            --_pk-state-panel-icon-radius: 0;
+            --_pk-state-panel-icon-margin-bottom: 1.75rem;
+            --_pk-state-panel-body-margin-top: 0.5rem;
+            --_pk-state-panel-ring-gap: 3rem;
+        }
+
+        /* Slotted art fills the whole icon area, keeping its own proportions. */
+        :host([layout='page']) .icon:has(slot[name='icon']) {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* The panel holds the rings' stacking, so they paint under the shell's background and over nothing outside. */
+        :host([layout='page']) .panel {
+            position: relative;
+            z-index: 0;
+        }
+
+        :host([layout='page']) .icon-shell {
+            position: relative;
+        }
+
+        /* Absolutely positioned, so the rings never change the panel's size. The first ring clears the icon. Each
+           ring's band is filled, whitest at the centre and stepping down outward, under the ring lines. */
+        :host([layout='page']) .icon-shell::before {
+            --_pk-state-panel-ring-fill: var(--pk-state-panel-ring-fill, var(--pk-color-white));
+            content: '';
+            position: absolute;
+            z-index: -1;
+            top: 50%;
+            left: 50%;
+            width: 24rem;
+            height: 24rem;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            background:
+                repeating-radial-gradient(
+                    circle,
+                    transparent 0 calc(var(--_pk-state-panel-ring-gap) - 1px),
+                    var(--pk-state-panel-ring-color, var(--pk-color-gray-200))
+                        calc(var(--_pk-state-panel-ring-gap) - 1px) var(--_pk-state-panel-ring-gap)
+                ),
+                radial-gradient(
+                    circle,
+                    color-mix(in srgb, var(--_pk-state-panel-ring-fill) 90%, transparent) 0
+                        var(--_pk-state-panel-ring-gap),
+                    color-mix(in srgb, var(--_pk-state-panel-ring-fill) 50%, transparent)
+                        var(--_pk-state-panel-ring-gap) calc(var(--_pk-state-panel-ring-gap) * 2),
+                    color-mix(in srgb, var(--_pk-state-panel-ring-fill) 25%, transparent)
+                        calc(var(--_pk-state-panel-ring-gap) * 2) calc(var(--_pk-state-panel-ring-gap) * 3),
+                    transparent calc(var(--_pk-state-panel-ring-gap) * 3)
+                );
+            mask-image: radial-gradient(circle closest-side, #000 15%, transparent 100%);
+            pointer-events: none;
         }
 
         .panel {
@@ -376,11 +448,11 @@ var pkStatePanelStyles = i`
 //#region src/components/state-panel/pk-state-panel.ts
 var COPY_STATUS_RESET_MS = 3e3;
 var defaultIcons = {
-	empty: emptySet,
-	info: circleInfo,
-	success: circleCheck,
-	warning: triangleExclamation,
-	error: triangleExclamation
+	empty: icons_exports.emptySet,
+	info: icons_exports.circleInfo,
+	success: icons_exports.circleCheck,
+	warning: icons_exports.triangleExclamation,
+	error: icons_exports.triangleExclamation
 };
 var PkStatePanel = class PkStatePanel extends PkElement {
 	constructor(..._args) {
@@ -388,6 +460,7 @@ var PkStatePanel = class PkStatePanel extends PkElement {
 		this.hasSlotController = new HasSlotController(this, "title", "icon", "details", "actions");
 		this.variant = "empty";
 		this.size = "default";
+		this.layout = "region";
 		this.heading = "";
 		this.headingLevel = 2;
 		this.icon = "";
@@ -480,46 +553,46 @@ var PkStatePanel = class PkStatePanel extends PkElement {
 		this.detailsOpen = event.currentTarget.open;
 	}
 	renderIcon() {
-		if (this.hideIcon) return A;
+		if (this.hideIcon) return nothing;
 		let icon;
-		if (this.hasSlotController.test("icon")) icon = b`<slot name="icon"></slot>`;
-		else if (this.icon) icon = b`<pk-icon .icon=${this.icon}></pk-icon>`;
-		else icon = o(renderIconHtml(defaultIcons[this.variant] ?? defaultIcons.empty));
-		return b`
+		if (this.hasSlotController.test("icon")) icon = html`<slot name="icon"></slot>`;
+		else if (this.icon) icon = html`<pk-icon .icon=${this.icon}></pk-icon>`;
+		else icon = unsafeSVG(renderIconHtml(defaultIcons[this.variant] ?? defaultIcons.empty));
+		return html`
             <span part="icon-shell" class="icon-shell" aria-hidden="true">
                 <span part="icon" class="icon">${icon}</span>
             </span>
         `;
 	}
 	render() {
-		const role = this.announce === "assertive" ? "alert" : this.announce === "polite" ? "status" : A;
-		const live = this.announce === "off" ? A : this.announce;
+		const role = this.announce === "assertive" ? "alert" : this.announce === "polite" ? "status" : nothing;
+		const live = this.announce === "off" ? nothing : this.announce;
 		const hasDetails = this.hasSlotController.test("details");
 		const hasActions = this.hasSlotController.test("actions");
-		return b`
+		return html`
             <div
                 part="base"
                 class="panel"
                 role=${role}
                 aria-live=${live}
-                aria-atomic=${this.announce === "off" ? A : "true"}
+                aria-atomic=${this.announce === "off" ? nothing : "true"}
             >
                 ${this.renderIcon()}
 
-                ${this.hasTitle() ? b`
+                ${this.hasTitle() ? html`
                         <div
                             part="title"
                             class="title"
                             role="heading"
                             aria-level=${this.headingLevel}
                         >
-                            ${this.hasSlotController.test("title") ? b`<slot name="title"></slot>` : this.heading}
+                            ${this.hasSlotController.test("title") ? html`<slot name="title"></slot>` : this.heading}
                         </div>
-                    ` : A}
+                    ` : nothing}
 
                 <div part="body" class="body"><slot></slot></div>
 
-                ${hasDetails ? b`
+                ${hasDetails ? html`
                         <details
                             part="details"
                             class="details"
@@ -529,7 +602,7 @@ var PkStatePanel = class PkStatePanel extends PkElement {
                             <summary part="details-summary">${this.detailsLabel}</summary>
                             <div part="details-content" class="details-content">
                                 <div class="details-scroll">
-                                    ${this.copyable ? b`
+                                    ${this.copyable ? html`
                                             <div class="copy-overlay">
                                                 <pk-copy-button
                                                     part="copy-button"
@@ -542,59 +615,62 @@ var PkStatePanel = class PkStatePanel extends PkElement {
                                                     @pk-copy-error=${this.handleCopyError}
                                                 ></pk-copy-button>
                                             </div>
-                                        ` : A}
+                                        ` : nothing}
                                     <slot name="details"></slot>
                                 </div>
                             </div>
 
-                            ${this.copyable ? b`
+                            ${this.copyable ? html`
                                     <span
                                         part="copy-status"
                                         class="copy-status"
-                                        data-error=${this.copyFailed ? "" : A}
+                                        data-error=${this.copyFailed ? "" : nothing}
                                         role="status"
                                         aria-live="polite"
                                     >${this.copyStatus}</span>
-                                ` : A}
+                                ` : nothing}
                         </details>
-                    ` : A}
+                    ` : nothing}
 
-                ${hasActions ? b`<div part="actions" class="actions"><slot name="actions"></slot></div>` : A}
+                ${hasActions ? html`<div part="actions" class="actions"><slot name="actions"></slot></div>` : nothing}
             </div>
         `;
 	}
 };
-__decorate([n({ reflect: true })], PkStatePanel.prototype, "variant", void 0);
-__decorate([n({ reflect: true })], PkStatePanel.prototype, "size", void 0);
-__decorate([n()], PkStatePanel.prototype, "heading", void 0);
-__decorate([n({
+__decorate([property({ reflect: true })], PkStatePanel.prototype, "variant", void 0);
+__decorate([property({ reflect: true })], PkStatePanel.prototype, "size", void 0);
+__decorate([property({ reflect: true })], PkStatePanel.prototype, "layout", void 0);
+__decorate([property()], PkStatePanel.prototype, "heading", void 0);
+__decorate([property({
 	type: Number,
 	attribute: "heading-level"
 })], PkStatePanel.prototype, "headingLevel", void 0);
-__decorate([n()], PkStatePanel.prototype, "icon", void 0);
-__decorate([n({
+__decorate([property()], PkStatePanel.prototype, "icon", void 0);
+__decorate([property({
 	type: Boolean,
 	attribute: "hide-icon",
 	reflect: true
 })], PkStatePanel.prototype, "hideIcon", void 0);
-__decorate([n({ reflect: true })], PkStatePanel.prototype, "announce", void 0);
-__decorate([n({ attribute: "details-label" })], PkStatePanel.prototype, "detailsLabel", void 0);
-__decorate([n({
+__decorate([property({ reflect: true })], PkStatePanel.prototype, "announce", void 0);
+__decorate([property({ attribute: "details-label" })], PkStatePanel.prototype, "detailsLabel", void 0);
+__decorate([property({
 	type: Boolean,
 	attribute: "details-open",
 	reflect: true
 })], PkStatePanel.prototype, "detailsOpen", void 0);
-__decorate([n({
+__decorate([property({
 	type: Boolean,
 	reflect: true
 })], PkStatePanel.prototype, "copyable", void 0);
-__decorate([n({ attribute: "copy-label" })], PkStatePanel.prototype, "copyLabel", void 0);
-__decorate([n({ attribute: "copied-label" })], PkStatePanel.prototype, "copiedLabel", void 0);
-__decorate([n({ attribute: "copy-error-label" })], PkStatePanel.prototype, "copyErrorLabel", void 0);
-__decorate([e("slot[name=\"details\"]")], PkStatePanel.prototype, "detailsSlot", void 0);
-__decorate([e("pk-copy-button.copy")], PkStatePanel.prototype, "copyButton", void 0);
-__decorate([r()], PkStatePanel.prototype, "copyStatus", void 0);
-__decorate([r()], PkStatePanel.prototype, "copyFailed", void 0);
+__decorate([property({ attribute: "copy-label" })], PkStatePanel.prototype, "copyLabel", void 0);
+__decorate([property({ attribute: "copied-label" })], PkStatePanel.prototype, "copiedLabel", void 0);
+__decorate([property({ attribute: "copy-error-label" })], PkStatePanel.prototype, "copyErrorLabel", void 0);
+__decorate([query("slot[name=\"details\"]")], PkStatePanel.prototype, "detailsSlot", void 0);
+__decorate([query("pk-copy-button.copy")], PkStatePanel.prototype, "copyButton", void 0);
+__decorate([state()], PkStatePanel.prototype, "copyStatus", void 0);
+__decorate([state()], PkStatePanel.prototype, "copyFailed", void 0);
 PkStatePanel = __decorate([customElement("pk-state-panel")], PkStatePanel);
 //#endregion
 export { PkStatePanel as t };
+
+//# sourceMappingURL=pk-state-panel-BjL_ch5N.js.map

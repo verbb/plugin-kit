@@ -43599,6 +43599,14 @@
               "name": "--pk-state-panel-icon-background"
             },
             {
+              "description": "Colour of the `page` layout's rings.",
+              "name": "--pk-state-panel-ring-color"
+            },
+            {
+              "description": "Colour that fills the `page` layout's rings, strongest at the centre.",
+              "name": "--pk-state-panel-ring-fill"
+            },
+            {
               "description": "Icon container width and height.",
               "name": "--pk-state-panel-icon-shell-size"
             },
@@ -43723,6 +43731,17 @@
               "default": "'default'",
               "description": "Overall density, including typography, icons, spacing, details, and actions.",
               "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "layout",
+              "type": {
+                "text": "PkStatePanelLayout"
+              },
+              "default": "'region'",
+              "description": "`region` replaces part of a page, such as a table or card. `page` is the whole page's content, with a larger\nicon or spot illustration set in fading rings and its own scale, so `size` has no effect.",
+              "attribute": "layout",
               "reflects": true
             },
             {
@@ -44076,6 +44095,15 @@
               "default": "'default'",
               "description": "Overall density, including typography, icons, spacing, details, and actions.",
               "fieldName": "size"
+            },
+            {
+              "name": "layout",
+              "type": {
+                "text": "PkStatePanelLayout"
+              },
+              "default": "'region'",
+              "description": "`region` replaces part of a page, such as a table or card. `page` is the whole page's content, with a larger\nicon or spot illustration set in fading rings and its own scale, so `size` has no effect.",
+              "fieldName": "layout"
             },
             {
               "name": "heading",
