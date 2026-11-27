@@ -1,5 +1,5 @@
-import { _ as i, g as b, l as n, u as customElement } from "../../chunks/lit-VNWk8W1D.js";
-import { c as __decorate, l as PkElement } from "../../chunks/pk-base-BZ-cbOC_.js";
+import { _ as i, g as b, l as n, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
+import { c as __decorate, l as PkElement } from "../../chunks/pk-base-DljpYl24.js";
 //#region src/components/button-group/pk-button-group-separator.styles.ts
 var pkButtonGroupSeparatorStyles = i`
     @layer pk-component {

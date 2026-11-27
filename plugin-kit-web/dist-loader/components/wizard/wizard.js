@@ -1,8 +1,8 @@
 import { n as uniqueId } from "../../chunks/pk-a11y-BvsOWgJb.js";
-import { _ as i, c as r, g as b, l as n, m as A, s as e, u as customElement } from "../../chunks/lit-VNWk8W1D.js";
-import { c as __decorate, l as PkElement } from "../../chunks/pk-base-BZ-cbOC_.js";
+import { _ as i, c as r, g as b, l as n, m as A, s as e, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
+import { c as __decorate, l as PkElement } from "../../chunks/pk-base-DljpYl24.js";
 import { t as HasSlotController } from "../../chunks/has-slot-DJv86HKx.js";
-import "../../chunks/pk-button-Bf21dtz_.js";
+import "../../chunks/pk-button-Dp7klHmF.js";
 import { PkWizardStep } from "./wizard-step.js";
 //#region src/events/pk-wizard.ts
 /** Emitted before a wizard moves to another step. Prevent it to stay, for example while validating. */

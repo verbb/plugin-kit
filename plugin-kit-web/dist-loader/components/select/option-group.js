@@ -1,6 +1,6 @@
 import { n as uniqueId } from "../../chunks/pk-a11y-BvsOWgJb.js";
-import { _ as i, g as b, l as n, u as customElement } from "../../chunks/lit-VNWk8W1D.js";
-import { c as __decorate, l as PkElement } from "../../chunks/pk-base-BZ-cbOC_.js";
+import { _ as i, g as b, l as n, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
+import { c as __decorate, l as PkElement } from "../../chunks/pk-base-DljpYl24.js";
 //#region src/components/select/pk-option-group.styles.ts
 var pkOptionGroupStyles = i`
     @layer pk-component {

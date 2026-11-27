@@ -32,6 +32,7 @@ export * from './Calendar.js';
 export * from './CodeEditor.js';
 export * from './ColorInput.js';
 export * from './CheckboxSelect.js';
+export * from './ChoiceCards.js';
 export * from './DatePicker.js';
 export * from './Input.js';
 export * from './ImageBrowser.js';

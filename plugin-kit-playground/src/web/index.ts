@@ -20,6 +20,7 @@ export * from './tooltip.js';
 export * from './lightswitch.js';
 export * from './button-group.js';
 export * from './checkbox-select.js';
+export * from './choice-cards.js';
 export * from './color-input.js';
 export * from './calendar.js';
 export * from './editable-table.js';

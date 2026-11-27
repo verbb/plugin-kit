@@ -7,6 +7,7 @@ export * from './components/button-group/index.js';
 export * from './components/chart/index.js';
 export * from './components/checkbox/index.js';
 export * from './components/checkbox-select/index.js';
+export * from './components/choice-cards/index.js';
 export * from './components/code-editor/index.js';
 export * from './components/combobox/index.js';
 export * from './components/input/index.js';

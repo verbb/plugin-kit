@@ -1,2 +1,2 @@
-import { a as nextRowId, i as isCustomColumn, r as getCustomCellSlotName, t as PkEditableTable } from "../../chunks/pk-editable-table-DXYwp-mw.js";
+import { a as nextRowId, i as isCustomColumn, r as getCustomCellSlotName, t as PkEditableTable } from "../../chunks/pk-editable-table-CLiE7CLU.js";
 export { PkEditableTable, getCustomCellSlotName, isCustomColumn, nextRowId };

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Added
+- Added `pk-choice-cards` and `pk-choice-card`, a form-associated group of selectable cards, each with a title and an optional description, media and badge. A group is single select by default, with one tab stop and arrow-key selection like `pk-radio-group`, or allows several with `multiple`, which submits each selected value as its own form entry. `columns` lays the cards out in 1 to 6 columns or `auto`, and fixed columns drop to one column when the cards would be narrower than `--pk-choice-cards-min-width`. `joined` shares borders in a single row or column, `size="sm"` suits compact presets, `indicator` puts the radio or checkbox at the `start`, in the top corner (`end`) or hides it in a single group (`none`), `media-position="top"` puts a card's media above its text, and `disabled-reason` explains a disabled card in a tooltip.
+
 ## 2.3.0 - 2026-11-24
 
 ### Added

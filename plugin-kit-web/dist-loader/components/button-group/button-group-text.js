@@ -1,6 +1,6 @@
-import { _ as i, g as b, u as customElement } from "../../chunks/lit-VNWk8W1D.js";
-import { c as __decorate, l as PkElement } from "../../chunks/pk-base-BZ-cbOC_.js";
-import { n as buttonGroupCornerRadiusStyles } from "../../chunks/button-group-item.styles-BVoJRuw5.js";
+import { _ as i, g as b, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
+import { c as __decorate, l as PkElement } from "../../chunks/pk-base-DljpYl24.js";
+import { n as buttonGroupCornerRadiusStyles } from "../../chunks/button-group-item.styles-DuStDG_V.js";
 //#region src/components/button-group/pk-button-group-text.styles.ts
 var pkButtonGroupTextStyles = [buttonGroupCornerRadiusStyles(".text", "var(--pk-radius-lg)"), i`
         @layer pk-component {

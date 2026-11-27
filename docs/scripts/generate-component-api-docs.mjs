@@ -42,6 +42,7 @@ const PAGE_APIS = {
     'chart.md': { tags: ['pk-line-chart', 'pk-bar-chart', 'pk-donut-chart', 'pk-funnel-chart'] },
     'checkbox.md': { tags: ['pk-checkbox'] },
     'checkbox-select.md': { tags: ['pk-checkbox-select'] },
+    'choice-cards.md': { tags: ['pk-choice-cards', 'pk-choice-card'] },
     'code-editor.md': { tags: ['pk-code-editor'] },
     'color-input.md': { tags: ['pk-color-input'] },
     'autocomplete.md': { tags: ['pk-autocomplete'] },
@@ -113,6 +114,9 @@ const FIELD_DENY = new Set([
 /** Events inherited from bases that are not part of the component surface. */
 const EVENT_DENY = new Set([
     'pk-error',
+    // Internal messages from `pk-choice-card` to its group.
+    'pk-choice-card-toggle',
+    'pk-choice-card-sync',
 ]);
 
 /**

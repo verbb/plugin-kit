@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Choice cards regression</title>
+    <style>
+        body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; }
+    </style>
+</head>
+<body>
+    <script type="module">
+        import '@verbb/plugin-kit-web/components/choice-cards/pk-choice-card.js';
+        import '@verbb/plugin-kit-web/components/choice-cards/pk-choice-cards.js';
+
+        await Promise.all([
+            customElements.whenDefined('pk-choice-card'),
+            customElements.whenDefined('pk-choice-cards'),
+        ]);
+        document.body.dataset.ready = 'true';
+    </script>
+</body>
+</html>

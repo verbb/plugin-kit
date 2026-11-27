@@ -16816,6 +16816,1717 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/choice-cards/pk-choice-card.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One card in `pk-choice-cards`. The group owns selection, keyboard handling and the submitted value, and sets the\ngroup-level state on each card.\n\nDon't put links, buttons or other interactive content inside a card, because the whole card is the control.",
+          "name": "PkChoiceCard",
+          "cssParts": [
+            {
+              "description": "The card",
+              "name": "base"
+            },
+            {
+              "description": "The native radio or checkbox input, visually hidden",
+              "name": "input"
+            },
+            {
+              "description": "The radio circle or checkbox square",
+              "name": "indicator"
+            },
+            {
+              "description": "Media wrapper",
+              "name": "media"
+            },
+            {
+              "description": "Wrapper for the title and description",
+              "name": "body"
+            },
+            {
+              "description": "Title row, holding the title and badge",
+              "name": "title"
+            },
+            {
+              "description": "Badge wrapper",
+              "name": "badge"
+            },
+            {
+              "description": "Description wrapper",
+              "name": "description"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The card's title",
+              "name": ""
+            },
+            {
+              "description": "Supporting text, read as the control's description",
+              "name": "description"
+            },
+            {
+              "description": "An icon, logo, image or illustration",
+              "name": "media"
+            },
+            {
+              "description": "A short status label after the title, such as “Recommended”",
+              "name": "badge"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Value submitted when this card is selected. Give every card a non-empty value, such as `none` for a “None” card.",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the card and removes it from the tab order.",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabledReason",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Why the card is disabled. Shown in a tooltip and read as part of the card's description.",
+              "attribute": "disabled-reason"
+            },
+            {
+              "kind": "field",
+              "name": "mediaPosition",
+              "type": {
+                "text": "PkChoiceCardMediaPosition"
+              },
+              "default": "'start'",
+              "description": "Places the `media` slot beside the text (`start`) or above it (`top`).",
+              "attribute": "media-position",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the card is selected. Set by `pk-choice-cards` from its value.",
+              "attribute": "checked",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "input",
+              "type": {
+                "text": "HTMLInputElement | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "hasRendered",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "hasSlotController",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, 'description', 'media', 'badge')"
+            },
+            {
+              "kind": "method",
+              "name": "focusControl",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Focuses the card's input."
+            },
+            {
+              "kind": "method",
+              "name": "stopNativeInput",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ],
+              "description": "The native `input` event is composed, so it would reach the group's listeners before the group decides."
+            },
+            {
+              "kind": "method",
+              "name": "handleChange",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderIndicator",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ mode: 'open', delegatesFocus: true, }",
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "pkRenderFailed",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false",
+              "description": "When set, subclasses should skip normal render — base shows a minimal error shell.",
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "handleRenderFailure",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "error",
+                  "type": {
+                    "text": "unknown"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "pk-choice-card-sync",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "pk-choice-card-toggle",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "pk-error",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Value submitted when this card is selected. Give every card a non-empty value, such as `none` for a “None” card.",
+              "fieldName": "value"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the card and removes it from the tab order.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "disabled-reason",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Why the card is disabled. Shown in a tooltip and read as part of the card's description.",
+              "fieldName": "disabledReason"
+            },
+            {
+              "name": "media-position",
+              "type": {
+                "text": "PkChoiceCardMediaPosition"
+              },
+              "default": "'start'",
+              "description": "Places the `media` slot beside the text (`start`) or above it (`top`).",
+              "fieldName": "mediaPosition"
+            },
+            {
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the card is selected. Set by `pk-choice-cards` from its value.",
+              "fieldName": "checked"
+            }
+          ],
+          "superclass": {
+            "name": "PkElement",
+            "module": "/src/base/pk-element.js"
+          },
+          "tagName": "pk-choice-card",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PkChoiceCard",
+          "declaration": {
+            "name": "PkChoiceCard",
+            "module": "src/components/choice-cards/pk-choice-card.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "pk-choice-card",
+          "declaration": {
+            "name": "PkChoiceCard",
+            "module": "src/components/choice-cards/pk-choice-card.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/choice-cards/pk-choice-cards.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A group of selectable cards, each with a title and optional description, media and badge. Single select by\ndefault, like a radio group, or several with `multiple`, like a set of checkboxes.",
+          "name": "PkChoiceCards",
+          "cssProperties": [
+            {
+              "description": "Narrowest a card gets before the grid wraps (`columns=\"auto\"`) or drops to one column (fixed columns). Defaults to 180px, or 110px with `size=\"sm\"`.",
+              "name": "--pk-choice-cards-min-width"
+            },
+            {
+              "description": "Space between cards. Defaults to 0.5rem, or 0.375rem with `size=\"sm\"`.",
+              "name": "--pk-choice-cards-gap"
+            },
+            {
+              "description": "Padding inside each card.",
+              "name": "--pk-choice-cards-padding"
+            },
+            {
+              "description": "Border, ring and indicator colour of a selected card.",
+              "name": "--pk-choice-cards-selected-color"
+            },
+            {
+              "description": "Background of a selected card.",
+              "name": "--pk-choice-cards-selected-background"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "Form control wrapper",
+              "name": "form-control"
+            },
+            {
+              "description": "Label text",
+              "name": "label"
+            },
+            {
+              "description": "Instructions text",
+              "name": "instructions"
+            },
+            {
+              "description": "Cards container",
+              "name": "cards"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Group label",
+              "name": "label"
+            },
+            {
+              "description": "Instructions text",
+              "name": "instructions"
+            },
+            {
+              "description": "Alias for `instructions`",
+              "name": "hint"
+            },
+            {
+              "description": "`pk-choice-card` items",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ mode: 'open', delegatesFocus: true, }",
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validators",
+              "type": {
+                "text": "PkValidator[]"
+              },
+              "default": "[]",
+              "static": true,
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "assumeInteractionOn",
+              "type": {
+                "text": "string[]"
+              },
+              "default": "['change']",
+              "description": "Events that must all fire before `:user-invalid` applies — override per component.",
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hasSlotController",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, 'instructions', 'hint', 'label')"
+            },
+            {
+              "kind": "field",
+              "name": "_value",
+              "type": {
+                "text": "string[] | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "PkChoiceCardsValue"
+              },
+              "description": "The selected value. It's a string in a single group, or an array of strings with `multiple`, where each\nselected value is submitted as its own form entry."
+            },
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "type": {
+                "text": "string[]"
+              },
+              "default": "[]",
+              "description": "Initial value, reflected as the `value` attribute and restored when the form resets. Use a JSON array, such\nas `value='[\"oak\",\"walnut\"]'`, to select several cards in a `multiple` group.",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "multiple",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Allows several cards to be selected, each shown with a checkbox.",
+              "attribute": "multiple",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "columns",
+              "type": {
+                "text": "PkChoiceCardsColumns"
+              },
+              "default": "1",
+              "description": "Number of columns, from 1 to 6, or `auto` to fit as many cards to a row as `--pk-choice-cards-min-width`\nallows. Fixed columns drop to one column when the cards would be narrower than the minimum width.",
+              "attribute": "columns",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "PkChoiceCardsSize"
+              },
+              "default": "'default'",
+              "description": "`sm` suits compact preset tiles with a short hint.",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "indicator",
+              "type": {
+                "text": "PkChoiceCardsIndicator"
+              },
+              "default": "'start'",
+              "description": "Where each card shows its radio or checkbox, either `start`, `end` (the top corner) or `none`. A `multiple`\ngroup always shows its checkboxes, so `none` applies only to a single group.",
+              "attribute": "indicator",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "joined",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Removes the gap so the cards share borders, with only the outer corners rounded. Applies to one column, or one\nrow with as many columns as cards. A joined row becomes a joined stack when it drops to one column, and\n`columns=\"auto\"` or a wrapping grid stays apart.",
+              "attribute": "joined",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "invalid",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Marks the group invalid (visual and ARIA).",
+              "attribute": "invalid",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Group label.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "instructions",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Instructions shown under the label.",
+              "attribute": "instructions"
+            },
+            {
+              "kind": "field",
+              "name": "ariaLabel",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "description": "Accessible name for the group when it has no visible label.",
+              "attribute": "aria-label"
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "PkChoiceCard[]"
+              },
+              "privacy": "private",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "stacked",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "A fixed-column grid too narrow for its minimum card width shows one column."
+            },
+            {
+              "kind": "field",
+              "name": "cardsElement",
+              "type": {
+                "text": "HTMLElement | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "minWidthProbe",
+              "type": {
+                "text": "HTMLElement | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "resizeObserver",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "measureFrame",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "selectedValues",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "The selected values as a list, whichever mode the group is in.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "syncFormValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resetToDefaultValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "restoreFormState",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationTarget",
+              "type": {
+                "text": "HTMLElement | undefined"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "getAllCards",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "PkChoiceCard[]"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "syncItems",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "getEnabledItems",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "PkChoiceCard[]"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resolveJoin",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "PkChoiceCardJoin"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "count",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "How the cards join, given the columns that are showing."
+            },
+            {
+              "kind": "method",
+              "name": "applySelection",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncTabStops",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "cards",
+                  "type": {
+                    "text": "PkChoiceCard[]"
+                  }
+                }
+              ],
+              "description": "A single group has one tab stop, on the selected card or else the first enabled one, and the arrow keys move\nbetween cards. In a multiple group every enabled card is a tab stop."
+            },
+            {
+              "kind": "field",
+              "name": "measureColumns",
+              "privacy": "private",
+              "description": "Checks whether fixed columns fit at the minimum card width, falling back to one column when they don't."
+            },
+            {
+              "kind": "method",
+              "name": "findCard",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "PkChoiceCard | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleCardSync",
+              "privacy": "private",
+              "description": "A card's own `value` or `disabled` changed, which can move the selection or the tab stop."
+            },
+            {
+              "kind": "field",
+              "name": "handleCardToggle",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "handleKeyDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "select",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "values",
+                  "type": {
+                    "text": "string[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "emitValueChange",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "input",
+              "type": {
+                "text": "HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | undefined"
+              },
+              "description": "Shadow native control for `MirrorValidator`.",
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "description": "Name submitted with form data.",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the control and excludes it from constraint validation.",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Marks the control as required for form submission.",
+              "attribute": "required",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "customError",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "description": "Custom validation message; also settable via `setCustomValidity()`.",
+              "attribute": "custom-error",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "valueHasChanged",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hasInteracted",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "emittedEvents",
+              "type": {
+                "text": "string[]"
+              },
+              "privacy": "private",
+              "default": "[]",
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hostAriaMirror",
+              "type": {
+                "text": "HostAriaMirror | undefined"
+              },
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "getAriaMirrorTarget",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | null"
+                }
+              },
+              "description": "Focusable native control that receives mirrored field-shell ARIA.",
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncStandaloneAria",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Standalone label/instructions wiring when no external field shell is present.",
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "connectHostAriaMirror",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncHostAriaMirror",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "isDisabled",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                },
+                {
+                  "name": "_reason",
+                  "optional": true,
+                  "type": {
+                    "text": "'restore' | 'autocomplete'"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "type": {
+                "text": "NodeList"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "getForm",
+              "return": {
+                "type": {
+                  "text": "HTMLFormElement | null"
+                }
+              },
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Runs constraint validation without showing the browser UI.",
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Runs constraint validation and shows the browser UI when invalid.",
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resetValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Clears custom errors and re-syncs validity state.",
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Sets or clears a custom validation message.",
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "allValidators",
+              "type": {
+                "text": "PkValidator[]"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setFormValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                },
+                {
+                  "name": "state",
+                  "optional": true,
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                },
+                {
+                  "name": "state",
+                  "optional": true,
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "updateValidity",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncCustomStates",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setState",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "active",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "emitInvalid",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "handleInteraction",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "pkRenderFailed",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false",
+              "description": "When set, subclasses should skip normal render — base shows a minimal error shell.",
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "handleRenderFailure",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "error",
+                  "type": {
+                    "text": "unknown"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "pk-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "When the selection changes. `{ value: string | string[] }`"
+            },
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              },
+              "description": "When the selection changes"
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "When the selection changes"
+            },
+            {
+              "name": "pk-error",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string[]"
+              },
+              "default": "[]",
+              "description": "Initial value, reflected as the `value` attribute and restored when the form resets. Use a JSON array, such\nas `value='[\"oak\",\"walnut\"]'`, to select several cards in a `multiple` group.",
+              "fieldName": "defaultValue"
+            },
+            {
+              "name": "multiple",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Allows several cards to be selected, each shown with a checkbox.",
+              "fieldName": "multiple"
+            },
+            {
+              "name": "columns",
+              "type": {
+                "text": "PkChoiceCardsColumns"
+              },
+              "default": "1",
+              "description": "Number of columns, from 1 to 6, or `auto` to fit as many cards to a row as `--pk-choice-cards-min-width`\nallows. Fixed columns drop to one column when the cards would be narrower than the minimum width.",
+              "fieldName": "columns"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "PkChoiceCardsSize"
+              },
+              "default": "'default'",
+              "description": "`sm` suits compact preset tiles with a short hint.",
+              "fieldName": "size"
+            },
+            {
+              "name": "indicator",
+              "type": {
+                "text": "PkChoiceCardsIndicator"
+              },
+              "default": "'start'",
+              "description": "Where each card shows its radio or checkbox, either `start`, `end` (the top corner) or `none`. A `multiple`\ngroup always shows its checkboxes, so `none` applies only to a single group.",
+              "fieldName": "indicator"
+            },
+            {
+              "name": "joined",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Removes the gap so the cards share borders, with only the outer corners rounded. Applies to one column, or one\nrow with as many columns as cards. A joined row becomes a joined stack when it drops to one column, and\n`columns=\"auto\"` or a wrapping grid stays apart.",
+              "fieldName": "joined"
+            },
+            {
+              "name": "invalid",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Marks the group invalid (visual and ARIA).",
+              "fieldName": "invalid"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Group label.",
+              "fieldName": "label"
+            },
+            {
+              "name": "instructions",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Instructions shown under the label.",
+              "fieldName": "instructions"
+            },
+            {
+              "name": "aria-label",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "description": "Accessible name for the group when it has no visible label.",
+              "fieldName": "ariaLabel"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "description": "Name submitted with form data.",
+              "fieldName": "name",
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the control and excludes it from constraint validation.",
+              "fieldName": "disabled",
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Marks the control as required for form submission.",
+              "fieldName": "required",
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "name": "custom-error",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "description": "Custom validation message; also settable via `setCustomValidity()`.",
+              "fieldName": "customError",
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "PkFormAssociatedElement",
+            "module": "/src/base/pk-form-associated-element.js"
+          },
+          "tagName": "pk-choice-cards",
+          "customElement": true,
+          "cssStates": [
+            {
+              "name": "disabled",
+              "description": "The control is disabled.",
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "name": "required",
+              "description": "The control is required.",
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "name": "optional",
+              "description": "The control is not required.",
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "name": "invalid",
+              "description": "The control currently fails constraint validation.",
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "name": "valid",
+              "description": "The control currently passes constraint validation.",
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "name": "user-invalid",
+              "description": "Invalid after the user has interacted with the control.",
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            },
+            {
+              "name": "user-valid",
+              "description": "Valid after the user has interacted with the control.",
+              "inheritedFrom": {
+                "name": "PkFormAssociatedElement",
+                "module": "src/base/pk-form-associated-element.ts"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PkChoiceCards",
+          "declaration": {
+            "name": "PkChoiceCards",
+            "module": "src/components/choice-cards/pk-choice-cards.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "pk-choice-cards",
+          "declaration": {
+            "name": "PkChoiceCards",
+            "module": "src/components/choice-cards/pk-choice-cards.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/code-editor/pk-code-editor.ts",
       "declarations": [
         {

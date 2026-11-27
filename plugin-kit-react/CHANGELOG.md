@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Added
+- Added `ChoiceCards` and `ChoiceCard`, with `onPkChange`, `onInput` and `onChange`, facades over the new `pk-choice-cards` and `pk-choice-card`.
+
 ## 2.3.0 - 2026-11-24
 
 ### Added

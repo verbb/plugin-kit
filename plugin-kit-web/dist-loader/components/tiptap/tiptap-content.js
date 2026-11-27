@@ -1,7 +1,7 @@
-import { _ as i, g as b, l as n, s as e, u as customElement } from "../../chunks/lit-VNWk8W1D.js";
-import { c as __decorate, l as PkElement } from "../../chunks/pk-base-BZ-cbOC_.js";
+import { _ as i, g as b, l as n, s as e, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
+import { c as __decorate, l as PkElement } from "../../chunks/pk-base-DljpYl24.js";
 import { A as Editor } from "../../chunks/tiptap-DYSRDaas.js";
-import { a as refreshVariableTagPresentation, i as createVariableTagDomNodeView, s as createTiptapExtensions, t as tiptapContentProseMirrorStyles } from "../../chunks/tiptap.styles-CgFh9EJK.js";
+import { a as refreshVariableTagPresentation, i as createVariableTagDomNodeView, s as createTiptapExtensions, t as tiptapContentProseMirrorStyles } from "../../chunks/tiptap.styles-BfQK99EB.js";
 import { r as valueToContent } from "../../chunks/editor-CS16rBkM.js";
 //#region src/components/tiptap/pk-tiptap-content.styles.ts
 var pkTiptapContentStyles = i`

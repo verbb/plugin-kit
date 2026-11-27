@@ -1,5 +1,5 @@
-import { _ as i, a as o, g as b, l as n, m as A, s as e, u as customElement } from "../../chunks/lit-VNWk8W1D.js";
-import { c as __decorate, l as PkElement } from "../../chunks/pk-base-BZ-cbOC_.js";
+import { _ as i, g as b, i as o, l as n, m as A, s as e, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
+import { c as __decorate, l as PkElement } from "../../chunks/pk-base-DljpYl24.js";
 //#region src/components/input-group/pk-input-group-input.styles.ts
 var pkInputGroupInputStyles = i`
     @layer pk-component {

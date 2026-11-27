@@ -14,6 +14,8 @@ import { PkButtonGroupSeparator } from './components/button-group/pk-button-grou
 import { PkButtonGroupText } from './components/button-group/pk-button-group-text.js';
 import { PkCheckbox } from './components/checkbox/pk-checkbox.js';
 import { PkCheckboxSelect } from './components/checkbox-select/pk-checkbox-select.js';
+import { PkChoiceCard } from './components/choice-cards/pk-choice-card.js';
+import { PkChoiceCards } from './components/choice-cards/pk-choice-cards.js';
 import { PkCodeEditor } from './components/code-editor/pk-code-editor.js';
 import { PkColorInput } from './components/color-input/pk-color-input.js';
 import { PkCalendar } from './components/calendar/pk-calendar.js';
@@ -71,6 +73,7 @@ export * from './components/button/index.js';
 export * from './components/button-group/index.js';
 export * from './components/checkbox/index.js';
 export * from './components/checkbox-select/index.js';
+export * from './components/choice-cards/index.js';
 export * from './components/input/index.js';
 export * from './components/input-group/index.js';
 export * from './components/textarea/index.js';
@@ -109,6 +112,8 @@ export {
     PkButtonGroupText,
     PkCheckbox,
     PkCheckboxSelect,
+    PkChoiceCard,
+    PkChoiceCards,
     PkColorInput,
     PkCodeEditor,
     PkCalendar,
@@ -169,6 +174,8 @@ const COMPONENTS: [string, CustomElementConstructor][] = [
     ['pk-button', PkButton],
     ['pk-checkbox', PkCheckbox],
     ['pk-checkbox-select', PkCheckboxSelect],
+    ['pk-choice-card', PkChoiceCard],
+    ['pk-choice-cards', PkChoiceCards],
     ['pk-color-input', PkColorInput],
     ['pk-code-editor', PkCodeEditor],
     ['pk-input', PkInput],

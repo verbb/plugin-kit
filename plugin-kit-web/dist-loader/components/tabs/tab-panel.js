@@ -1,5 +1,5 @@
-import { _ as i, g as b, l as n, m as A, u as customElement } from "../../chunks/lit-VNWk8W1D.js";
-import { c as __decorate, l as PkElement } from "../../chunks/pk-base-BZ-cbOC_.js";
+import { _ as i, g as b, l as n, m as A, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
+import { c as __decorate, l as PkElement } from "../../chunks/pk-base-DljpYl24.js";
 //#region src/components/tabs/pk-tab-panel-base.ts
 /** Shared tab panel behaviour for all tab variants. */
 var PkTabPanelBase = class extends PkElement {

@@ -55,6 +55,16 @@ export async function registerPkCheckboxSelect(): Promise<void> {
     await import('./components/checkbox-select/pk-checkbox-select.js');
 }
 
+/** Register `pk-choice-card` only (async side-effect import). */
+export async function registerPkChoiceCard(): Promise<void> {
+    await import('./components/choice-cards/pk-choice-card.js');
+}
+
+/** Register `pk-choice-cards` only (async side-effect import). */
+export async function registerPkChoiceCards(): Promise<void> {
+    await import('./components/choice-cards/pk-choice-cards.js');
+}
+
 /** Register `pk-code-editor` only (async side-effect import). */
 export async function registerPkCodeEditor(): Promise<void> {
     await import('./components/code-editor/pk-code-editor.js');

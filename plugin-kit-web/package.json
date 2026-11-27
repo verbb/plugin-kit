@@ -244,6 +244,26 @@
             "import": "./dist/components/checkbox/pk-checkbox.js",
             "default": "./dist/components/checkbox/pk-checkbox.js"
         },
+        "./components/choice-cards/pk-choice-card.js": {
+            "types": "./dist/components/choice-cards/pk-choice-card.d.ts",
+            "import": "./dist/components/choice-cards/pk-choice-card.js",
+            "default": "./dist/components/choice-cards/pk-choice-card.js"
+        },
+        "./components/choice-cards/pk-choice-card": {
+            "types": "./dist/components/choice-cards/pk-choice-card.d.ts",
+            "import": "./dist/components/choice-cards/pk-choice-card.js",
+            "default": "./dist/components/choice-cards/pk-choice-card.js"
+        },
+        "./components/choice-cards/pk-choice-cards.js": {
+            "types": "./dist/components/choice-cards/pk-choice-cards.d.ts",
+            "import": "./dist/components/choice-cards/pk-choice-cards.js",
+            "default": "./dist/components/choice-cards/pk-choice-cards.js"
+        },
+        "./components/choice-cards/pk-choice-cards": {
+            "types": "./dist/components/choice-cards/pk-choice-cards.d.ts",
+            "import": "./dist/components/choice-cards/pk-choice-cards.js",
+            "default": "./dist/components/choice-cards/pk-choice-cards.js"
+        },
         "./components/code-editor/pk-code-editor.js": {
             "types": "./dist/components/code-editor/pk-code-editor.d.ts",
             "import": "./dist/components/code-editor/pk-code-editor.js",
@@ -883,6 +903,16 @@
             "types": "./dist/components/checkbox-select.d.ts",
             "import": "./dist/components/checkbox-select.js",
             "default": "./dist/components/checkbox-select.js"
+        },
+        "./components/choice-cards.js": {
+            "types": "./dist/components/choice-cards.d.ts",
+            "import": "./dist/components/choice-cards.js",
+            "default": "./dist/components/choice-cards.js"
+        },
+        "./components/choice-cards": {
+            "types": "./dist/components/choice-cards.d.ts",
+            "import": "./dist/components/choice-cards.js",
+            "default": "./dist/components/choice-cards.js"
         },
         "./components/code-editor.js": {
             "types": "./dist/components/code-editor.d.ts",

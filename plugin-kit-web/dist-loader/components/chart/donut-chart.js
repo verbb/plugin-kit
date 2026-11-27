@@ -1,8 +1,8 @@
-import { _ as i, g as b, l as n, m as A, u as customElement } from "../../chunks/lit-VNWk8W1D.js";
-import { c as __decorate } from "../../chunks/pk-base-BZ-cbOC_.js";
+import { _ as i, g as b, l as n, m as A, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
+import { c as __decorate } from "../../chunks/pk-base-DljpYl24.js";
 import { t as createFormatter } from "../../chunks/format-gF_xvdEf.js";
 import { d as ArcElement, g as DoughnutController, h as Chart, u as withAlpha } from "../../chunks/shared-B5LmQVDq.js";
-import { r as pkChartStyles, t as PkChartElement } from "../../chunks/pk-chart-element-DIKprH-z.js";
+import { r as pkChartStyles, t as PkChartElement } from "../../chunks/pk-chart-element-d1MYdqPb.js";
 //#region src/components/chart/pk-donut-chart.ts
 Chart.register(DoughnutController, ArcElement);
 var toNumber = (value) => typeof value === "number" && Number.isFinite(value) ? Math.max(0, value) : 0;

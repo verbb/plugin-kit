@@ -20,6 +20,10 @@ export declare function registerPkCalendar(): Promise<void>;
 export declare function registerPkCheckbox(): Promise<void>;
 /** Register `pk-checkbox-select` only (async side-effect import). */
 export declare function registerPkCheckboxSelect(): Promise<void>;
+/** Register `pk-choice-card` only (async side-effect import). */
+export declare function registerPkChoiceCard(): Promise<void>;
+/** Register `pk-choice-cards` only (async side-effect import). */
+export declare function registerPkChoiceCards(): Promise<void>;
 /** Register `pk-code-editor` only (async side-effect import). */
 export declare function registerPkCodeEditor(): Promise<void>;
 /** Register `pk-color-input` only (async side-effect import). */

@@ -1,5 +1,5 @@
-import { _ as i, c as r, g as b, l as n, m as A, s as e, u as customElement } from "../../chunks/lit-VNWk8W1D.js";
-import { c as __decorate, l as PkElement } from "../../chunks/pk-base-BZ-cbOC_.js";
+import { _ as i, c as r, g as b, l as n, m as A, s as e, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
+import { c as __decorate, l as PkElement } from "../../chunks/pk-base-DljpYl24.js";
 import { t as HasSlotController } from "../../chunks/has-slot-DJv86HKx.js";
 //#region src/components/browser-frame/pk-browser-frame.styles.ts
 var pkBrowserFrameStyles = i`

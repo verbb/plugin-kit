@@ -18,6 +18,7 @@ import { renderCopyButtonPlayground } from './copy-button.js';
 import { renderTooltipPlayground } from './tooltip.js';
 import { renderButtonGroupPlayground } from './button-group.js';
 import { renderCheckboxSelectPlayground } from './checkbox-select.js';
+import { renderChoiceCardsPlayground } from './choice-cards.js';
 import { renderColorInputPlayground } from './color-input.js';
 import { renderCalendarPlayground } from './calendar.js';
 import { renderCodeEditorPlayground } from './code-editor.js';
@@ -63,6 +64,7 @@ const wcPlaygroundRenderers: Record<string, PlaygroundRenderer> = {
     combobox: renderComboboxPlayground,
     'radio-group': renderRadioGroupPlayground,
     'checkbox-select': renderCheckboxSelectPlayground,
+    'choice-cards': renderChoiceCardsPlayground,
     tabs: renderTabsPlayground,
     'scroll-area': renderScrollAreaPlayground,
     'color-input': renderColorInputPlayground,

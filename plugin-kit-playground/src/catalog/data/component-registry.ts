@@ -23,6 +23,7 @@ export const componentRegistry: ComponentRegistryEntry[] = [
     { id: 'calendar', title: 'Calendar', tier: 'composite', vanilla: true, react: true, description: 'Inline date grid — single date and range.', docsPath: '/components/calendar' },
     { id: 'checkbox', title: 'Checkbox', tier: 'ui', vanilla: true, react: true, description: 'Checkbox with optional label and hint.', docsPath: '/components/checkbox' },
     { id: 'checkbox-select', title: 'Checkbox Select', tier: 'react-only', vanilla: true, react: true, description: 'Checkbox list for multi-select.', docsPath: '/components/checkbox-select' },
+    { id: 'choice-cards', title: 'Choice Cards', tier: 'ui', vanilla: true, react: true, description: 'Selectable cards for one choice or several.', docsPath: '/components/choice-cards' },
     { id: 'code-editor', title: 'Code Editor', tier: 'composite', vanilla: true, react: true, description: 'CodeMirror field with syntax highlighting.', docsPath: '/components/code-editor' },
     { id: 'color-input', title: 'Color Input', tier: 'ui', vanilla: true, react: true, description: 'Color swatch and hex text field.', docsPath: '/components/color-input' },
     { id: 'combobox', title: 'Combobox', tier: 'ui', vanilla: true, react: true, description: 'Searchable select with filtering and chips.', docsPath: '/components/combobox' },

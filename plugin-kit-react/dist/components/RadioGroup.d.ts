@@ -17,7 +17,7 @@ export declare const RadioGroup: React.ForwardRefExoticComponent<Omit<Omit<React
     onInput?: ((e: Event) => void) | undefined;
     onChange?: ((e: Event) => void) | undefined;
 } & Partial<Omit<PkRadioGroup, keyof HTMLElement>> & React.RefAttributes<PkRadioGroup>, "ref"> & React.RefAttributes<PkRadioGroup>>;
-export declare const Radio: React.ForwardRefExoticComponent<Omit<Omit<React.HTMLAttributes<PkRadio>, "value" | "connectedCallback" | "disconnectedCallback" | "render" | "createRenderRoot" | "performUpdate" | "renderOptions" | "renderRoot" | "isUpdatePending" | "hasUpdated" | "addController" | "removeController" | "attributeChangedCallback" | "requestUpdate" | "updateComplete" | "updated" | "disabled" | "required" | "invalid" | "checked" | "onPkRadioSelect" | "forceDisabled" | "focusControl"> & {
+export declare const Radio: React.ForwardRefExoticComponent<Omit<Omit<React.HTMLAttributes<PkRadio>, "value" | "connectedCallback" | "disconnectedCallback" | "render" | "createRenderRoot" | "performUpdate" | "renderOptions" | "renderRoot" | "isUpdatePending" | "hasUpdated" | "addController" | "removeController" | "attributeChangedCallback" | "requestUpdate" | "updateComplete" | "updated" | "disabled" | "required" | "invalid" | "checked" | "forceDisabled" | "focusControl" | "onPkRadioSelect"> & {
     onPkRadioSelect?: ((e: Event) => void) | undefined;
 } & Partial<Omit<PkRadio, keyof HTMLElement>> & React.RefAttributes<PkRadio>, "ref"> & React.RefAttributes<PkRadio>>;
 export { PkRadioGroupElement, PkRadioElement };
