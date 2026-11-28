@@ -5,7 +5,7 @@ import { DataTableAction, DataTableColumn, DataTableDataSource, DataTableExportF
 export * from './model.js';
 export * from './persistence.js';
 /**
- * Record browser with a shared toolbar, semantic table and pagination footer.
+ * Record browser with a shared toolbar, semantic table and a footer with pagination or a record count.
  *
  * Give the table an `id` and add `<pk-data-table-toolbar for="that-id">` elsewhere on the page to
  * render the toolbar there instead, such as in a sticky page header. Toolbar slot content then
@@ -83,7 +83,8 @@ export declare class PkDataTable extends PkElement {
     view: DataTableView;
     /** Client mode processes all supplied rows. Remote mode never filters/sorts a partial page. */
     mode: 'client' | 'remote';
-    pagination: 'offset' | 'cursor';
+    /** Offset pages use `query.pageIndex`, cursor pages use `query.cursor`. `none` shows every row with a count and no paging controls. */
+    pagination: 'offset' | 'cursor' | 'none';
     /** Optional remote loader. Omit when the consuming application owns fetching. */
     dataSource?: DataTableDataSource;
     total?: number;
@@ -206,6 +207,11 @@ export declare class PkDataTable extends PkElement {
     private actionLabel;
     private activateAction;
     private renderRowActions;
+    /**
+     * An action's own icon from the registry, else its preset's. An unregistered name draws nothing,
+     * so a missing registration loses the icon rather than the action.
+     */
+    private actionIcon;
     private page;
     render(): import('lit-html').TemplateResult<1>;
 }

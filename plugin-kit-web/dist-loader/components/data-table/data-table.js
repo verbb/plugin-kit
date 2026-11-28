@@ -1,23 +1,24 @@
 import { n as translatePluginKit } from "../../chunks/translate-DrB3jtbL.js";
 import { a as o$1, c as r, d as o, g as b, h as D, l as n, m as A, r as l, t as c, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
 import { c as __decorate, l as PkElement } from "../../chunks/pk-base-DljpYl24.js";
-import "../../chunks/pk-copy-button-L5nTRCZ9.js";
-import { A as gripMove, E as ellipsis, G as magnifyingGlass, J as pen, S as clipboard, Z as slidersOutline, _ as chevronRight, g as chevronLeft, h as chevronDown, ot as xmark, v as chevronUp } from "../../chunks/svg-C4lXkZYF.js";
-import { n as renderIconHtml } from "../../chunks/render-Cdi93GN8.js";
-import "../../chunks/pk-button-Dp7klHmF.js";
+import { T as ellipsis, W as magnifyingGlass, X as slidersOutline, _ as chevronUp, at as xmark, g as chevronRight, h as chevronLeft, k as gripMove, m as chevronDown, q as pen, x as clipboard } from "../../chunks/icons-mH_O67E-.js";
+import { t as getIcon } from "../../chunks/registry-CJc164pT.js";
+import { n as renderIconHtml } from "../../chunks/render-C-pfUipf.js";
+import "../../chunks/pk-button-CEuqzyX2.js";
 import "../../chunks/pk-spinner-DujAB3HU.js";
-import "../../chunks/pk-state-panel-C9JnQu-I.js";
+import "../../chunks/pk-copy-button-CQC4YOq1.js";
+import "../../chunks/pk-state-panel-Dl04-I6J.js";
 import "../../chunks/pk-checkbox-DDOON0X7.js";
 import "../../chunks/pk-input-Dx_XL-p_.js";
-import "../../chunks/pk-dialog-C2cg4CBJ.js";
-import "../../chunks/pk-dropdown-item-zHp4ze93.js";
-import "../../chunks/pk-dropdown-menu-06CFAz9u.js";
-import "../../chunks/pk-status-label-BZhj5Uln.js";
+import "../../chunks/pk-dialog-DEjT2XKQ.js";
+import "../../chunks/pk-dropdown-item-CKRLs7rV.js";
+import "../../chunks/pk-dropdown-menu-Wdd-ZrS3.js";
+import "../../chunks/pk-status-label-CJIImevD.js";
 import "../../chunks/pk-button-group-DONKYOzt.js";
 import "../../chunks/pk-popover-53Tt9mnF.js";
-import "../../chunks/pk-option-1cob_5rz.js";
-import "../../chunks/pk-select-BFFDBZFE.js";
-import { t as dataTableStyles } from "../../chunks/styles-CEmBeJD7.js";
+import "../../chunks/pk-option-Bchj8DQ0.js";
+import "../../chunks/pk-select-BX4cIm3I.js";
+import { t as dataTableStyles } from "../../chunks/styles-pGhrExjl.js";
 //#region src/components/data-table/filter-model.ts
 /** The first operator preserves the original value-only filter semantics. */
 function dataTableFilterOperators(filter) {
@@ -198,6 +199,8 @@ var dataTableLabels = {
 	selected: "{count} selected",
 	range: "{start}–{end} of {total}",
 	unknownRange: "{start}–{end}",
+	total: "{total} records",
+	totalOne: "{total} record",
 	actions: "Actions for {id}",
 	editAction: "Edit",
 	moveAction: "Move",
@@ -230,7 +233,7 @@ function dataTableText(value) {
 	return value == null ? "" : Array.isArray(value) ? value.join(", ") : String(value);
 }
 /** Bounded local datasets only; remote consumers perform these operations at their endpoint. */
-function queryDataTable(rows, columns, filters, query, locale) {
+function queryDataTable(rows, columns, filters, query, locale, options = {}) {
 	const search = query.search.trim().toLocaleLowerCase(locale);
 	const matching = rows.filter((row) => {
 		if (search && !columns.some((column) => column.searchable !== false && dataTableText(dataTableValue(row, column)).toLocaleLowerCase(locale).includes(search))) return false;
@@ -254,6 +257,11 @@ function queryDataTable(rows, columns, filters, query, locale) {
 		}
 		return 0;
 	});
+	if (options.paginate === false) return {
+		rows: matching,
+		total: matching.length,
+		hasNext: false
+	};
 	const start = query.pageIndex * query.pageSize;
 	return {
 		rows: matching.slice(start, start + query.pageSize),
@@ -1075,7 +1083,7 @@ var PkDataTable = class PkDataTable extends PkElement {
 			this.emit("pk-query-change", { query: this.query });
 		}
 		const pageSize = Number.isFinite(this.query.pageSize) ? Math.max(1, Math.floor(this.query.pageSize)) : 25;
-		const pageIndex = Number.isFinite(this.query.pageIndex) ? Math.max(0, Math.floor(this.query.pageIndex)) : 0;
+		const pageIndex = this.pagination !== "none" && Number.isFinite(this.query.pageIndex) ? Math.max(0, Math.floor(this.query.pageIndex)) : 0;
 		if (pageSize !== this.query.pageSize || pageIndex !== this.query.pageIndex) this.query = {
 			...this.query,
 			pageSize,
@@ -1111,7 +1119,7 @@ var PkDataTable = class PkDataTable extends PkElement {
 			this.error = "";
 		}
 		if (this.mode === "client" && (changed.has("rows") || changed.has("query"))) {
-			const result = queryDataTable(this.rows, this.columns, this.filters, this.query, this.locale || void 0);
+			const result = queryDataTable(this.rows, this.columns, this.filters, this.query, this.locale || void 0, { paginate: this.pagination !== "none" });
 			const lastPage = Math.max(0, Math.ceil((result.total ?? 0) / this.query.pageSize) - 1);
 			if (this.query.pageIndex > lastPage) {
 				this.query = {
@@ -1398,7 +1406,7 @@ var PkDataTable = class PkDataTable extends PkElement {
 		if (this.mode === "client") return queryDataTable(this.rows, this.columns, this.filters, this.manualOrder ? {
 			...this.query,
 			sort: []
-		} : this.query, this.locale || void 0);
+		} : this.query, this.locale || void 0, { paginate: this.pagination !== "none" });
 		return this.dataSource ? this.loaded ?? { rows: [] } : {
 			rows: this.rows,
 			total: this.total,
@@ -1411,7 +1419,7 @@ var PkDataTable = class PkDataTable extends PkElement {
 		return Boolean(this.query.search.trim() || this.searchDraft?.trim() || Object.keys(this.query.filters).length || Object.keys(this.query.criteria ?? {}).length);
 	}
 	get canReorderRows() {
-		const count = this.mode === "client" ? Math.min(this.query.pageSize, this.rows.length - this.query.pageIndex * this.query.pageSize) : this.dataSource ? this.loaded?.rows.length ?? 0 : this.rows.length;
+		const count = this.mode === "client" ? this.pagination === "none" ? this.rows.length : Math.min(this.query.pageSize, this.rows.length - this.query.pageIndex * this.query.pageSize) : this.dataSource ? this.loaded?.rows.length ?? 0 : this.rows.length;
 		return this.manualOrder && !this.reorderDisabled && !this.loading && !this.error && !this.rowOrderFiltered && count > 1;
 	}
 	reorderRows(fromIndex, toIndex) {
@@ -1897,11 +1905,7 @@ var PkDataTable = class PkDataTable extends PkElement {
                     aria-label=${label}
                     .disabled=${Boolean(action.disabled)}
                     @click=${() => this.activateAction(action, row)}
-                    >${action.preset ? this.icon({
-				edit: pen,
-				move: gripMove,
-				delete: xmark
-			}[action.preset], "start") : this.actionLabel(action)}</pk-button>`;
+                    >${action.preset ? this.actionIcon(action) : b`${this.actionIcon(action)}${this.actionLabel(action)}`}</pk-button>`;
 		})}
             ${menu.length ? b`<pk-dropdown-menu placement="bottom-end"
                 @pk-select=${(event) => {
@@ -1915,9 +1919,21 @@ var PkDataTable = class PkDataTable extends PkElement {
                 ${menu.map((action) => b`<pk-dropdown-item
                     value=${action.id}
                     .disabled=${Boolean(action.disabled)}
-                    >${this.actionLabel(action)}</pk-dropdown-item>`)}
+                    >${action.icon ? this.actionIcon(action) : A}${this.actionLabel(action)}</pk-dropdown-item>`)}
             </pk-dropdown-menu>` : A}
         </div>`;
+	}
+	/**
+	* An action's own icon from the registry, else its preset's. An unregistered name draws nothing,
+	* so a missing registration loses the icon rather than the action.
+	*/
+	actionIcon(action) {
+		const icon = action.icon ? getIcon(action.icon) : action.preset ? {
+			edit: pen,
+			move: gripMove,
+			delete: xmark
+		}[action.preset] : void 0;
+		return icon ? this.icon(icon, "start") : A;
 	}
 	page(delta, result) {
 		const button = this.renderRoot.querySelectorAll(".pager pk-button")[delta > 0 ? 1 : 0];
@@ -1944,11 +1960,13 @@ var PkDataTable = class PkDataTable extends PkElement {
 		const sorting = this.loading && this.sortLoading;
 		const bodyLoading = this.loading && !sorting;
 		const proxy = this.layout === "index" && !this.hideFooter && this.hasHorizontalOverflow;
-		const count = this.text(result.total == null ? "unknownRange" : "range", {
+		const paged = this.pagination !== "none";
+		const total = result.total ?? result.rows.length;
+		const count = paged ? this.text(result.total == null ? "unknownRange" : "range", {
 			start,
 			end,
 			total: result.total ?? 0
-		});
+		}) : this.text(total === 1 ? "totalOne" : "total", { total });
 		return b`
             ${this.toolbarHost ? A : b`<div class="header-shell" part="header-shell">
                 ${this.renderToolbar()}
@@ -2056,7 +2074,7 @@ var PkDataTable = class PkDataTable extends PkElement {
                 ${this.hideFooter ? A : b`<div class="footer-shell" part="footer-shell">
                               ${proxy ? b`<div class="scrollbar" part="scrollbar" role="region" aria-label=${this.text("scrollColumns", { label: this.label })} tabindex="0" @scroll=${(event) => this.syncHorizontalScroll(event, ".scroll")}><div style=${o$1({ width: `${this.tableScrollWidth}px` })}></div></div>` : A}
                               <div class="footer" part="footer">
-                                  <nav
+                                  ${paged ? b`<nav
                                       class="pager"
                                       aria-label=${this.text("pagination", { label: this.label })}
                                   >
@@ -2077,7 +2095,7 @@ var PkDataTable = class PkDataTable extends PkElement {
                                           >${this.icon(chevronRight)}</pk-button
                                       >
                                       <span>${count}</span>
-                                  </nav>
+                                  </nav>` : b`<span class="total">${count}</span>`}
                                   ${this.selectable ? b`<div
                                                 class="selection"
                                                 part="selection"

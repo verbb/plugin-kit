@@ -1,0 +1,1 @@
+{"version":3,"file":"status-tones.d.ts","sourceRoot":"","sources":["../../../src/components/status/status-tones.ts"],"names":[],"mappings":"AACA,OAAO,KAAK,EAAE,eAAe,EAAE,MAAM,gBAAgB,CAAC;AA4CtD,6EAA6E;AAC7E,wBAAgB,aAAa,CAAC,MAAM,EAAE,MAAM,GAAG,MAAM,IAAI,eAAe,CAEvE;AAED,iFAAiF;AACjF,wBAAgB,iBAAiB,CAAC,MAAM,EAAE,MAAM,GAAG,MAAM,CAExD;AAED;;;;GAIG;AACH,eAAO,MAAM,gBAAgB,yBAgF5B,CAAC"}

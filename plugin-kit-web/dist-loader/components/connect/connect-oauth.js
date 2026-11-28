@@ -1,6 +1,6 @@
 import { c as r, g as b, l as n, p as i, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
 import { c as __decorate } from "../../chunks/pk-base-DljpYl24.js";
-import "../../chunks/pk-button-Dp7klHmF.js";
+import "../../chunks/pk-button-CEuqzyX2.js";
 import "../../chunks/pk-status-s2Fcy8Qf.js";
 import { c as watchCpFormDirty, s as submitCpFormAction, t as pkConnectStyles } from "../../chunks/pk-connect.styles-CBIwxtGj.js";
 //#region src/components/connect/pk-connect-oauth.ts

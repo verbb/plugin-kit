@@ -2,7 +2,7 @@ import { i as customElement, n as PkElement, t as __decorate } from "../../chunk
 import { r as state, t as property } from "../../chunks/decorators-BkErmuYK.js";
 import { i as uniqueId } from "../../chunks/focus-DcVUPVqn.js";
 import { t as HasSlotController } from "../../chunks/has-slot-DJv86HKx.js";
-import { n as pkSetupChecklistStyles, t as PkSetupStep } from "../../chunks/pk-setup-step-Cih8G3u9.js";
+import { n as pkSetupChecklistStyles, t as PkSetupStep } from "../../chunks/pk-setup-step-ZNu13-Aa.js";
 import { html, nothing } from "lit";
 //#region src/components/setup-checklist/pk-setup-checklist.ts
 /** Marks a button the checklist made primary, so it only ever undoes its own change. */

@@ -1,6 +1,7 @@
 export * from './components/data-table/index.js';
 export * from './components/alert/index.js';
 export * from './components/state-panel/index.js';
+export * from './components/badge/index.js';
 export * from './components/browser-frame/index.js';
 export * from './components/button/index.js';
 export * from './components/button-group/index.js';
@@ -8,6 +9,7 @@ export * from './components/chart/index.js';
 export * from './components/checkbox/index.js';
 export * from './components/checkbox-select/index.js';
 export * from './components/choice-cards/index.js';
+export * from './components/code-block/index.js';
 export * from './components/code-editor/index.js';
 export * from './components/combobox/index.js';
 export * from './components/input/index.js';

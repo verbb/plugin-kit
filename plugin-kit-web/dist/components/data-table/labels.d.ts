@@ -72,6 +72,8 @@ export declare const dataTableLabels: {
     selected: string;
     range: string;
     unknownRange: string;
+    total: string;
+    totalOne: string;
     actions: string;
     editAction: string;
     moveAction: string;

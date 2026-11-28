@@ -1,10 +1,10 @@
 import { n as uniqueId } from "../../chunks/pk-a11y-BvsOWgJb.js";
 import { _ as i, c as r, d as o, g as b, l as n, m as A, s as e, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
 import { c as __decorate, i as PkFormAssociatedElement, n as formControlStyles } from "../../chunks/pk-base-DljpYl24.js";
-import { $ as strikethrough, B as italic, F as h5, H as link, I as h6, K as minus, L as heading, M as h2, N as h3, O as fileDashedLine, P as h4, Q as smallCaps, R as highlighter, U as listOl, W as listUl, X as quoteRight, a as alignRight, at as underline, c as arrowRotateRight, d as bold, et as subscript, f as bracketsCurly, h as chevronDown, i as alignLeft, it as triangleExclamation, j as h1, n as alignCenter, nt as table, q as paragraph, r as alignJustify, rt as textSlash, s as arrowRotateLeft, tt as superscript, w as code } from "../../chunks/svg-C4lXkZYF.js";
-import { n as renderIconHtml } from "../../chunks/render-Cdi93GN8.js";
-import "../../chunks/pk-field-CzwpSC2s.js";
-import "../../chunks/pk-button-Dp7klHmF.js";
+import { $ as subscript, A as h1, C as code, D as fileDashedLine, F as h6, G as minus, H as listOl, I as heading, K as paragraph, L as highlighter, M as h3, N as h4, P as h5, Q as strikethrough, U as listUl, V as link, Y as quoteRight, Z as smallCaps, d as bracketsCurly, et as superscript, i as alignRight, it as underline, j as h2, m as chevronDown, n as alignJustify, nt as textSlash, o as arrowRotateLeft, r as alignLeft, rt as triangleExclamation, s as arrowRotateRight, t as alignCenter, tt as table, u as bold, z as italic } from "../../chunks/icons-mH_O67E-.js";
+import { n as renderIconHtml } from "../../chunks/render-C-pfUipf.js";
+import "../../chunks/pk-field-BdqiHu5C.js";
+import "../../chunks/pk-button-CEuqzyX2.js";
 import { t as MirrorValidator } from "../../chunks/mirror-validator-BkZlEv1Z.js";
 import "../../chunks/pk-checkbox-DDOON0X7.js";
 import "../../chunks/pk-tooltip-Cz1lWVVn.js";
@@ -12,10 +12,10 @@ import "../../chunks/pk-input-Dx_XL-p_.js";
 import { A as Editor, N as getMarkRange, P as posToDOMRect } from "../../chunks/tiptap-DYSRDaas.js";
 import { a as refreshVariableTagPresentation, i as createVariableTagDomNodeView, l as getRegisteredTiptapToolbarControl, o as resolveTiptapTextStyleToolbarConfig, r as tiptapProseMirrorStyles, s as createTiptapExtensions, u as isRegisteredTiptapToolbarControl } from "../../chunks/tiptap.styles-BfQK99EB.js";
 import { n as normalizeContentArray, r as valueToContent, t as getFatalTiptapContentError } from "../../chunks/editor-CS16rBkM.js";
-import "../../chunks/pk-dialog-C2cg4CBJ.js";
-import "../../chunks/pk-dropdown-item-zHp4ze93.js";
+import "../../chunks/pk-dialog-DEjT2XKQ.js";
+import "../../chunks/pk-dropdown-item-CKRLs7rV.js";
 import "../../chunks/pk-dropdown-label-DaucfgoL.js";
-import "../../chunks/pk-dropdown-menu-06CFAz9u.js";
+import "../../chunks/pk-dropdown-menu-Wdd-ZrS3.js";
 import "../dropdown-menu/dropdown-separator.js";
 //#region ../plugin-kit-tiptap-core/dist/links/craft-element.js
 function isLinkOptionsArray(value) {

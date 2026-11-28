@@ -2,6 +2,8 @@
 export declare function registerPkAlert(): Promise<void>;
 /** Register `pk-autocomplete` only (async side-effect import). */
 export declare function registerPkAutocomplete(): Promise<void>;
+/** Register `pk-badge` only (async side-effect import). */
+export declare function registerPkBadge(): Promise<void>;
 /** Register `pk-bar-chart` only (async side-effect import). */
 export declare function registerPkBarChart(): Promise<void>;
 /** Register `pk-browser-frame` only (async side-effect import). */
@@ -24,6 +26,8 @@ export declare function registerPkCheckboxSelect(): Promise<void>;
 export declare function registerPkChoiceCard(): Promise<void>;
 /** Register `pk-choice-cards` only (async side-effect import). */
 export declare function registerPkChoiceCards(): Promise<void>;
+/** Register `pk-code-block` only (async side-effect import). */
+export declare function registerPkCodeBlock(): Promise<void>;
 /** Register `pk-code-editor` only (async side-effect import). */
 export declare function registerPkCodeEditor(): Promise<void>;
 /** Register `pk-color-input` only (async side-effect import). */

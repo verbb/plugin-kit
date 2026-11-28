@@ -3539,6 +3539,353 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/badge/pk-badge.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A short tinted label for a state, count or category, with an optional status dot or icon.\nWith `href` it renders a link, and with `button` a button.",
+          "name": "PkBadge",
+          "cssProperties": [
+            {
+              "description": "Text and icon colour override.",
+              "name": "--pk-badge-color"
+            },
+            {
+              "description": "Complete background override.",
+              "name": "--pk-badge-background"
+            },
+            {
+              "description": "Base tint for gray badges; use white on dark selected surfaces.",
+              "name": "--pk-badge-neutral-tint"
+            },
+            {
+              "description": "Corner radius override for either shape.",
+              "name": "--pk-badge-radius"
+            },
+            {
+              "description": "Label size. Defaults to 0.75rem, or 0.6875rem with `uppercase`.",
+              "name": "--pk-badge-font-size"
+            },
+            {
+              "description": "Icon size for `marker=\"icon\"`. Defaults to 0.75rem.",
+              "name": "--pk-badge-icon-size"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "Badge container: a span, link or button.",
+              "name": "base"
+            },
+            {
+              "description": "Wrapper around the dot or icon.",
+              "name": "marker"
+            },
+            {
+              "description": "Visible label.",
+              "name": "label"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Badge text.",
+              "name": ""
+            },
+            {
+              "description": "Custom icon for `marker=\"icon\"`, used in place of `icon`.",
+              "name": "icon"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ mode: 'open', delegatesFocus: true, }",
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hasSlotController",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, 'icon')"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "type": {
+                "text": "PkBadgeVariant"
+              },
+              "default": "'gray'",
+              "description": "Status or named colour for the tint, text and dot. Unknown values use gray.",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "marker",
+              "type": {
+                "text": "PkBadgeMarker"
+              },
+              "default": "'none'",
+              "description": "Leading marker: a status dot in the variant's colour, an icon, or nothing.",
+              "attribute": "marker",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Registered icon name for `marker=\"icon\"`. A custom `icon` slot takes precedence.",
+              "attribute": "icon"
+            },
+            {
+              "kind": "field",
+              "name": "shape",
+              "type": {
+                "text": "PkBadgeShape"
+              },
+              "default": "'round'",
+              "description": "`round` is a full capsule like Craft's status labels; `square` has small rounded corners.",
+              "attribute": "shape",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "uppercase",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows the label in uppercase, like Craft's status labels. The casing is visual only.",
+              "attribute": "uppercase",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Renders the badge as a link to this URL.",
+              "attribute": "href"
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link `target` when `href` is set.",
+              "attribute": "target"
+            },
+            {
+              "kind": "field",
+              "name": "rel",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link `rel` when `href` is set.",
+              "attribute": "rel"
+            },
+            {
+              "kind": "field",
+              "name": "button",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Renders the badge as a button. Ignored when `href` is set.",
+              "attribute": "button",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "renderMarker",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderContent",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "pkRenderFailed",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false",
+              "description": "When set, subclasses should skip normal render — base shows a minimal error shell.",
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "handleRenderFailure",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "error",
+                  "type": {
+                    "text": "unknown"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "PkBadgeVariant"
+              },
+              "default": "'gray'",
+              "description": "Status or named colour for the tint, text and dot. Unknown values use gray.",
+              "fieldName": "variant"
+            },
+            {
+              "name": "marker",
+              "type": {
+                "text": "PkBadgeMarker"
+              },
+              "default": "'none'",
+              "description": "Leading marker: a status dot in the variant's colour, an icon, or nothing.",
+              "fieldName": "marker"
+            },
+            {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Registered icon name for `marker=\"icon\"`. A custom `icon` slot takes precedence.",
+              "fieldName": "icon"
+            },
+            {
+              "name": "shape",
+              "type": {
+                "text": "PkBadgeShape"
+              },
+              "default": "'round'",
+              "description": "`round` is a full capsule like Craft's status labels; `square` has small rounded corners.",
+              "fieldName": "shape"
+            },
+            {
+              "name": "uppercase",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows the label in uppercase, like Craft's status labels. The casing is visual only.",
+              "fieldName": "uppercase"
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Renders the badge as a link to this URL.",
+              "fieldName": "href"
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link `target` when `href` is set.",
+              "fieldName": "target"
+            },
+            {
+              "name": "rel",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link `rel` when `href` is set.",
+              "fieldName": "rel"
+            },
+            {
+              "name": "button",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Renders the badge as a button. Ignored when `href` is set.",
+              "fieldName": "button"
+            }
+          ],
+          "superclass": {
+            "name": "PkElement",
+            "module": "/src/base/pk-element.js"
+          },
+          "dependencies": [
+            {
+              "name": "pk-status",
+              "description": "Dot for `marker=\"dot\"`."
+            },
+            {
+              "name": "pk-icon",
+              "description": "Icon for `marker=\"icon\"`."
+            }
+          ],
+          "tagName": "pk-badge",
+          "customElement": true,
+          "events": [
+            {
+              "name": "pk-error",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PkBadge",
+          "declaration": {
+            "name": "PkBadge",
+            "module": "src/components/badge/pk-badge.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "pk-badge",
+          "declaration": {
+            "name": "PkBadge",
+            "module": "src/components/badge/pk-badge.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/browser-frame/pk-browser-frame.ts",
       "declarations": [
         {
@@ -18527,6 +18874,573 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/code-block/pk-code-block.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Shows read-only code, such as a generated Twig snippet, with syntax highlighting and a copy button.\n\nSet the code with `code`, or write it as the element's text content. Long lines scroll by default, with a fade at\nthe right edge while there's more, or wrap with `wrap`, where each wrapped line hangs under its own indent.\n`label` adds a header, such as a filename, and moves the copy button into it. The block is dark by default, and\n`appearance=\"light\"` gives a white block with the same layout.",
+          "name": "PkCodeBlock",
+          "cssProperties": [
+            {
+              "description": "Block background.",
+              "name": "--pk-code-block-background"
+            },
+            {
+              "description": "Plain code colour.",
+              "name": "--pk-code-block-color"
+            },
+            {
+              "description": "Block edge colour. Transparent on the dark block.",
+              "name": "--pk-code-block-border-color"
+            },
+            {
+              "description": "Block corner radius.",
+              "name": "--pk-code-block-radius"
+            },
+            {
+              "description": "Header background.",
+              "name": "--pk-code-block-header-background"
+            },
+            {
+              "description": "Header label colour.",
+              "name": "--pk-code-block-header-color"
+            },
+            {
+              "description": "Tallest the code gets before it scrolls. `max-height` sets it too.",
+              "name": "--pk-code-block-max-height"
+            },
+            {
+              "description": "Colour mixed into the block background for the copy button on the dark block.",
+              "name": "--pk-code-block-copy-tint"
+            },
+            {
+              "description": "Twig tags, HTML tag names and shell commands.",
+              "name": "--pk-syntax-keyword"
+            },
+            {
+              "description": "Quoted strings and attribute values.",
+              "name": "--pk-syntax-string"
+            },
+            {
+              "description": "Hash and JSON keys, HTML attributes and shell flags.",
+              "name": "--pk-syntax-property"
+            },
+            {
+              "description": "Numbers, `true`, `false` and `null`.",
+              "name": "--pk-syntax-number"
+            },
+            {
+              "description": "Functions, methods and Twig filters.",
+              "name": "--pk-syntax-function"
+            },
+            {
+              "description": "Twig and HTML delimiters, such as `{% %}` and `<`.",
+              "name": "--pk-syntax-delimiter"
+            },
+            {
+              "description": "Brackets, commas and operators.",
+              "name": "--pk-syntax-punctuation"
+            },
+            {
+              "description": "Twig, HTML and shell comments.",
+              "name": "--pk-syntax-comment"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "Block wrapper",
+              "name": "base"
+            },
+            {
+              "description": "Header shown when `label` is set",
+              "name": "header"
+            },
+            {
+              "description": "Header label",
+              "name": "label"
+            },
+            {
+              "description": "Scrolling region around the code",
+              "name": "scroll"
+            },
+            {
+              "description": "The `pre` element",
+              "name": "code"
+            },
+            {
+              "description": "Copy button",
+              "name": "copy-button"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "code",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Code to show. When empty, the element's text content is shown instead.",
+              "attribute": "code"
+            },
+            {
+              "kind": "field",
+              "name": "language",
+              "type": {
+                "text": "PkCodeBlockLanguage"
+              },
+              "default": "'text'",
+              "description": "Highlighting rules: `twig` (including HTML), `html`, `json`, `shell`, `http` or `text` for none.",
+              "attribute": "language",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "appearance",
+              "type": {
+                "text": "PkCodeBlockAppearance"
+              },
+              "default": "'dark'",
+              "description": "Dark (the default) or a white block with the same layout.",
+              "attribute": "appearance",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "wrap",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Wraps long lines instead of scrolling. Use it in narrow panels.",
+              "attribute": "wrap",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Header text, such as a filename. Also names the scrolling region for assistive technology.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "maxHeight",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Tallest the code gets before it scrolls, as a CSS length such as `340px`.",
+              "attribute": "max-height"
+            },
+            {
+              "kind": "field",
+              "name": "hideCopy",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the copy button.",
+              "attribute": "hide-copy",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "regionLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Code'",
+              "description": "Accessible name of the scrolling region when there's no `label`.",
+              "attribute": "region-label"
+            },
+            {
+              "kind": "field",
+              "name": "copyLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Copy'",
+              "description": "Copy button's accessible name, also shown as text in the header.",
+              "attribute": "copy-label"
+            },
+            {
+              "kind": "field",
+              "name": "copiedLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Copied'",
+              "description": "Shown and announced for two seconds after copying.",
+              "attribute": "copied-label"
+            },
+            {
+              "kind": "field",
+              "name": "copyFailedLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Shown and announced when copying fails. Defaults to the platform's copy shortcut, such as “Press ⌘C”.",
+              "attribute": "copy-failed-label"
+            },
+            {
+              "kind": "field",
+              "name": "copyState",
+              "type": {
+                "text": "CopyState"
+              },
+              "privacy": "private",
+              "default": "'idle'"
+            },
+            {
+              "kind": "field",
+              "name": "textContentCode",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "hasMore",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "resultTimer",
+              "type": {
+                "text": "number | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "lines",
+              "type": {
+                "text": "PkCodeLine[]"
+              },
+              "privacy": "private",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "linesKey",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "textObserver",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationObserver(() => this.readTextContent())"
+            },
+            {
+              "kind": "field",
+              "name": "resizeObserver",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ResizeObserver(() => this.updateOverflow())"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The code this block shows and copies.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "copy",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              },
+              "description": "Copies the code, then shows the result on the button for two seconds."
+            },
+            {
+              "kind": "field",
+              "name": "scrollRegion",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "readTextContent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "selectCode",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Selects the code so it can be copied from the keyboard when the clipboard isn't available."
+            },
+            {
+              "kind": "field",
+              "name": "updateOverflow",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "highlightedLines",
+              "type": {
+                "text": "PkCodeLine[]"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "renderCopyButton",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ mode: 'open', delegatesFocus: true, }",
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "pkRenderFailed",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false",
+              "description": "When set, subclasses should skip normal render — base shows a minimal error shell.",
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "handleRenderFailure",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "error",
+                  "type": {
+                    "text": "unknown"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "value",
+              "type": {
+                "text": "PkCopyEvent"
+              }
+            },
+            {
+              "type": {
+                "text": "PkCopyErrorEvent"
+              }
+            },
+            {
+              "description": "Emitted when the code is copied",
+              "name": "pk-copy"
+            },
+            {
+              "description": "Emitted when copying fails. The code is selected so it can be copied from the keyboard.",
+              "name": "pk-copy-error"
+            },
+            {
+              "name": "pk-error",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "code",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Code to show. When empty, the element's text content is shown instead.",
+              "fieldName": "code"
+            },
+            {
+              "name": "language",
+              "type": {
+                "text": "PkCodeBlockLanguage"
+              },
+              "default": "'text'",
+              "description": "Highlighting rules: `twig` (including HTML), `html`, `json`, `shell`, `http` or `text` for none.",
+              "fieldName": "language"
+            },
+            {
+              "name": "appearance",
+              "type": {
+                "text": "PkCodeBlockAppearance"
+              },
+              "default": "'dark'",
+              "description": "Dark (the default) or a white block with the same layout.",
+              "fieldName": "appearance"
+            },
+            {
+              "name": "wrap",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Wraps long lines instead of scrolling. Use it in narrow panels.",
+              "fieldName": "wrap"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Header text, such as a filename. Also names the scrolling region for assistive technology.",
+              "fieldName": "label"
+            },
+            {
+              "name": "max-height",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Tallest the code gets before it scrolls, as a CSS length such as `340px`.",
+              "fieldName": "maxHeight"
+            },
+            {
+              "name": "hide-copy",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the copy button.",
+              "fieldName": "hideCopy"
+            },
+            {
+              "name": "region-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Code'",
+              "description": "Accessible name of the scrolling region when there's no `label`.",
+              "fieldName": "regionLabel"
+            },
+            {
+              "name": "copy-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Copy'",
+              "description": "Copy button's accessible name, also shown as text in the header.",
+              "fieldName": "copyLabel"
+            },
+            {
+              "name": "copied-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Copied'",
+              "description": "Shown and announced for two seconds after copying.",
+              "fieldName": "copiedLabel"
+            },
+            {
+              "name": "copy-failed-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Shown and announced when copying fails. Defaults to the platform's copy shortcut, such as “Press ⌘C”.",
+              "fieldName": "copyFailedLabel"
+            }
+          ],
+          "superclass": {
+            "name": "PkElement",
+            "module": "/src/base/pk-element.js"
+          },
+          "tagName": "pk-code-block",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PkCodeBlockLanguage",
+          "declaration": {
+            "name": "PkCodeBlockLanguage",
+            "module": "./highlight.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PkCodeBlock",
+          "declaration": {
+            "name": "PkCodeBlock",
+            "module": "src/components/code-block/pk-code-block.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "pk-code-block",
+          "declaration": {
+            "name": "PkCodeBlock",
+            "module": "src/components/code-block/pk-code-block.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/code-editor/pk-code-editor.ts",
       "declarations": [
         {
@@ -24546,7 +25460,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Record browser with a shared toolbar, semantic table and pagination footer.\n\nGive the table an `id` and add `<pk-data-table-toolbar for=\"that-id\">` elsewhere on the page to\nrender the toolbar there instead, such as in a sticky page header. Toolbar slot content then\ngoes in the `pk-data-table-toolbar`.",
+          "description": "Record browser with a shared toolbar, semantic table and a footer with pagination or a record count.\n\nGive the table an `id` and add `<pk-data-table-toolbar for=\"that-id\">` elsewhere on the page to\nrender the toolbar there instead, such as in a sticky page header. Toolbar slot content then\ngoes in the `pk-data-table-toolbar`.",
           "name": "PkDataTable",
           "cssProperties": [
             {
@@ -24759,9 +25673,10 @@
               "kind": "field",
               "name": "pagination",
               "type": {
-                "text": "'offset' | 'cursor'"
+                "text": "'offset' | 'cursor' | 'none'"
               },
               "default": "'offset'",
+              "description": "Offset pages use `query.pageIndex`, cursor pages use `query.cursor`. `none` shows every row with a count and no paging controls.",
               "attribute": "pagination"
             },
             {
@@ -26000,6 +26915,20 @@
             },
             {
               "kind": "method",
+              "name": "actionIcon",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "action",
+                  "type": {
+                    "text": "DataTableAction"
+                  }
+                }
+              ],
+              "description": "An action's own icon from the registry, else its preset's. An unregistered name draws nothing,\nso a missing registration loses the icon rather than the action."
+            },
+            {
+              "kind": "method",
               "name": "page",
               "privacy": "private",
               "return": {
@@ -26148,9 +27077,10 @@
             {
               "name": "pagination",
               "type": {
-                "text": "'offset' | 'cursor'"
+                "text": "'offset' | 'cursor' | 'none'"
               },
               "default": "'offset'",
+              "description": "Offset pages use `query.pageIndex`, cursor pages use `query.cursor`. `none` shows every row with a count and no paging controls.",
               "fieldName": "pagination"
             },
             {
@@ -44745,7 +45675,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "One step of a `pk-setup-checklist`. The step's done state comes from the plugin's real data,\nand the checklist works out its number and whether it's the current step.\n\nThe action is hidden once the step is done, and the `change` slot shows instead. A `snippet` uses Plugin Kit's\ncopy pattern: a one-line snippet sits in a read-only `pk-input` with `pk-copy-button` in its end slot, and a\nlonger one in a code block with the copy button in its corner.",
+          "description": "One step of a `pk-setup-checklist`. The step's done state comes from the plugin's real data,\nand the checklist works out its number and whether it's the current step.\n\nThe action is hidden once the step is done, and the `change` slot shows instead. A `snippet` shows in a\n`pk-code-block` with Twig highlighting and the copy button in its corner, whether it's one line or several.",
           "name": "PkSetupStep",
           "cssParts": [
             {
@@ -44769,7 +45699,7 @@
               "name": "description"
             },
             {
-              "description": "The template snippet and its copy button.",
+              "description": "The wrapper around the snippet's code block.",
               "name": "snippet"
             },
             {
@@ -44889,7 +45819,7 @@
                 "text": "string"
               },
               "default": "'Copied'",
-              "description": "Set by `pk-setup-checklist`. The copy button's accessible name just after copying.",
+              "description": "Set by `pk-setup-checklist`. Shown and announced just after copying.",
               "attribute": "copied-label"
             },
             {
@@ -44966,11 +45896,11 @@
               "description": "Internal. Tells the parent checklist to recount after `done` or the action changes."
             },
             {
-              "description": "The snippet was copied. Fired by its `pk-copy-button`.",
+              "description": "The snippet was copied. Fired by its `pk-code-block`.",
               "name": "pk-copy"
             },
             {
-              "description": "The snippet couldn't be copied. Fired by its `pk-copy-button`.",
+              "description": "The snippet couldn't be copied, so its code is selected. Fired by its `pk-code-block`.",
               "name": "pk-copy-error"
             },
             {
@@ -45063,7 +45993,7 @@
                 "text": "string"
               },
               "default": "'Copied'",
-              "description": "Set by `pk-setup-checklist`. The copy button's accessible name just after copying.",
+              "description": "Set by `pk-setup-checklist`. Shown and announced just after copying.",
               "fieldName": "copiedLabel"
             }
           ],
@@ -45073,12 +46003,8 @@
           },
           "dependencies": [
             {
-              "name": "pk-input",
-              "description": "Holds a one-line snippet."
-            },
-            {
-              "name": "pk-copy-button",
-              "description": "Copies the snippet."
+              "name": "pk-code-block",
+              "description": "Shows and copies the snippet."
             }
           ],
           "tagName": "pk-setup-step",

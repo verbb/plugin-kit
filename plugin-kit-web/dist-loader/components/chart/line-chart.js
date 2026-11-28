@@ -2,7 +2,7 @@ import { l as n, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
 import { c as __decorate } from "../../chunks/pk-base-DljpYl24.js";
 import { n as formatChange, t as createFormatter } from "../../chunks/format-gF_xvdEf.js";
 import { _ as LineController, b as PointElement, c as seriesColor, h as Chart, i as durationStep, m as CategoryScale, n as buildScales, t as areaGradient, u as withAlpha, v as LineElement, x as index, y as LinearScale } from "../../chunks/shared-B5LmQVDq.js";
-import { n as datasetMeta, t as PkChartElement } from "../../chunks/pk-chart-element-d1MYdqPb.js";
+import { n as datasetMeta, t as PkChartElement } from "../../chunks/pk-chart-element-DuCN5Nf-.js";
 //#region src/components/chart/pk-line-chart.ts
 Chart.register(LineController, LineElement, PointElement, CategoryScale, LinearScale);
 var COMPARISON_KEY = "__comparison";

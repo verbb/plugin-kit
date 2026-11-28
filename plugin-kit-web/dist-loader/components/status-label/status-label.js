@@ -1,2 +1,2 @@
-import { t as PkStatusLabel } from "../../chunks/pk-status-label-BZhj5Uln.js";
+import { t as PkStatusLabel } from "../../chunks/pk-status-label-CJIImevD.js";
 export { PkStatusLabel };

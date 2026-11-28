@@ -1,9 +1,10 @@
 import { _ as i, c as r, d as o, g as b, l as n, m as A, s as e, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
 import { c as __decorate, l as PkElement } from "../../chunks/pk-base-DljpYl24.js";
-import { i as PkCopyEvent, n as copyToClipboard, r as PkCopyErrorEvent } from "../../chunks/pk-copy-button-L5nTRCZ9.js";
-import { b as circleExclamation, it as triangleExclamation, ot as xmark, x as circleInfo, y as circleCheck } from "../../chunks/svg-C4lXkZYF.js";
-import { n as renderIconHtml } from "../../chunks/render-Cdi93GN8.js";
+import { i as PkCopyEvent, r as PkCopyErrorEvent, t as copyToClipboard } from "../../chunks/copy-to-clipboard-DcfZMZb-.js";
+import { at as xmark, b as circleInfo, rt as triangleExclamation, v as circleCheck, y as circleExclamation } from "../../chunks/icons-mH_O67E-.js";
+import { n as renderIconHtml } from "../../chunks/render-C-pfUipf.js";
 import { t as HasSlotController } from "../../chunks/has-slot-DJv86HKx.js";
+import "../../chunks/pk-copy-button-CQC4YOq1.js";
 //#region src/events/pk-dismiss.ts
 /** Emitted before a dismissible component hides itself. Prevent to keep it visible. */
 var PkDismissEvent = class extends Event {

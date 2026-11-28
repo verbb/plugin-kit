@@ -1,6 +1,6 @@
 import { i as customElement, t as __decorate } from "../../chunks/decorate-Br_PE9pq.js";
 import { t as property } from "../../chunks/decorators-BkErmuYK.js";
-import { n as datasetMeta, t as PkChartElement } from "../../chunks/pk-chart-element-Dhe4-6UC.js";
+import { n as datasetMeta, t as PkChartElement } from "../../chunks/pk-chart-element-C8qER0Oe.js";
 import { c as seriesColor, n as buildScales, u as withAlpha } from "../../chunks/shared-CZaI81TK.js";
 import { BarController, BarElement, CategoryScale, Chart, LinearScale } from "chart.js";
 import { createFormatter } from "@verbb/plugin-kit-core/utils/format";

@@ -3,7 +3,7 @@ import { r as state, t as property } from "../../chunks/decorators-BkErmuYK.js";
 import "../../chunks/pk-button-Dzt2a5Nc.js";
 import "../../chunks/pk-status-CdiRBRyh.js";
 import "../icon/pk-icon.js";
-import "../../chunks/pk-state-panel-BjL_ch5N.js";
+import "../../chunks/pk-state-panel-DE2B4F3O.js";
 import "../../chunks/pk-dialog-CwDbc9sJ.js";
 import { t as pkConnectStyles } from "../../chunks/pk-connect.styles-oKhxa_m2.js";
 import { LitElement, html, nothing } from "lit";

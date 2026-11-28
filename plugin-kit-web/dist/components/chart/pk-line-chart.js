@@ -1,6 +1,6 @@
 import { i as customElement, t as __decorate } from "../../chunks/decorate-Br_PE9pq.js";
 import { t as property } from "../../chunks/decorators-BkErmuYK.js";
-import { n as datasetMeta, t as PkChartElement } from "../../chunks/pk-chart-element-Dhe4-6UC.js";
+import { n as datasetMeta, t as PkChartElement } from "../../chunks/pk-chart-element-C8qER0Oe.js";
 import { c as seriesColor, i as durationStep, n as buildScales, t as areaGradient, u as withAlpha } from "../../chunks/shared-CZaI81TK.js";
 import { CategoryScale, Chart, Filler, LineController, LineElement, LinearScale, PointElement } from "chart.js";
 import { createFormatter, formatChange } from "@verbb/plugin-kit-core/utils/format";

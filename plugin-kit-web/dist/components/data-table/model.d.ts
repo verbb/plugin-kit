@@ -94,6 +94,11 @@ export type DataTableAction = {
     disabled?: boolean;
     /** Presets appear as inline icon buttons by default. Custom actions stay in the menu. */
     display?: 'inline' | 'menu';
+    /**
+     * Icon registry name, such as `arrows-rotate`, shown before the label. Register the icon with
+     * `registerIcons` first. On a preset, it replaces the preset's own icon.
+     */
+    icon?: string;
 } & ({
     preset: DataTableActionPreset;
     label?: string;
@@ -118,7 +123,11 @@ export declare const dataTableCellSlot: (key: DataTableKey, columnId: string) =>
 export declare const dataTableValue: (row: DataTableRow, column: DataTableColumn) => unknown;
 export declare function dataTableText(value: unknown): string;
 /** Bounded local datasets only; remote consumers perform these operations at their endpoint. */
-export declare function queryDataTable(rows: DataTableRow[], columns: DataTableColumn[], filters: DataTableFilter[], query: DataTableQuery, locale?: string): DataTableResult;
+export declare function queryDataTable(rows: DataTableRow[], columns: DataTableColumn[], filters: DataTableFilter[], query: DataTableQuery, locale?: string, 
+/** Set `paginate: false` to return every matching row and ignore `pageIndex` and `pageSize`. */
+options?: {
+    paginate?: boolean;
+}): DataTableResult;
 /** Cancellation alone is insufficient: a loader may ignore its AbortSignal. */
 export declare class DataTableRequestController {
     private generation;

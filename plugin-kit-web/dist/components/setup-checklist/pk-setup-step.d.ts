@@ -4,9 +4,8 @@ export type PkSetupStepHeadingLevel = 2 | 3 | 4 | 5 | 6;
  * One step of a `pk-setup-checklist`. The step's done state comes from the plugin's real data,
  * and the checklist works out its number and whether it's the current step.
  *
- * The action is hidden once the step is done, and the `change` slot shows instead. A `snippet` uses Plugin Kit's
- * copy pattern: a one-line snippet sits in a read-only `pk-input` with `pk-copy-button` in its end slot, and a
- * longer one in a code block with the copy button in its corner.
+ * The action is hidden once the step is done, and the `change` slot shows instead. A `snippet` shows in a
+ * `pk-code-block` with Twig highlighting and the copy button in its corner, whether it's one line or several.
  *
  * @slot - One sentence describing the step, or what was set once it's done.
  * @slot action - One button or link that goes to where the step is done. Hidden once the step is done.
@@ -17,15 +16,14 @@ export type PkSetupStepHeadingLevel = 2 | 3 | 4 | 5 | 6;
  * @csspart body - The heading, description and snippet.
  * @csspart heading - The step's heading.
  * @csspart description - The description wrapper.
- * @csspart snippet - The template snippet and its copy button.
+ * @csspart snippet - The wrapper around the snippet's code block.
  * @csspart actions - The action or change link.
  *
- * @event pk-copy - The snippet was copied. Fired by its `pk-copy-button`.
- * @event pk-copy-error - The snippet couldn't be copied. Fired by its `pk-copy-button`.
+ * @event pk-copy - The snippet was copied. Fired by its `pk-code-block`.
+ * @event pk-copy-error - The snippet couldn't be copied, so its code is selected. Fired by its `pk-code-block`.
  * @event pk-setup-step-update - Internal. Tells the parent checklist to recount after `done` or the action changes.
  *
- * @dependency pk-input - Holds a one-line snippet.
- * @dependency pk-copy-button - Copies the snippet.
+ * @dependency pk-code-block - Shows and copies the snippet.
  */
 export declare class PkSetupStep extends PkElement {
     static styles: import('lit').CSSResult[];
@@ -46,7 +44,7 @@ export declare class PkSetupStep extends PkElement {
     doneLabel: string;
     /** Set by `pk-setup-checklist`. The snippet copy button's accessible name. */
     copyLabel: string;
-    /** Set by `pk-setup-checklist`. The copy button's accessible name just after copying. */
+    /** Set by `pk-setup-checklist`. Shown and announced just after copying. */
     copiedLabel: string;
     connectedCallback(): void;
     private handleActionSlotChange;
