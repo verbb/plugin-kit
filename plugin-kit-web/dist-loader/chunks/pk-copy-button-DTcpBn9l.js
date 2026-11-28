@@ -1,10 +1,10 @@
 import { _ as i, c as r, f as o, g as b, l as n, u as customElement } from "./lit-CF2z8Mxl.js";
 import { c as __decorate, l as PkElement } from "./pk-base-DljpYl24.js";
 import { i as PkCopyEvent, n as resolveCopyValue, r as PkCopyErrorEvent, t as copyToClipboard } from "./copy-to-clipboard-DcfZMZb-.js";
-import { p as check, w as copy } from "./icons-mH_O67E-.js";
+import { p as check, w as copy } from "./icons-DwCpnq8R.js";
 import { n as renderIconHtml } from "./render-C-pfUipf.js";
 import { t as HasSlotController } from "./has-slot-DJv86HKx.js";
-import "./pk-button-CEuqzyX2.js";
+import "./pk-button-8lpC9GIi.js";
 //#region src/components/copy-button/pk-copy-button.styles.ts
 var pkCopyButtonStyles = i`
     @layer pk-component {

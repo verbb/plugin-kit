@@ -1,6 +1,6 @@
 import { _ as i, c as r, d as o$1, f as o, g as b, l as n, m as A, o as e, u as customElement } from "./lit-CF2z8Mxl.js";
 import { c as __decorate, l as PkElement, s as iconStyles } from "./pk-base-DljpYl24.js";
-import { g as chevronRight, h as chevronLeft } from "./icons-mH_O67E-.js";
+import { g as chevronRight, h as chevronLeft } from "./icons-DwCpnq8R.js";
 import { n as renderIconHtml } from "./render-C-pfUipf.js";
 import { t as HasSlotController } from "./has-slot-DJv86HKx.js";
 //#region src/utils/date.ts

@@ -2,7 +2,7 @@ import { _ as i, a as o, g as b, l as n, m as A, u as customElement } from "../.
 import { c as __decorate } from "../../chunks/pk-base-DljpYl24.js";
 import { t as createFormatter } from "../../chunks/format-gF_xvdEf.js";
 import { f as BarController, h as Chart, m as CategoryScale, p as BarElement, u as withAlpha, y as LinearScale } from "../../chunks/shared-B5LmQVDq.js";
-import { r as pkChartStyles, t as PkChartElement } from "../../chunks/pk-chart-element-DuCN5Nf-.js";
+import { r as pkChartStyles, t as PkChartElement } from "../../chunks/pk-chart-element-QYpVYPCM.js";
 //#region src/components/chart/pk-funnel-chart.ts
 Chart.register(BarController, BarElement, CategoryScale, LinearScale);
 var toNumber = (value) => typeof value === "number" && Number.isFinite(value) ? Math.max(0, value) : 0;

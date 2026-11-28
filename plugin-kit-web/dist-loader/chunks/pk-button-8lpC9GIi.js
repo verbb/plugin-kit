@@ -1,6 +1,6 @@
 import { _ as i, c as r, d as o, g as b, l as n, m as A, o as e, u as customElement } from "./lit-CF2z8Mxl.js";
 import { c as __decorate, l as PkElement, s as iconStyles, u as hostDisplayInlineBlock } from "./pk-base-DljpYl24.js";
-import { m as chevronDown } from "./icons-mH_O67E-.js";
+import { m as chevronDown } from "./icons-DwCpnq8R.js";
 import { t as iconToSvg } from "./svg-BKdHIbTH.js";
 import "./pk-spinner-DujAB3HU.js";
 import { i as buttonGroupIndentStyles, n as buttonGroupCornerRadiusStyles, r as buttonGroupCornerRoleStyles, t as buttonGroupBorderJoinStyles } from "./button-group-item.styles-DuStDG_V.js";

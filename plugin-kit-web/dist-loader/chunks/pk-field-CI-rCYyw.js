@@ -1,7 +1,7 @@
 import { n as uniqueId } from "./pk-a11y-BvsOWgJb.js";
 import { _ as i, f as o, g as b, l as n, m as A, n as m, o as e, s as e$1, u as customElement } from "./lit-CF2z8Mxl.js";
 import { c as __decorate, l as PkElement, n as formControlStyles, t as inlineMarkdownStyles } from "./pk-base-DljpYl24.js";
-import { B as lightbulb, l as asterisk, rt as triangleExclamation } from "./icons-mH_O67E-.js";
+import { B as lightbulb, l as asterisk, rt as triangleExclamation } from "./icons-DwCpnq8R.js";
 import { t as createIconElement } from "./render-C-pfUipf.js";
 import { t as HasSlotController } from "./has-slot-DJv86HKx.js";
 //#region src/icons/translation-icon.ts

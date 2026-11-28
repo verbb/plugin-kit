@@ -1,6 +1,6 @@
 import { _ as i, d as o, g as b, l as n, m as A, u as customElement } from "./lit-CF2z8Mxl.js";
 import { c as __decorate, l as PkElement } from "./pk-base-DljpYl24.js";
-import { p as check } from "./icons-mH_O67E-.js";
+import { p as check } from "./icons-DwCpnq8R.js";
 import { n as renderIconHtml } from "./render-C-pfUipf.js";
 //#region src/utils/highlight-text.ts
 /** Split label text into matched/unmatched segments for typeahead highlighting. */

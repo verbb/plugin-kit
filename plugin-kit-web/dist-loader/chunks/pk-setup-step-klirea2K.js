@@ -1,7 +1,7 @@
 import { _ as i, g as b, l as n, m as A, u as customElement } from "./lit-CF2z8Mxl.js";
 import { c as __decorate, l as PkElement } from "./pk-base-DljpYl24.js";
 import { t as HasSlotController } from "./has-slot-DJv86HKx.js";
-import "./pk-code-block-CBw2sN7V.js";
+import "./pk-code-block-CHaStlVi.js";
 //#region src/components/setup-checklist/pk-setup-checklist.styles.ts
 var srOnly = i`
     .sr-only {

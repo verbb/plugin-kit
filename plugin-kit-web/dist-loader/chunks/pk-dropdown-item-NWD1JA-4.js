@@ -1,6 +1,6 @@
 import { _ as i, c as r, d as o, g as b, l as n, m as A, s as e, u as customElement } from "./lit-CF2z8Mxl.js";
 import { c as __decorate, l as PkElement } from "./pk-base-DljpYl24.js";
-import { g as chevronRight, p as check } from "./icons-mH_O67E-.js";
+import { g as chevronRight, p as check } from "./icons-DwCpnq8R.js";
 import { n as renderIconHtml } from "./render-C-pfUipf.js";
 import { t as HasSlotController } from "./has-slot-DJv86HKx.js";
 import { i as waitForPopupReposition, r as syncPopupPlacementAnimation } from "./popup-placement-animation-ClUYI79z.js";

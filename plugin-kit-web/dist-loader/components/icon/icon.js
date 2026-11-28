@@ -1,4 +1,4 @@
-import { R as icons } from "../../chunks/icons-mH_O67E-.js";
+import { R as icons } from "../../chunks/icons-DwCpnq8R.js";
 import { n as normalizeIconName, r as registerIcons } from "../../chunks/registry-CJc164pT.js";
 import "../../chunks/pk-icon-BIU4iDcu.js";
 //#region ../plugin-kit-icons/dist/all.js

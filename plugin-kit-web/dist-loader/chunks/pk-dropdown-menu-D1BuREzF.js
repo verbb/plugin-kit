@@ -6,7 +6,7 @@ import { r as buttonGroupCornerRoleStyles } from "./button-group-item.styles-DuS
 import { i as PkShowEvent, n as PkAfterShowEvent, r as PkHideEvent, t as PkAfterHideEvent } from "./overlay-lifecycle-C582MGBJ.js";
 import { i as waitForPopupReposition } from "./popup-placement-animation-ClUYI79z.js";
 import { t as animateWithClass } from "./animate-with-class-CjTZI0NU.js";
-import { n as dropdownMenuHostSizeStyles, r as dropdownMenuPanelSizeStyles, t as PkDropdownItem } from "./pk-dropdown-item-CKRLs7rV.js";
+import { n as dropdownMenuHostSizeStyles, r as dropdownMenuPanelSizeStyles, t as PkDropdownItem } from "./pk-dropdown-item-NWD1JA-4.js";
 //#region src/components/dropdown-menu/pk-dropdown-menu.styles.ts
 /**
 * Dropdown panel motion —  `pk-dropdown` scale+fade, with transform
