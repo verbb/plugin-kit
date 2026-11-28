@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.4.0 - 2026-11-28
+
 ### Added
 - Added the outlined flask icon, for links to playgrounds and other places to try things out.
 - Added the hammer icon, for actions that build or rebuild something.
