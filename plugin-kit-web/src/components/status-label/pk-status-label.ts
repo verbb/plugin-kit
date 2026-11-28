@@ -3,45 +3,8 @@ import { customElement, property } from '../../decorators.js';
 import { PkElement } from '../../base/pk-element.js';
 import '../status/pk-status.js';
 import type { PkStatusVariant } from '../status/pk-status.js';
+import { isKnownStatus, resolveStatusTone } from '../status/status-tones.js';
 import { pkStatusLabelStyles } from './pk-status-label.styles.js';
-
-const tones: Record<PkStatusVariant, string> = {
-    red: 'red',
-    orange: 'orange',
-    amber: 'amber',
-    yellow: 'yellow',
-    lime: 'lime',
-    green: 'green',
-    emerald: 'emerald',
-    teal: 'teal',
-    cyan: 'cyan',
-    sky: 'sky',
-    blue: 'blue',
-    indigo: 'indigo',
-    violet: 'violet',
-    purple: 'purple',
-    fuchsia: 'fuchsia',
-    pink: 'pink',
-    rose: 'rose',
-    gray: 'gray',
-    white: 'white',
-    black: 'black',
-    all: 'gray',
-    on: 'teal',
-    live: 'teal',
-    active: 'teal',
-    enabled: 'teal',
-    off: 'red',
-    suspended: 'red',
-    expired: 'red',
-    warning: 'amber',
-    pending: 'orange',
-    turquoise: 'teal',
-    light: 'gray',
-    grey: 'gray',
-    disabled: 'gray',
-    inactive: 'gray',
-};
 
 /**
  * A Craft-style status badge with a dot and visible label.
@@ -62,11 +25,11 @@ export class PkStatusLabel extends PkElement {
     @property({ reflect: true }) status: PkStatusVariant = 'gray';
 
     override render() {
-        const known = Object.hasOwn(tones, this.status);
+        const known = isKnownStatus(this.status);
         return html`<span
             part="base"
             class="base"
-            data-tone=${known ? tones[this.status] : 'gray'}
+            data-tone=${resolveStatusTone(this.status)}
             data-indicator=${this.status}
         >
             <pk-status

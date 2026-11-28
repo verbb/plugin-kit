@@ -19,6 +19,7 @@ export * from './copy-button.js';
 export * from './tooltip.js';
 export * from './lightswitch.js';
 export * from './button-group.js';
+export * from './badge.js';
 export * from './checkbox-select.js';
 export * from './choice-cards.js';
 export * from './color-input.js';

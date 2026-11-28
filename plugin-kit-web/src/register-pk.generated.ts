@@ -10,6 +10,11 @@ export async function registerPkAutocomplete(): Promise<void> {
     await import('./components/autocomplete/pk-autocomplete.js');
 }
 
+/** Register `pk-badge` only (async side-effect import). */
+export async function registerPkBadge(): Promise<void> {
+    await import('./components/badge/pk-badge.js');
+}
+
 /** Register `pk-bar-chart` only (async side-effect import). */
 export async function registerPkBarChart(): Promise<void> {
     await import('./components/chart/pk-bar-chart.js');

@@ -1,6 +1,7 @@
 export * from './components/data-table/index.js';
 export * from './components/alert/index.js';
 export * from './components/state-panel/index.js';
+export * from './components/badge/index.js';
 export * from './components/browser-frame/index.js';
 export * from './components/button/index.js';
 export * from './components/button-group/index.js';

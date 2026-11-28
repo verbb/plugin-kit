@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- Added `pk-badge`, a short tinted label for states, counts and categories. `marker` shows a status dot (`dot`), a registered `icon` or custom `icon` slot (`icon`), or nothing (`none`). `shape` is a full capsule (`round`, the default) or has small rounded corners (`square`), `uppercase` matches Craft's status labels, and `variant` takes the same colours and statuses as `pk-status-label`. Set `href` to render it as a link or `button` to render it as a button.
 - Added `pk-choice-cards` and `pk-choice-card`, a form-associated group of selectable cards, each with a title and an optional description, media and badge. A group is single select by default, with one tab stop and arrow-key selection like `pk-radio-group`, or allows several with `multiple`, which submits each selected value as its own form entry. `columns` lays the cards out in 1 to 6 columns or `auto`, and fixed columns drop to one column when the cards would be narrower than `--pk-choice-cards-min-width`. `joined` shares borders in a single row or column, `size="sm"` suits compact presets, `indicator` puts the radio or checkbox at the `start`, in the top corner (`end`) or hides it in a single group (`none`), `media-position="top"` puts a card's media above its text, and `disabled-reason` explains a disabled card in a tooltip.
 
 ## 2.3.0 - 2026-11-24

@@ -2,6 +2,7 @@ export * from './DataTable.js';
 export * from './DataTableToolbar.js';
 // Tier A — pass-through facades
 export * from './Alert.js';
+export * from './Badge.js';
 export * from './ButtonGroup.js';
 export * from './CopyButton.js';
 export * from './Field.js';

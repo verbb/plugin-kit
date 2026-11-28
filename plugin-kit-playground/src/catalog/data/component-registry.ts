@@ -18,6 +18,7 @@ export type ComponentRegistryEntry = {
  * Single source of truth for playground nav and migration tracking.
  */
 export const componentRegistry: ComponentRegistryEntry[] = [
+    { id: 'badge', title: 'Badge', tier: 'ui', vanilla: true, react: true, description: 'Tinted label with a status dot, icon or no marker.', docsPath: '/components/badge' },
     { id: 'button', title: 'Button', tier: 'ui', vanilla: true, react: true, description: 'Action button — variants, sizes, loading.', docsPath: '/components/button' },
     { id: 'button-group', title: 'Button Group', tier: 'ui', vanilla: true, react: true, description: 'Visually joined button cluster.', docsPath: '/components/button-group' },
     { id: 'calendar', title: 'Calendar', tier: 'composite', vanilla: true, react: true, description: 'Inline date grid — single date and range.', docsPath: '/components/calendar' },

@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- Added `Badge`, a facade over the new `pk-badge`.
 - Added `ChoiceCards` and `ChoiceCard`, facades over the new `pk-choice-cards` and `pk-choice-card`.
 
 ## 2.3.0 - 2026-11-24
