@@ -72,6 +72,8 @@ export const dataTableLabels = {
     selected: '{count} selected',
     range: '{start}–{end} of {total}',
     unknownRange: '{start}–{end}',
+    total: '{total} records',
+    totalOne: '{total} record',
     actions: 'Actions for {id}',
     editAction: 'Edit',
     moveAction: 'Move',

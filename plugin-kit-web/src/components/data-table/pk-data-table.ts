@@ -66,7 +66,7 @@ export * from './model.js';
 export * from './persistence.js';
 
 /**
- * Record browser with a shared toolbar, semantic table and pagination footer.
+ * Record browser with a shared toolbar, semantic table and a footer with pagination or a record count.
  *
  * Give the table an `id` and add `<pk-data-table-toolbar for="that-id">` elsewhere on the page to
  * render the toolbar there instead, such as in a sticky page header. Toolbar slot content then
@@ -151,7 +151,8 @@ export class PkDataTable extends PkElement {
     };
     /** Client mode processes all supplied rows. Remote mode never filters/sorts a partial page. */
     @property() mode: 'client' | 'remote' = 'client';
-    @property() pagination: 'offset' | 'cursor' = 'offset';
+    /** Offset pages use `query.pageIndex`, cursor pages use `query.cursor`. `none` shows every row with a count and no paging controls. */
+    @property() pagination: 'offset' | 'cursor' | 'none' = 'offset';
     /** Optional remote loader. Omit when the consuming application owns fetching. */
     @property({ attribute: false }) dataSource?: DataTableDataSource;
     @property({ type: Number }) total?: number;
@@ -296,7 +297,8 @@ export class PkDataTable extends PkElement {
         const pageSize = Number.isFinite(this.query.pageSize)
             ? Math.max(1, Math.floor(this.query.pageSize))
             : 25;
-        const pageIndex = Number.isFinite(this.query.pageIndex)
+        // Unpaged tables always describe the first and only page.
+        const pageIndex = this.pagination !== 'none' && Number.isFinite(this.query.pageIndex)
             ? Math.max(0, Math.floor(this.query.pageIndex))
             : 0;
         if (
@@ -350,6 +352,7 @@ export class PkDataTable extends PkElement {
                 this.filters,
                 this.query,
                 this.locale || undefined,
+                { paginate: this.pagination !== 'none' },
             );
             const lastPage = Math.max(
                 0,
@@ -803,6 +806,7 @@ export class PkDataTable extends PkElement {
                 this.filters,
                 this.manualOrder ? { ...this.query, sort: [] } : this.query,
                 this.locale || undefined,
+                { paginate: this.pagination !== 'none' },
             );
         return this.dataSource
             ? (this.loaded ?? { rows: [] })
@@ -823,7 +827,7 @@ export class PkDataTable extends PkElement {
 
     private get canReorderRows(): boolean {
         const count = this.mode === 'client'
-            ? Math.min(this.query.pageSize, this.rows.length - this.query.pageIndex * this.query.pageSize)
+            ? this.pagination === 'none' ? this.rows.length : Math.min(this.query.pageSize, this.rows.length - this.query.pageIndex * this.query.pageSize)
             : this.dataSource ? this.loaded?.rows.length ?? 0 : this.rows.length;
         return this.manualOrder && !this.reorderDisabled && !this.loading &&
             !this.error && !this.rowOrderFiltered && count > 1;
@@ -1515,10 +1519,15 @@ export class PkDataTable extends PkElement {
             this.layout === 'index' &&
             !this.hideFooter &&
             this.hasHorizontalOverflow;
-        const count = this.text(
-            result.total == null ? 'unknownRange' : 'range',
-            { start, end, total: result.total ?? 0 },
-        );
+        const paged = this.pagination !== 'none';
+        const total = result.total ?? result.rows.length;
+        const count = paged
+            ? this.text(result.total == null ? 'unknownRange' : 'range', {
+                  start,
+                  end,
+                  total: result.total ?? 0,
+              })
+            : this.text(total === 1 ? 'totalOne' : 'total', { total });
         return html`
             ${this.toolbarHost ? nothing : html`<div class="header-shell" part="header-shell">
                 ${this.renderToolbar()}
@@ -1654,7 +1663,7 @@ export class PkDataTable extends PkElement {
                         : html`<div class="footer-shell" part="footer-shell">
                               ${proxy ? html`<div class="scrollbar" part="scrollbar" role="region" aria-label=${this.text('scrollColumns', { label: this.label })} tabindex="0" @scroll=${(event: Event) => this.syncHorizontalScroll(event, '.scroll')}><div style=${styleMap({ width: `${this.tableScrollWidth}px` })}></div></div>` : nothing}
                               <div class="footer" part="footer">
-                                  <nav
+                                  ${paged ? html`<nav
                                       class="pager"
                                       aria-label=${this.text('pagination', { label: this.label })}
                                   >
@@ -1675,7 +1684,7 @@ export class PkDataTable extends PkElement {
                                           >${this.icon(chevronRight)}</pk-button
                                       >
                                       <span>${count}</span>
-                                  </nav>
+                                  </nav>` : html`<span class="total">${count}</span>`}
                                   ${
                                       this.selectable
                                           ? html`<div

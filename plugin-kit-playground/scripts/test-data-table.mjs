@@ -8,6 +8,7 @@ import { testDataTableHandlesActions } from './test-data-table-handles-actions.m
 import { testDataTableFilters } from './test-data-table-filters.mjs';
 import { testDataTableSelection } from './test-data-table-selection.mjs';
 import { testDataTablePersistence } from './test-data-table-persistence.mjs';
+import { testDataTableUnpaged } from './test-data-table-unpaged.mjs';
 
 const playground = path.resolve(
     path.dirname(fileURLToPath(import.meta.url)),
@@ -817,9 +818,10 @@ try {
             await testDataTableHandlesActions(page);
             await testDataTableFilters(page);
             await testDataTablePersistence(page);
+            await testDataTableUnpaged(page);
             assert.deepEqual(errors, []);
             console.log(
-                `PASS DataTable (${engine.name()}, ${built ? 'built' : 'source'}): search, sort, filters, View sorting, keyboard/pointer reorder, export snapshot, plain tables, row/checkbox/modifier selection, stable loading/footer, keyboard navigation, clear search, accessible menus, sticky/RTL scrolling, cell controls, paging focus, deletion, stale requests, retry, cursors, mobile`,
+                `PASS DataTable (${engine.name()}, ${built ? 'built' : 'source'}): search, sort, filters, View sorting, keyboard/pointer reorder, export snapshot, plain tables, row/checkbox/modifier selection, stable loading/footer, keyboard navigation, clear search, accessible menus, sticky/RTL scrolling, cell controls, paging focus, deletion, stale requests, retry, cursors, unpaged, mobile`,
             );
         } finally {
             await browser.close();

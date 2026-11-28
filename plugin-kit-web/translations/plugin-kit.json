@@ -70,6 +70,8 @@
         "{count} selected",
         "{start}–{end} of {total}",
         "{start}–{end}",
+        "{total} records",
+        "{total} record",
         "Actions for {id}",
         "Edit",
         "Move",

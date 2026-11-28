@@ -45,7 +45,7 @@ Set `rowKey` to another property name or a function when IDs are stored differen
 
 ## Tables without Selection
 
-Selection is off by default. These product and activity examples have no checkbox column or bulk-action area. They still support search, sorting, column preferences and pagination. Set `query.pageSize` to control the page length; the footer keeps paging and the result count together without a page-size selector.
+Selection is off by default. These product and activity examples have no checkbox column or bulk-action area. They still support search, sorting, column preferences and pagination. Set `query.pageSize` to control the page length; the footer keeps paging and the result count together without a page-size selector. Set `pagination="none"` to [show every row](#showing-every-row) instead.
 
 <ComponentPreview src="./examples/data-table-products.preview.web.ts" />
 
@@ -332,6 +332,16 @@ Set `pagination="cursor"` for endpoints that return opaque cursors rather than p
 
 <ComponentPreview src="./examples/data-table-cursor.preview.web.ts" />
 
+## Showing Every Row
+
+Set `pagination="none"` when a list is short enough to show in full, such as the records on a plugin's settings page. The table shows every matching row and replaces the paging controls with a count of the matching records. `query.pageIndex` stays at 0 and `query.pageSize` is ignored. Search, filters, sorting, selection and the `selection-actions` slot work as usual.
+
+The count reads “{total} records” by default, or “{total} record” for a single match. Set the `total` and `totalOne` labels to name your records, as this example does for fields. Select a row to see the selection count and actions beside the total.
+
+<ComponentPreview src="./examples/data-table-unpaged.preview.web.ts" />
+
+In remote mode, return every matching record from the loader or assign them all to `rows`, because the table won't request another page.
+
 ## Empty and Error States
 
 An empty dataset and a filtered query with no matches have distinct messages. Loading and updating feedback are announced. Failed loads show retry while preventing actions against stale rows. These messages follow the [translation](#translation) rules like every other built-in string. Use the `empty` slot for a product-specific next step.
@@ -443,7 +453,7 @@ Pagination bounds the rendered page. Virtualisation, cell editing, spreadsheet n
 | `manualOrder` `manual-order` | Display rows in supplied order, with page-scoped pointer/keyboard reordering and no column sorting.<br><small><strong>Type</strong> <code>boolean</code></small><br><small><strong>Default</strong> <code>false</code></small> |
 | `mode` | Client mode processes all supplied rows. Remote mode never filters/sorts a partial page.<br><small><strong>Type</strong> <code>'client' \| 'remote'</code></small><br><small><strong>Default</strong> <code>client</code></small> |
 | `nextCursor` `next-cursor` | <small><strong>Type</strong> <code>string \| undefined</code></small> |
-| `pagination` | <small><strong>Type</strong> <code>'offset' \| 'cursor'</code></small><br><small><strong>Default</strong> <code>offset</code></small> |
+| `pagination` | Offset pages use `query.pageIndex`, cursor pages use `query.cursor`. `none` shows every row with a count and no paging controls.<br><small><strong>Type</strong> <code>'offset' \| 'cursor' \| 'none'</code></small><br><small><strong>Default</strong> <code>offset</code></small> |
 | `previousCursor` `previous-cursor` | <small><strong>Type</strong> <code>string \| undefined</code></small> |
 | `query` | Search, sort, criteria and pagination state.<br><small><strong>Type</strong> <code>DataTableQuery</code></small> |
 | `reorderDisabled` `reorder-disabled` | Disable row moves while saving or unavailable. Handles stay focusable so pending saves retain keyboard focus.<br><small><strong>Type</strong> <code>boolean</code></small><br><small><strong>Default</strong> <code>false</code></small> |

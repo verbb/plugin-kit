@@ -148,6 +148,8 @@ export function queryDataTable(
     filters: DataTableFilter[],
     query: DataTableQuery,
     locale?: string,
+    /** Set `paginate: false` to return every matching row and ignore `pageIndex` and `pageSize`. */
+    options: { paginate?: boolean } = {},
 ): DataTableResult {
     const search = query.search.trim().toLocaleLowerCase(locale);
     const matching = rows.filter((row) => {
@@ -205,6 +207,8 @@ export function queryDataTable(
         }
         return 0;
     });
+    if (options.paginate === false)
+        return { rows: matching, total: matching.length, hasNext: false };
     const start = query.pageIndex * query.pageSize;
     return {
         rows: matching.slice(start, start + query.pageSize),

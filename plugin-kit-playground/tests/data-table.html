@@ -7,12 +7,22 @@
 <section id="overflow-demo"><div style="max-height:360px;max-width:480px;overflow:auto"><pk-data-table id="overflow"></pk-data-table></div></section>
 <section><pk-data-table id="filter-demo"></pk-data-table></section>
 <section><pk-data-table id="handle-actions" selectable></pk-data-table></section>
+<section id="unpaged-demo"><pk-data-table id="unpaged" pagination="none" selectable><button slot="selection-actions" id="unpaged-bulk">Review selected</button></pk-data-table></section>
 <section id="row-order-demo"><pk-data-table id="row-order" manual-order selectable></pk-data-table></section>
 <section><pk-status-label id="badge" status="pending">Awaiting review</pk-status-label></section>
 <script type="module">
 import '@verbb/plugin-kit-web/tokens.css';
 import { queryDataTable, defaultDataTableQuery, persistDataTableView } from '@verbb/plugin-kit-web/components/data-table/pk-data-table.js';
 window.persistDataTableView = persistDataTableView;
+window.queryDataTable = queryDataTable;
+window.defaultDataTableQuery = defaultDataTableQuery;
+const unpaged = document.querySelector('#unpaged');
+unpaged.label = 'Every record';
+unpaged.searchDelay = 10;
+unpaged.columns = [{ id: 'name', label: 'Name', sortable: true }];
+unpaged.rows = Array.from({ length: 30 }, (_, i) => ({ id: i + 1, name: `Record ${i + 1}` }));
+// A stale page index must not hide rows once paging is off.
+unpaged.query = { ...unpaged.query, pageIndex: 2, pageSize: 10 };
 const rowOrder = document.querySelector('#row-order');
 rowOrder.label = 'Manual order';
 rowOrder.rowLabel = 'name';

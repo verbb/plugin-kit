@@ -619,6 +619,11 @@ export const dataTableStyles = css`
     .pager > span {
         margin-inline-start: 4px;
     }
+    .total {
+        margin-inline: 4px;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+    }
     .pager pk-button::part(base) {
         width: 30px;
         height: 30px;
