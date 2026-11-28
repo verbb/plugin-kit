@@ -3,8 +3,7 @@ import { customElement, property } from '../../decorators.js';
 
 import { PkElement } from '../../base/pk-element.js';
 import { HasSlotController } from '../../internal/has-slot.js';
-import '../copy-button/pk-copy-button.js';
-import '../input/pk-input.js';
+import '../code-block/pk-code-block.js';
 import { pkSetupStepStyles } from './pk-setup-checklist.styles.js';
 
 export type PkSetupStepHeadingLevel = 2 | 3 | 4 | 5 | 6;
@@ -15,9 +14,8 @@ const checkIcon = html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 1
  * One step of a `pk-setup-checklist`. The step's done state comes from the plugin's real data,
  * and the checklist works out its number and whether it's the current step.
  *
- * The action is hidden once the step is done, and the `change` slot shows instead. A `snippet` uses Plugin Kit's
- * copy pattern: a one-line snippet sits in a read-only `pk-input` with `pk-copy-button` in its end slot, and a
- * longer one in a code block with the copy button in its corner.
+ * The action is hidden once the step is done, and the `change` slot shows instead. A `snippet` shows in a
+ * `pk-code-block` with Twig highlighting and the copy button in its corner, whether it's one line or several.
  *
  * @slot - One sentence describing the step, or what was set once it's done.
  * @slot action - One button or link that goes to where the step is done. Hidden once the step is done.
@@ -28,15 +26,14 @@ const checkIcon = html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 1
  * @csspart body - The heading, description and snippet.
  * @csspart heading - The step's heading.
  * @csspart description - The description wrapper.
- * @csspart snippet - The template snippet and its copy button.
+ * @csspart snippet - The wrapper around the snippet's code block.
  * @csspart actions - The action or change link.
  *
- * @event pk-copy - The snippet was copied. Fired by its `pk-copy-button`.
- * @event pk-copy-error - The snippet couldn't be copied. Fired by its `pk-copy-button`.
+ * @event pk-copy - The snippet was copied. Fired by its `pk-code-block`.
+ * @event pk-copy-error - The snippet couldn't be copied, so its code is selected. Fired by its `pk-code-block`.
  * @event pk-setup-step-update - Internal. Tells the parent checklist to recount after `done` or the action changes.
  *
- * @dependency pk-input - Holds a one-line snippet.
- * @dependency pk-copy-button - Copies the snippet.
+ * @dependency pk-code-block - Shows and copies the snippet.
  */
 @customElement('pk-setup-step')
 export class PkSetupStep extends PkElement {
@@ -76,7 +73,7 @@ export class PkSetupStep extends PkElement {
     @property({ attribute: 'copy-label' })
     copyLabel = 'Copy';
 
-    /** Set by `pk-setup-checklist`. The copy button's accessible name just after copying. */
+    /** Set by `pk-setup-checklist`. Shown and announced just after copying. */
     @property({ attribute: 'copied-label' })
     copiedLabel = 'Copied';
 
@@ -114,28 +111,16 @@ export class PkSetupStep extends PkElement {
             return nothing;
         }
 
-        const copyButton = (slot?: string) => html`<pk-copy-button
-            slot=${slot ?? nothing}
-            class="copy"
-            .value=${this.snippet}
-            aria-label=${this.copyLabel}
-            copied-label=${this.copiedLabel}
-        ></pk-copy-button>`;
-
-        // The same read-only field and copy button as anywhere else a value is offered for copying.
-        if (!this.snippet.includes('\n')) {
-            return html`
-                <div part="snippet" class="snippet">
-                    <pk-input readonly mono .value=${this.snippet} aria-label=${this.heading}>${copyButton('end')}</pk-input>
-                </div>
-            `;
-        }
-
-        // A field can't hold several lines, so a longer snippet is a code block with the copy button in its corner.
+        // A snippet is code for the site's templates, so it shows as code even on one line.
         return html`
-            <div part="snippet" class="snippet snippet--block">
-                <pre aria-label=${this.heading}><code>${this.snippet}</code></pre>
-                ${copyButton()}
+            <div part="snippet" class="snippet">
+                <pk-code-block
+                    language="twig"
+                    .code=${this.snippet}
+                    region-label=${this.heading}
+                    copy-label=${this.copyLabel}
+                    copied-label=${this.copiedLabel}
+                ></pk-code-block>
             </div>
         `;
     }

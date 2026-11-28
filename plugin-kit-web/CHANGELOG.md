@@ -7,6 +7,9 @@
 - Added `pk-choice-cards` and `pk-choice-card`, a form-associated group of selectable cards, each with a title and an optional description, media and badge. A group is single select by default, with one tab stop and arrow-key selection like `pk-radio-group`, or allows several with `multiple`, which submits each selected value as its own form entry. `columns` lays the cards out in 1 to 6 columns or `auto`, and fixed columns drop to one column when the cards would be narrower than `--pk-choice-cards-min-width`. `joined` shares borders in a single row or column, `size="sm"` suits compact presets, `indicator` puts the radio or checkbox at the `start`, in the top corner (`end`) or hides it in a single group (`none`), `media-position="top"` puts a card's media above its text, and `disabled-reason` explains a disabled card in a tooltip.
 - Added `pk-code-block`, which shows read-only code such as a generated Twig snippet, with syntax highlighting and a copy button in the corner. It's dark by default, and `appearance="light"` gives a white block with the same layout. `language` highlights `twig` (with HTML), `html`, `json`, `shell` or `http`, using eight `--pk-syntax-*` colours. Long lines scroll with a fade under the copy button, or `wrap` wraps them with a hanging indent. `label` adds a header that holds the copy button, and `max-height` limits the block's height. The code comes from `code` or the element's text content. Copying shows “Copied” for two seconds, and if the clipboard is blocked the block selects the code and shows the copy shortcut.
 
+### Changed
+- `pk-setup-step` shows its `snippet` in a `pk-code-block` with Twig highlighting, for one line as well as several, instead of a read-only `pk-input` or a plain code block. The copy events now come from the code block.
+
 ## 2.3.0 - 2026-11-24
 
 ### Added

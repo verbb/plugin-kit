@@ -73,7 +73,7 @@ Set `done` on each `SetupStep` from the plugin's real data. The checklist number
 
 | Name | Description |
 | --- | --- |
-| `copiedLabel` | Set by `pk-setup-checklist`. The copy button's accessible name just after copying.<br><small><strong>Type</strong> <code>string</code></small><br><small><strong>Default</strong> <code>Copied</code></small> |
+| `copiedLabel` | Set by `pk-setup-checklist`. Shown and announced just after copying.<br><small><strong>Type</strong> <code>string</code></small><br><small><strong>Default</strong> <code>Copied</code></small> |
 | `copyLabel` | Set by `pk-setup-checklist`. The snippet copy button's accessible name.<br><small><strong>Type</strong> <code>string</code></small><br><small><strong>Default</strong> <code>Copy</code></small> |
 | `current` | Set by `pk-setup-checklist` on the first step that isn't done.<br><small><strong>Type</strong> <code>boolean</code></small><br><small><strong>Default</strong> <code>false</code></small> |
 | `done` | Whether the plugin has seen this step done.<br><small><strong>Type</strong> <code>boolean</code></small><br><small><strong>Default</strong> <code>false</code></small> |
@@ -87,8 +87,8 @@ Set `done` on each `SetupStep` from the plugin's real data. The checklist number
 
 | Name | Description |
 | --- | --- |
-| `@pk-copy` | The snippet was copied. Fired by its `pk-copy-button`. |
-| `@pk-copy-error` | The snippet couldn't be copied. Fired by its `pk-copy-button`. |
+| `@pk-copy` | The snippet was copied. Fired by its `pk-code-block`. |
+| `@pk-copy-error` | The snippet couldn't be copied, so its code is selected. Fired by its `pk-code-block`. |
 | `@pk-setup-step-update` | Internal. Tells the parent checklist to recount after `done` or the action changes. |
 
 #### CSS Parts
@@ -101,7 +101,7 @@ Set `done` on each `SetupStep` from the plugin's real data. The checklist number
 | `description` | The description wrapper. | `::part(description)` |
 | `heading` | The step's heading. | `::part(heading)` |
 | `marker` | The step's number, or a tick once it's done. | `::part(marker)` |
-| `snippet` | The template snippet and its copy button. | `::part(snippet)` |
+| `snippet` | The wrapper around the snippet's code block. | `::part(snippet)` |
 
 #### Dependencies
 
@@ -109,7 +109,6 @@ This component registers the following elements when it loads.
 
 | Name | Description |
 | --- | --- |
-| `pk-copy-button` | Copies the snippet. |
-| `pk-input` | Holds a one-line snippet. |
+| `pk-code-block` | Shows and copies the snippet. |
 
 <!-- pk-api:end -->

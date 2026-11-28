@@ -208,36 +208,6 @@ export const pkSetupStepStyles = [
                 margin-top: 0.625rem;
             }
 
-            .snippet pk-input {
-                display: block;
-            }
-
-            /* Matches a read-only pk-input, with room on the right for the copy button in the corner. */
-            .snippet--block {
-                position: relative;
-            }
-
-            pre {
-                box-sizing: border-box;
-                margin: 0;
-                padding: 0.5rem 2.5rem 0.5rem 0.75rem;
-                overflow-x: auto;
-                border: 1px solid var(--pk-color-gray-200);
-                border-radius: var(--pk-radius-md);
-                background: var(--pk-color-white);
-                color: var(--pk-color-gray-800);
-                font-family: var(--pk-font-family-mono);
-                font-size: var(--pk-font-size-mono);
-                line-height: 1.5;
-                white-space: pre;
-            }
-
-            .snippet--block .copy {
-                position: absolute;
-                top: 0.25rem;
-                right: 0.25rem;
-            }
-
             .actions {
                 display: flex;
                 flex-wrap: wrap;
