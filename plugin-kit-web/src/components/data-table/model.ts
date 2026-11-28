@@ -101,6 +101,11 @@ export type DataTableAction = {
     disabled?: boolean;
     /** Presets appear as inline icon buttons by default. Custom actions stay in the menu. */
     display?: 'inline' | 'menu';
+    /**
+     * Icon registry name, such as `arrows-rotate`, shown before the label. Register the icon with
+     * `registerIcons` first. On a preset, it replaces the preset's own icon.
+     */
+    icon?: string;
 } & (
     | { preset: DataTableActionPreset; label?: string }
     | { preset?: never; label: string }

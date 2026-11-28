@@ -13,6 +13,8 @@
 <script type="module">
 import '@verbb/plugin-kit-web/tokens.css';
 import { queryDataTable, defaultDataTableQuery, persistDataTableView } from '@verbb/plugin-kit-web/components/data-table/pk-data-table.js';
+import { registerIcons, copy, arrowsRotate } from '@verbb/plugin-kit-icons';
+registerIcons({ copy, arrowsRotate });
 window.persistDataTableView = persistDataTableView;
 window.queryDataTable = queryDataTable;
 window.defaultDataTableQuery = defaultDataTableQuery;
@@ -58,9 +60,9 @@ handles.rowActions = row => row.id === 3 ? [] : [
     { id: 'edit', preset: 'edit' },
     { id: 'move-group', preset: 'move', label: 'Move to group' },
     { id: 'delete', preset: 'delete', disabled: row.id === 2 },
-    { id: 'duplicate', label: 'Duplicate', disabled: row.id === 2 },
-    { id: 'archive', label: 'Archive', display: 'inline' },
-    { id: 'rename', preset: 'edit', label: 'Rename', display: 'menu' },
+    { id: 'duplicate', label: 'Duplicate', disabled: row.id === 2, icon: 'copy' },
+    { id: 'archive', label: 'Archive', display: 'inline', icon: 'arrows-rotate' },
+    { id: 'rename', preset: 'edit', label: 'Rename', display: 'menu', icon: 'not-registered' },
 ];
 window.rowActions = [];
 handles.addEventListener('pk-row-action', event => window.rowActions.push(event.detail));

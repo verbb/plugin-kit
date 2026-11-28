@@ -261,6 +261,18 @@ table.rowActions = (row) => [
 
 Custom actions appear in the overflow menu by default. Set `display: 'menu'` to put a preset in that menu, or `display: 'inline'` to show a custom action as a text button. Inline controls use the action label and `rowLabel` for their accessible names. Translate preset defaults with `labels.editAction`, `labels.moveAction` and `labels.deleteAction`, and their accessible-name pattern with `labels.rowAction`.
 
+Set `icon` to an icon registry name to show that icon before an action's label, in the menu or inline. On a preset, it replaces the preset's own icon. Register the icon first, as for [`pk-icon`](/web/components/icon). An action whose icon isn't registered shows its label alone.
+
+```js
+import { registerIcons, arrowsRotate } from '@verbb/plugin-kit-icons';
+
+registerIcons({ arrowsRotate });
+
+table.rowActions = (row) => [
+    { id: 'sync', label: 'Sync now', icon: 'arrows-rotate' },
+];
+```
+
 `pk-row-action` supplies `{ action, row, rowKey }`, where `action` is the configured ID. The consuming application handles navigation, confirmations, permissions, endpoints and mutations. The move preset is a button for a consumer-defined operation such as opening a destination picker; it does not enable drag reordering, persist an order or disable sorting. Use [manual row ordering](#manual-row-ordering) for drag handles and keyboard reordering.
 
 Only provide a move action when your application implements it. The sortable example above omits it; the manual-order example below provides working drag and keyboard controls.

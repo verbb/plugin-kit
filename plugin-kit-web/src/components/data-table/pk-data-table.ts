@@ -13,6 +13,7 @@ import {
     xmark,
     clipboard,
     ellipsis,
+    getIcon,
     renderIconHtml,
 } from '../../icons/index.js';
 import { repeat } from 'lit/directives/repeat.js';
@@ -1446,8 +1447,8 @@ export class PkDataTable extends PkElement {
                     .disabled=${Boolean(action.disabled)}
                     @click=${() => this.activateAction(action, row)}
                     >${action.preset
-                        ? this.icon({ edit: pen, move: gripMove, delete: xmark }[action.preset], 'start')
-                        : this.actionLabel(action)}</pk-button>`;
+                        ? this.actionIcon(action)
+                        : html`${this.actionIcon(action)}${this.actionLabel(action)}`}</pk-button>`;
             })}
             ${menu.length ? html`<pk-dropdown-menu placement="bottom-end"
                 @pk-select=${(event: CustomEvent<{ value: string }>) => {
@@ -1462,9 +1463,22 @@ export class PkDataTable extends PkElement {
                 ${menu.map((action) => html`<pk-dropdown-item
                     value=${action.id}
                     .disabled=${Boolean(action.disabled)}
-                    >${this.actionLabel(action)}</pk-dropdown-item>`)}
+                    >${action.icon ? this.actionIcon(action) : nothing}${this.actionLabel(action)}</pk-dropdown-item>`)}
             </pk-dropdown-menu>` : nothing}
         </div>`;
+    }
+
+    /**
+     * An action's own icon from the registry, else its preset's. An unregistered name draws nothing,
+     * so a missing registration loses the icon rather than the action.
+     */
+    private actionIcon(action: DataTableAction) {
+        const icon = action.icon
+            ? getIcon(action.icon)
+            : action.preset
+              ? { edit: pen, move: gripMove, delete: xmark }[action.preset]
+              : undefined;
+        return icon ? this.icon(icon, 'start') : nothing;
     }
 
     private page(delta: number, result: DataTableResult): void {

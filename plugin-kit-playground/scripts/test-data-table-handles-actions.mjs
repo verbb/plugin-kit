@@ -46,6 +46,10 @@ export async function testDataTableHandlesActions(page) {
     await first.getByRole('button', { name: 'Archive: Image Resizer Testing', exact: true }).click();
     const menu = first.getByRole('button', { name: 'Actions for Image Resizer Testing', exact: true });
     await menu.click();
+    // A registered icon leads its label, inline or in the menu. An unregistered name draws nothing.
+    assert.equal(await first.locator('pk-button.row-action', { hasText: 'Archive' }).locator('> [slot="start"] svg').count(), 1);
+    assert.equal(await first.locator('pk-dropdown-item[value="duplicate"] > [slot="start"] svg').count(), 1);
+    assert.equal(await first.locator('pk-dropdown-item[value="rename"] > [slot="start"]').count(), 0);
     await first.getByRole('menuitem', { name: 'Duplicate', exact: true }).click();
     await first.locator('pk-dropdown-menu').evaluate((el) => el.updateComplete);
     assert.equal(await first.locator('pk-dropdown-menu').evaluate((el) => el.open), false);
