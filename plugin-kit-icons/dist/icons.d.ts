@@ -74,6 +74,8 @@ export declare const share: PkIcon;
 export declare const smallCaps: PkIcon;
 export declare const sliders: PkIcon;
 export declare const slidersOutline: PkIcon;
+export declare const flaskOutline: PkIcon;
+export declare const hammer: PkIcon;
 export declare const strikethrough: PkIcon;
 export declare const subscript: PkIcon;
 export declare const superscript: PkIcon;
@@ -158,6 +160,8 @@ export declare const icons: {
     readonly smallCaps: PkIcon;
     readonly sliders: PkIcon;
     readonly slidersOutline: PkIcon;
+    readonly flaskOutline: PkIcon;
+    readonly hammer: PkIcon;
     readonly strikethrough: PkIcon;
     readonly subscript: PkIcon;
     readonly superscript: PkIcon;
