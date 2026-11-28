@@ -20,6 +20,7 @@ import { renderButtonGroupPlayground } from './button-group.js';
 import { renderBadgePlayground } from './badge.js';
 import { renderCheckboxSelectPlayground } from './checkbox-select.js';
 import { renderChoiceCardsPlayground } from './choice-cards.js';
+import { renderCodeBlockPlayground } from './code-block.js';
 import { renderColorInputPlayground } from './color-input.js';
 import { renderCalendarPlayground } from './calendar.js';
 import { renderCodeEditorPlayground } from './code-editor.js';
@@ -67,6 +68,7 @@ const wcPlaygroundRenderers: Record<string, PlaygroundRenderer> = {
     badge: renderBadgePlayground,
     'checkbox-select': renderCheckboxSelectPlayground,
     'choice-cards': renderChoiceCardsPlayground,
+    'code-block': renderCodeBlockPlayground,
     tabs: renderTabsPlayground,
     'scroll-area': renderScrollAreaPlayground,
     'color-input': renderColorInputPlayground,

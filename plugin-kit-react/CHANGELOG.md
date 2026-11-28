@@ -5,6 +5,7 @@
 ### Added
 - Added `Badge`, a facade over the new `pk-badge`.
 - Added `ChoiceCards` and `ChoiceCard`, with `onPkChange`, `onInput` and `onChange`, facades over the new `pk-choice-cards` and `pk-choice-card`.
+- Added `CodeBlock`, with `onPkCopy` and `onPkCopyError`, a facade over the new `pk-code-block`.
 
 ## 2.3.0 - 2026-11-24
 

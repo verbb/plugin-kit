@@ -48,6 +48,7 @@ const PAGE_APIS = {
     'autocomplete.md': { tags: ['pk-autocomplete'] },
     'combobox.md': { tags: ['pk-combobox'] },
     'copy-button.md': { tags: ['pk-copy-button'] },
+    'code-block.md': { tags: ['pk-code-block'] },
     'date-picker.md': { tags: ['pk-date-picker'] },
     'dialog.md': { tags: ['pk-dialog'] },
     'dropdown-menu.md': {
@@ -432,6 +433,7 @@ const TAG_TO_COMPONENT = {
     'pk-tab-panel': 'TabPanel',
     'pk-option-group': 'OptionGroup',
     'pk-copy-button': 'CopyButton',
+    'pk-code-block': 'CodeBlock',
     'pk-color-input': 'ColorInput',
     'pk-date-picker': 'DatePicker',
     'pk-time-picker': 'TimePicker',

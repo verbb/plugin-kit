@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Code block regression</title>
+    <style>
+        body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; font-size: 14px; }
+        #stage { width: 380px; }
+    </style>
+</head>
+<body>
+    <div id="stage"></div>
+    <script type="module">
+        import { highlightCode, tokenizeCode } from '@verbb/plugin-kit-web/components/code-block.js';
+
+        window.highlightCode = highlightCode;
+        window.tokenizeCode = tokenizeCode;
+        await customElements.whenDefined('pk-code-block');
+        document.body.dataset.ready = 'true';
+    </script>
+</body>
+</html>

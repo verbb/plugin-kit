@@ -5,6 +5,7 @@ export * from './Alert.js';
 export * from './Badge.js';
 export * from './ButtonGroup.js';
 export * from './CopyButton.js';
+export * from './CodeBlock.js';
 export * from './Field.js';
 export * from './Icon.js';
 export * from './InputGroup.js';

@@ -274,6 +274,16 @@
             "import": "./dist/components/choice-cards/pk-choice-cards.js",
             "default": "./dist/components/choice-cards/pk-choice-cards.js"
         },
+        "./components/code-block/pk-code-block.js": {
+            "types": "./dist/components/code-block/pk-code-block.d.ts",
+            "import": "./dist/components/code-block/pk-code-block.js",
+            "default": "./dist/components/code-block/pk-code-block.js"
+        },
+        "./components/code-block/pk-code-block": {
+            "types": "./dist/components/code-block/pk-code-block.d.ts",
+            "import": "./dist/components/code-block/pk-code-block.js",
+            "default": "./dist/components/code-block/pk-code-block.js"
+        },
         "./components/code-editor/pk-code-editor.js": {
             "types": "./dist/components/code-editor/pk-code-editor.d.ts",
             "import": "./dist/components/code-editor/pk-code-editor.js",
@@ -933,6 +943,16 @@
             "types": "./dist/components/choice-cards.d.ts",
             "import": "./dist/components/choice-cards.js",
             "default": "./dist/components/choice-cards.js"
+        },
+        "./components/code-block.js": {
+            "types": "./dist/components/code-block.d.ts",
+            "import": "./dist/components/code-block.js",
+            "default": "./dist/components/code-block.js"
+        },
+        "./components/code-block": {
+            "types": "./dist/components/code-block.d.ts",
+            "import": "./dist/components/code-block.js",
+            "default": "./dist/components/code-block.js"
         },
         "./components/code-editor.js": {
             "types": "./dist/components/code-editor.d.ts",

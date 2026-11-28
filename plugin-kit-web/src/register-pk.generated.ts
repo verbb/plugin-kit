@@ -70,6 +70,11 @@ export async function registerPkChoiceCards(): Promise<void> {
     await import('./components/choice-cards/pk-choice-cards.js');
 }
 
+/** Register `pk-code-block` only (async side-effect import). */
+export async function registerPkCodeBlock(): Promise<void> {
+    await import('./components/code-block/pk-code-block.js');
+}
+
 /** Register `pk-code-editor` only (async side-effect import). */
 export async function registerPkCodeEditor(): Promise<void> {
     await import('./components/code-editor/pk-code-editor.js');

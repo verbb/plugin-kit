@@ -5,6 +5,7 @@
 ### Added
 - Added `Badge`, a facade over the new `pk-badge`.
 - Added `ChoiceCards` and `ChoiceCard`, facades over the new `pk-choice-cards` and `pk-choice-card`.
+- Added `CodeBlock`, a facade over the new `pk-code-block`.
 
 ## 2.3.0 - 2026-11-24
 

@@ -17,6 +17,7 @@ import { PkCheckbox } from './components/checkbox/pk-checkbox.js';
 import { PkCheckboxSelect } from './components/checkbox-select/pk-checkbox-select.js';
 import { PkChoiceCard } from './components/choice-cards/pk-choice-card.js';
 import { PkChoiceCards } from './components/choice-cards/pk-choice-cards.js';
+import { PkCodeBlock } from './components/code-block/pk-code-block.js';
 import { PkCodeEditor } from './components/code-editor/pk-code-editor.js';
 import { PkColorInput } from './components/color-input/pk-color-input.js';
 import { PkCalendar } from './components/calendar/pk-calendar.js';
@@ -96,6 +97,7 @@ export * from './components/radio-group/index.js';
 export * from './components/tabs/index.js';
 export * from './components/scroll-area/index.js';
 export * from './components/color-input/index.js';
+export * from './components/code-block/index.js';
 export * from './components/code-editor/index.js';
 export * from './components/calendar/index.js';
 export * from './components/date-picker/index.js';
@@ -118,6 +120,7 @@ export {
     PkChoiceCard,
     PkChoiceCards,
     PkColorInput,
+    PkCodeBlock,
     PkCodeEditor,
     PkCalendar,
     PkDatePicker,
@@ -181,6 +184,7 @@ const COMPONENTS: [string, CustomElementConstructor][] = [
     ['pk-choice-card', PkChoiceCard],
     ['pk-choice-cards', PkChoiceCards],
     ['pk-color-input', PkColorInput],
+    ['pk-code-block', PkCodeBlock],
     ['pk-code-editor', PkCodeEditor],
     ['pk-input', PkInput],
     ['pk-input-group', PkInputGroup],

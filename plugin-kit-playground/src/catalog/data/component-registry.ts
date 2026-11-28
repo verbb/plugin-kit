@@ -28,6 +28,7 @@ export const componentRegistry: ComponentRegistryEntry[] = [
     { id: 'code-editor', title: 'Code Editor', tier: 'composite', vanilla: true, react: true, description: 'CodeMirror field with syntax highlighting.', docsPath: '/components/code-editor' },
     { id: 'color-input', title: 'Color Input', tier: 'ui', vanilla: true, react: true, description: 'Color swatch and hex text field.', docsPath: '/components/color-input' },
     { id: 'combobox', title: 'Combobox', tier: 'ui', vanilla: true, react: true, description: 'Searchable select with filtering and chips.', docsPath: '/components/combobox' },
+    { id: 'code-block', title: 'Code Block', tier: 'ui', vanilla: true, react: true, description: 'Read-only code with highlighting and a copy button.', docsPath: '/components/code-block' },
     { id: 'copy-button', title: 'Copy Button', tier: 'ui', vanilla: true, react: true, description: 'Copies text to clipboard.', docsPath: '/components/copy-button' },
     { id: 'date-picker', title: 'Date Picker', tier: 'composite', vanilla: true, react: true, description: 'Date field with popup calendar.', docsPath: '/components/date-picker' },
     { id: 'dialog', title: 'Dialog', tier: 'ui', vanilla: true, react: true, description: 'Modal overlay with header, body, footer.', docsPath: '/components/dialog' },
