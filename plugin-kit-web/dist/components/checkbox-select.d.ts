@@ -1,2 +1,2 @@
-export * from './checkbox-select/index'
+export * from './checkbox-select/index.js'
 export {}

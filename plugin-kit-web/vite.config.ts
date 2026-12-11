@@ -78,7 +78,7 @@ export default defineConfig({
     plugins: [
         DtsPlugin({
             insertTypesEntry: true,
-            rollupTypes: false,
+            bundleTypes: false,
         }),
         emitPluginKitStyles('dist'),
     ],

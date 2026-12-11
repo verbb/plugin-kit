@@ -11,7 +11,7 @@ export declare const FieldWrap: (({ name, label, instructions, required, warning
     required?: boolean;
     warning?: string;
     children?: ReactNode;
-}) => import("react/jsx-runtime").JSX.Element) & {
+}) => import('react/jsx-runtime').JSX.Element) & {
     usesSchemaNode: true;
 };
 //# sourceMappingURL=FieldWrap.d.ts.map

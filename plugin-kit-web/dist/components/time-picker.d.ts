@@ -1,2 +1,2 @@
-export * from './time-picker/index'
+export * from './time-picker/index.js'
 export {}

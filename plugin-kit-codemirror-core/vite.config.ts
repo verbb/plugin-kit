@@ -59,7 +59,7 @@ export default defineConfig({
     plugins: [
         DtsPlugin({
             insertTypesEntry: true,
-            rollupTypes: false,
+            bundleTypes: false,
             exclude: ['**/*.test.ts'],
         }),
     ],

@@ -1,2 +1,2 @@
-export * from './icon/index'
+export * from './icon/index.js'
 export {}

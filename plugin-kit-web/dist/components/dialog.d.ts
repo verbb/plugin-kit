@@ -1,2 +1,2 @@
-export * from './dialog/index'
+export * from './dialog/index.js'
 export {}

@@ -1,2 +1,2 @@
-export * from './badge/index'
+export * from './badge/index.js'
 export {}

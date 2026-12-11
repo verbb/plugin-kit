@@ -10,6 +10,6 @@ type ColorFieldProps = {
         disabled?: boolean;
     };
 };
-export declare const ColorField: ({ form, field }: ColorFieldProps) => import("react/jsx-runtime").JSX.Element;
+export declare const ColorField: ({ form, field }: ColorFieldProps) => import('react/jsx-runtime').JSX.Element;
 export {};
 //# sourceMappingURL=ColorField.d.ts.map

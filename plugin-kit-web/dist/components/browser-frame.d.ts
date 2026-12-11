@@ -1,2 +1,2 @@
-export * from './browser-frame/index'
+export * from './browser-frame/index.js'
 export {}

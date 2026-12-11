@@ -22,7 +22,7 @@ export type PluginKitProviderProps = PluginKitReactConfig & {
  * );
  * ```
  */
-export declare function PluginKitProvider({ children, ...config }: PluginKitProviderProps): import("react/jsx-runtime").JSX.Element;
+export declare function PluginKitProvider({ children, ...config }: PluginKitProviderProps): import('react/jsx-runtime').JSX.Element;
 /** Read the nearest {@link PluginKitProvider} config (empty object when absent). */
 export declare const usePluginKitConfig: () => PluginKitReactConfig;
 //# sourceMappingURL=PluginKitProvider.d.ts.map

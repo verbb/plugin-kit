@@ -1,2 +1,2 @@
-export * from './connect/index'
+export * from './connect/index.js'
 export {}

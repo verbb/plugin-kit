@@ -1,2 +1,2 @@
-export * from './code-block/index'
+export * from './code-block/index.js'
 export {}

@@ -1,2 +1,2 @@
-export * from './date-picker/index'
+export * from './date-picker/index.js'
 export {}

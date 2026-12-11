@@ -22,6 +22,6 @@ type AutocompleteFieldProps = {
  * Use for path/alias fields where the typed value is the answer; pair `warning`
  * on the schema node for plugin-owned existence checks.
  */
-export declare const AutocompleteField: ({ form, field }: AutocompleteFieldProps) => import("react/jsx-runtime").JSX.Element;
+export declare const AutocompleteField: ({ form, field }: AutocompleteFieldProps) => import('react/jsx-runtime').JSX.Element;
 export {};
 //# sourceMappingURL=AutocompleteField.d.ts.map

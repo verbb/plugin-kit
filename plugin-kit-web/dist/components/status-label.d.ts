@@ -1,2 +1,2 @@
-export * from './status-label/index'
+export * from './status-label/index.js'
 export {}

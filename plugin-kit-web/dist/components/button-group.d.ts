@@ -1,2 +1,2 @@
-export * from './button-group/index'
+export * from './button-group/index.js'
 export {}

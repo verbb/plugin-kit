@@ -42,7 +42,7 @@ export default defineConfig({
     plugins: [
         DtsPlugin({
             insertTypesEntry: true,
-            rollupTypes: true,
+            bundleTypes: true,
             include: ['src/**/*.ts'],
         }),
     ],

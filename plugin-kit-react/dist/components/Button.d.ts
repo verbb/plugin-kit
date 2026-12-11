@@ -22,6 +22,6 @@ export type ButtonProps = React.ComponentProps<typeof PkButtonElement> & {
     'data-state'?: 'hover' | 'focus-visible' | 'active';
 };
 /** React facade over `<pk-button>`. Behavior and styles live in the web component. */
-export declare function Button({ children, variant, size, icon, groupTrigger, withCaret, loading, disabled, type, spinnerSize, spinnerVariant, spinnerTone, 'data-state': dataState, ...props }: ButtonProps): import("react/jsx-runtime").JSX.Element;
+export declare function Button({ children, variant, size, icon, groupTrigger, withCaret, loading, disabled, type, spinnerSize, spinnerVariant, spinnerTone, 'data-state': dataState, ...props }: ButtonProps): import('react/jsx-runtime').JSX.Element;
 export { PkButtonElement };
 //# sourceMappingURL=Button.d.ts.map

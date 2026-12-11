@@ -10,7 +10,7 @@ export type LightswitchProps = React.ComponentProps<typeof PkLightswitchElement>
     onCheckedChange?: (checked: boolean) => void;
 };
 /** React facade over `<pk-lightswitch>`. Behavior and styles live in the web component. */
-export declare function Lightswitch({ onCheckedChange, onPkChange, ...props }: LightswitchProps): import("react/jsx-runtime").JSX.Element;
+export declare function Lightswitch({ onCheckedChange, onPkChange, ...props }: LightswitchProps): import('react/jsx-runtime').JSX.Element;
 export { PkLightswitchElement };
 export type { PkLightswitchSize };
 //# sourceMappingURL=Lightswitch.d.ts.map

@@ -1,2 +1,2 @@
-export * from './field/index'
+export * from './field/index.js'
 export {}
