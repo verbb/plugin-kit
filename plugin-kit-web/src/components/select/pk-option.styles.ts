@@ -13,6 +13,7 @@ export const pkOptionStyles = css`
             font-size: var(--pk-select-item-font-size, var(--pk-font-size-base));
             line-height: var(--pk-select-item-line-height, 1.4);
             color: var(--pk-color-gray-700);
+            outline: none;
         }
 
         .option {
@@ -57,14 +58,16 @@ export const pkOptionStyles = css`
             display: none !important;
         }
 
-        .option:focus-visible,
+        :host(:focus-visible) .option,
         :host([highlighted]) .option {
             background: var(--pk-color-slate-100);
         }
 
-        :host([disabled]) .option,
-        .option[aria-disabled='true'] {
+        :host([disabled]) {
             pointer-events: none;
+        }
+
+        :host([disabled]) .option {
             opacity: 0.5;
         }
 

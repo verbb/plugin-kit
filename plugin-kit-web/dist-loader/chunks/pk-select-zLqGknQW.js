@@ -1,26 +1,19 @@
-import { t as icons_exports } from "./icons-k1pvx6yX.js";
-import { n as renderIconHtml } from "./render-DQZp_Rak.js";
-import { i as customElement, t as __decorate } from "./decorate-Br_PE9pq.js";
-import { n as query, r as state, t as property } from "./decorators-BkErmuYK.js";
-import { t as iconStyles } from "./icon.styles-KWvfi7RV.js";
-import { t as PkFormAssociatedElement } from "./pk-form-associated-element-Doh2K3pG.js";
-import { t as MirrorValidator } from "./mirror-validator-BkZlEv1Z.js";
-import { i as uniqueId } from "./focus-DcVUPVqn.js";
-import { t as PkClearEvent } from "./pk-clear-DHxP_2cm.js";
+import "./pk-popup-D4tk6yC-.js";
+import { d as isTopDismissible, f as registerDismissible, n as uniqueId, p as unregisterDismissible, s as scrollIntoView } from "./pk-a11y-BvsOWgJb.js";
+import { _ as i, c as r, d as o, g as b, l as n, m as A, o as e, s as e$1, u as customElement } from "./lit-CF2z8Mxl.js";
+import { c as __decorate, i as PkFormAssociatedElement, s as iconStyles } from "./pk-base-DljpYl24.js";
+import { m as chevronDown } from "./icons-DwCpnq8R.js";
+import { n as renderIconHtml } from "./render-C-pfUipf.js";
 import { t as HasSlotController } from "./has-slot-DJv86HKx.js";
-import { a as unregisterDismissible, i as registerDismissible, r as isTopDismissible } from "./dismissible-stack-D_0W3Azi.js";
-import "./pk-popup-BhAQq8-2.js";
+import { t as MirrorValidator } from "./mirror-validator-BkZlEv1Z.js";
 import { i as PkShowEvent, n as PkAfterShowEvent, r as PkHideEvent, t as PkAfterHideEvent } from "./overlay-lifecycle-C582MGBJ.js";
 import { i as waitForPopupReposition, r as syncPopupPlacementAnimation } from "./popup-placement-animation-ClUYI79z.js";
+import { t as PkClearEvent } from "./pk-clear-DHxP_2cm.js";
+import { t as popupContentAnimationStyles } from "./popup-content-animation.styles-ou_NOacH.js";
 import { n as isPointerInsideOverlay, t as isEventInsideOverlay } from "./popup-pointer-Bh_d205v.js";
-import { t as popupContentAnimationStyles } from "./popup-content-animation.styles-CJ8zGJz-.js";
-import { i as scrollIntoView } from "./scroll-lock-DE1pElMQ.js";
-import { a as isListboxTypeToSelectKey, i as handleListboxKeyDown, n as LISTBOX_NAVIGATION_KEYS, r as createTypeToSelectHandler, t as syncListboxSeparators } from "./sync-listbox-separators-saLEtPpJ.js";
-import { css, html, nothing } from "lit";
-import { unsafeSVG } from "lit/directives/unsafe-svg.js";
-import { classMap } from "lit/directives/class-map.js";
+import { a as isListboxTypeToSelectKey, i as handleListboxKeyDown, n as LISTBOX_NAVIGATION_KEYS, r as createTypeToSelectHandler, t as syncListboxSeparators } from "./sync-listbox-separators-vHqPAH8c.js";
 //#region src/components/select/pk-select.styles.ts
-var pkSelectStyles = [popupContentAnimationStyles, css`
+var pkSelectStyles = [popupContentAnimationStyles, i`
     ${iconStyles}
     @layer pk-component {
         :host {
@@ -477,7 +470,7 @@ var pkSelectStyles = [popupContentAnimationStyles, css`
 `];
 //#endregion
 //#region src/components/select/pk-select.ts
-var CHEVRON_ICON = renderIconHtml(icons_exports.chevronDown);
+var CHEVRON_ICON = renderIconHtml(chevronDown);
 var PkSelect = class PkSelect extends PkFormAssociatedElement {
 	constructor(..._args) {
 		super(..._args);
@@ -1038,7 +1031,7 @@ var PkSelect = class PkSelect extends PkFormAssociatedElement {
 		if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) this.typeToSelect.handleKey(event);
 	}
 	renderTags() {
-		return this.getSelectedOptions().map((option) => html`
+		return this.getSelectedOptions().map((option) => b`
             <span class="tag" part="tag">
                 <span class="tag-label">${option.getLabel()}</span>
                 <button
@@ -1054,13 +1047,13 @@ var PkSelect = class PkSelect extends PkFormAssociatedElement {
         `);
 	}
 	renderChevronIcon() {
-		return html`
-            <span class="icon" aria-hidden="true">${unsafeSVG(CHEVRON_ICON)}</span>
+		return b`
+            <span class="icon" aria-hidden="true">${o(CHEVRON_ICON)}</span>
         `;
 	}
 	renderHostDecorationSlot(name) {
-		if (!this.hasSlotController.test(name)) return html`<slot name=${name} hidden></slot>`;
-		return html`
+		if (!this.hasSlotController.test(name)) return b`<slot name=${name} hidden></slot>`;
+		return b`
             <span part=${name} class=${name === "start" ? "control-start" : "control-end"}>
                 <slot name=${name}></slot>
             </span>
@@ -1070,7 +1063,7 @@ var PkSelect = class PkSelect extends PkFormAssociatedElement {
 		const displayValue = this.getDisplayValue();
 		const isPlaceholder = !this.hasSelection();
 		const showClear = (this.clearable || this.withClear) && this.hasSelection() && !this.disabled;
-		return html`
+		return b`
             <input
                 class="value-input"
                 part="value-input"
@@ -1080,18 +1073,18 @@ var PkSelect = class PkSelect extends PkFormAssociatedElement {
                 ?required=${this.required}
                 @input=${() => this.updateValidity()}
             />
-            ${this.multiple ? html`
+            ${this.multiple ? b`
                     <div
                         part="control"
-                        class=${classMap({
+                        class=${e({
 			control: true,
 			"is-disabled": this.disabled
 		})}
                     >
                         ${this.renderHostDecorationSlot("start")}
-                        ${this.hasSelection() ? html`
+                        ${this.hasSelection() ? b`
                                 <div class="tags" part="tags">${this.renderTags()}</div>
-                                ${showClear ? html`
+                                ${showClear ? b`
                                         <button
                                             type="button"
                                             class="clear-button"
@@ -1101,15 +1094,15 @@ var PkSelect = class PkSelect extends PkFormAssociatedElement {
                                         >
                                             ×
                                         </button>
-                                    ` : nothing}
-                            ` : html`
+                                    ` : A}
+                            ` : b`
                                 <button
                                     part="trigger"
                                     type="button"
                                     class="trigger"
                                     id=${this.triggerId}
                                     ?disabled=${this.disabled}
-                                    aria-label=${this.ariaLabel ?? nothing}
+                                    aria-label=${this.ariaLabel ?? A}
                                     aria-haspopup="listbox"
                                     aria-expanded=${this.open ? "true" : "false"}
                                     aria-controls=${this.listboxId}
@@ -1130,17 +1123,17 @@ var PkSelect = class PkSelect extends PkFormAssociatedElement {
                             ${this.renderChevronIcon()}
                         </button>
                     </div>
-                ` : html`
+                ` : b`
                     <button
                         part="control"
                         type="button"
-                        class=${classMap({
+                        class=${e({
 			control: true,
 			"is-disabled": this.disabled
 		})}
                         id=${this.triggerId}
                         ?disabled=${this.disabled}
-                        aria-label=${this.ariaLabel ?? nothing}
+                        aria-label=${this.ariaLabel ?? A}
                         aria-haspopup="listbox"
                         aria-expanded=${this.open ? "true" : "false"}
                         aria-controls=${this.listboxId}
@@ -1149,12 +1142,12 @@ var PkSelect = class PkSelect extends PkFormAssociatedElement {
                         ${this.renderHostDecorationSlot("start")}
                         <span part="trigger-start" class="trigger-start"></span>
                         <span
-                            class=${classMap({
+                            class=${e({
 			value: true,
 			"is-placeholder": isPlaceholder
 		})}
                         >${displayValue}</span>
-                        ${showClear ? html`
+                        ${showClear ? b`
                                 <span
                                     class="clear-button"
                                     part="clear-button"
@@ -1165,7 +1158,7 @@ var PkSelect = class PkSelect extends PkFormAssociatedElement {
                                 >
                                     ×
                                 </span>
-                            ` : nothing}
+                            ` : A}
                         ${this.renderHostDecorationSlot("end")}
                         ${this.renderChevronIcon()}
                     </button>
@@ -1182,7 +1175,7 @@ var PkSelect = class PkSelect extends PkFormAssociatedElement {
             >
                 <div
                     part="panel"
-                    class=${classMap({
+                    class=${e({
 			panel: true,
 			"pk-popup-content": true,
 			closing: this.closing
@@ -1192,7 +1185,7 @@ var PkSelect = class PkSelect extends PkFormAssociatedElement {
                     aria-multiselectable=${this.multiple ? "true" : "false"}
                     tabindex="-1"
                     ?hidden=${!this.open && !this.closing}
-                    data-open=${this.panelAnimated && !this.closing ? "" : nothing}
+                    data-open=${this.panelAnimated && !this.closing ? "" : A}
                     @slotchange=${this.syncOptions}
                 >
                     <slot></slot>
@@ -1201,56 +1194,54 @@ var PkSelect = class PkSelect extends PkFormAssociatedElement {
         `;
 	}
 };
-__decorate([property({
+__decorate([n({
 	type: Boolean,
 	reflect: true
 })], PkSelect.prototype, "open", void 0);
-__decorate([property({
+__decorate([n({
 	type: Boolean,
 	reflect: true
 })], PkSelect.prototype, "multiple", void 0);
-__decorate([property({ reflect: true })], PkSelect.prototype, "placement", void 0);
-__decorate([property({
+__decorate([n({ reflect: true })], PkSelect.prototype, "placement", void 0);
+__decorate([n({
 	attribute: "side-offset",
 	type: Number
 })], PkSelect.prototype, "sideOffset", void 0);
-__decorate([property({
+__decorate([n({
 	type: Boolean,
 	reflect: true
 })], PkSelect.prototype, "clearable", void 0);
-__decorate([property({
+__decorate([n({
 	attribute: "with-clear",
 	type: Boolean
 })], PkSelect.prototype, "withClear", void 0);
-__decorate([property({
+__decorate([n({
 	type: Boolean,
 	reflect: true
 })], PkSelect.prototype, "invalid", void 0);
-__decorate([property({ reflect: true })], PkSelect.prototype, "size", void 0);
-__decorate([property({ reflect: true })], PkSelect.prototype, "width", void 0);
-__decorate([property()], PkSelect.prototype, "placeholder", void 0);
-__decorate([property()], PkSelect.prototype, "value", void 0);
-__decorate([property({ attribute: "default-value" })], PkSelect.prototype, "defaultValue", void 0);
-__decorate([property({
+__decorate([n({ reflect: true })], PkSelect.prototype, "size", void 0);
+__decorate([n({ reflect: true })], PkSelect.prototype, "width", void 0);
+__decorate([n()], PkSelect.prototype, "placeholder", void 0);
+__decorate([n()], PkSelect.prototype, "value", void 0);
+__decorate([n({ attribute: "default-value" })], PkSelect.prototype, "defaultValue", void 0);
+__decorate([n({
 	type: Array,
 	attribute: false
 })], PkSelect.prototype, "values", void 0);
-__decorate([property({ attribute: false })], PkSelect.prototype, "defaultValues", void 0);
-__decorate([property({ attribute: "aria-label" })], PkSelect.prototype, "ariaLabel", void 0);
-__decorate([property({
+__decorate([n({ attribute: false })], PkSelect.prototype, "defaultValues", void 0);
+__decorate([n({ attribute: "aria-label" })], PkSelect.prototype, "ariaLabel", void 0);
+__decorate([n({
 	attribute: "loop-focus",
 	type: Boolean
 })], PkSelect.prototype, "loopFocus", void 0);
-__decorate([query(".trigger-start")], PkSelect.prototype, "triggerStartElement", void 0);
-__decorate([query("pk-popup")], PkSelect.prototype, "popupElement", void 0);
-__decorate([query(".control")], PkSelect.prototype, "controlElement", void 0);
-__decorate([query("button.control, .control > button.trigger")], PkSelect.prototype, "triggerButton", void 0);
-__decorate([query(".value-input")], PkSelect.prototype, "input", void 0);
-__decorate([state()], PkSelect.prototype, "highlightedIndex", void 0);
-__decorate([state()], PkSelect.prototype, "closing", void 0);
-__decorate([state()], PkSelect.prototype, "panelAnimated", void 0);
+__decorate([e$1(".trigger-start")], PkSelect.prototype, "triggerStartElement", void 0);
+__decorate([e$1("pk-popup")], PkSelect.prototype, "popupElement", void 0);
+__decorate([e$1(".control")], PkSelect.prototype, "controlElement", void 0);
+__decorate([e$1("button.control, .control > button.trigger")], PkSelect.prototype, "triggerButton", void 0);
+__decorate([e$1(".value-input")], PkSelect.prototype, "input", void 0);
+__decorate([r()], PkSelect.prototype, "highlightedIndex", void 0);
+__decorate([r()], PkSelect.prototype, "closing", void 0);
+__decorate([r()], PkSelect.prototype, "panelAnimated", void 0);
 PkSelect = __decorate([customElement("pk-select")], PkSelect);
 //#endregion
 export { pkSelectStyles as n, PkSelect as t };
-
-//# sourceMappingURL=pk-select-k-9zcdRA.js.map

@@ -1,3 +1,4 @@
+import { PropertyValues } from 'lit';
 import { PkElement } from '../../base/pk-element.js';
 /**
  * Select option — use inside `pk-select`, `pk-combobox`, or `pk-autocomplete`.
@@ -6,7 +7,7 @@ import { PkElement } from '../../base/pk-element.js';
  * @slot - Option label
  *
  * @csspart start - Start decoration container
- * @csspart option - Option button
+ * @csspart option - Option row
  * @csspart label - Option label
  * @csspart check - Selected-state check indicator
  *
@@ -14,6 +15,7 @@ import { PkElement } from '../../base/pk-element.js';
  * @event pk-option-highlight - Emitted when the option becomes the highlighted item.
  */
 export declare class PkOption extends PkElement {
+    static shadowRootOptions: ShadowRootInit;
     static styles: import('lit').CSSResult;
     /** Option value submitted / emitted when selected. */
     value: string;
@@ -34,7 +36,8 @@ export declare class PkOption extends PkElement {
     optionId: string;
     /** When set, the label renders with matching query text highlighted (combobox filter). */
     matchQuery: string;
-    /** Focus the option’s inner control (listbox keyboard navigation). */
+    constructor();
+    /** Focus the option (listbox keyboard navigation). */
     focusControl(preventScroll?: boolean): void;
     /**
      * Label for the closed combobox/select value.
@@ -49,9 +52,12 @@ export declare class PkOption extends PkElement {
     private hasRichLabelContent;
     /** Light-DOM elements assigned to the start decoration slot. */
     getStartElements(): HTMLElement[];
+    connectedCallback(): void;
+    protected willUpdate(changed: PropertyValues<this>): void;
     firstUpdated(): void;
     private syncStartDecoration;
     private handleClick;
+    private handleMouseDown;
     private handleMouseEnter;
     private handleKeyDown;
     private renderLabel;

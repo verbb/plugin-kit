@@ -36,6 +36,7 @@ import {
 import { waitForPopupContentExitAnimation } from '../../utils/popup-content-exit.js';
 import { isEventInsideOverlay, isPointerInsideOverlay } from '../../utils/popup-pointer.js';
 import { syncFilteredOptions } from '../../internal/sync-filtered-options.js';
+import { setActiveDescendant } from '../../internal/set-active-descendant.js';
 import {
     AsyncOptionFetcher,
     type PkAsyncOptionFetchHandler,
@@ -350,6 +351,9 @@ export class PkCombobox extends PkFormAssociatedElement {
         if (changed.has('values') || changed.has('multiple')) {
             this.syncFormValue();
         }
+
+        // Set after render so the create row exists before it's referenced.
+        setActiveDescendant(this.activeInput, this.open ? this.getActiveDescendant() : null);
 
         super.updated(changed);
     }
@@ -831,15 +835,15 @@ export class PkCombobox extends PkFormAssociatedElement {
         }
     }
 
-    private getActiveDescendantId(): string | null {
+    /** Slotted options sit outside the input's shadow root, so they're referenced by element. */
+    private getActiveDescendant(): HTMLElement | null {
         const enabled = this.getEnabledVisibleOptions();
 
         if (this.shouldShowCreateOption() && this.highlightedIndex === enabled.length) {
-            return this.createOptionId;
+            return this.createOptionElement ?? null;
         }
 
-        const highlighted = enabled[this.highlightedIndex];
-        return highlighted?.optionId || null;
+        return enabled[this.highlightedIndex] ?? null;
     }
 
     private announceFilterResults(): void {
@@ -1627,7 +1631,6 @@ export class PkCombobox extends PkFormAssociatedElement {
     }
 
     private renderInput() {
-        const activeDescendant = this.open ? this.getActiveDescendantId() : null;
         const showPlaceholder = this.shouldShowPlaceholder();
 
         return html`
@@ -1648,7 +1651,6 @@ export class PkCombobox extends PkFormAssociatedElement {
                 aria-expanded=${this.open ? 'true' : 'false'}
                 aria-controls=${this.listboxId}
                 aria-autocomplete="list"
-                aria-activedescendant=${activeDescendant ?? nothing}
                 @input=${this.handleInput}
                 @keydown=${this.handleInputKeyDown}
             />
@@ -1656,8 +1658,6 @@ export class PkCombobox extends PkFormAssociatedElement {
     }
 
     private renderPanelInput() {
-        const activeDescendant = this.open ? this.getActiveDescendantId() : null;
-
         return html`
             <div part="panel-search" class="panel-search">
                 <input
@@ -1673,7 +1673,6 @@ export class PkCombobox extends PkFormAssociatedElement {
                     aria-expanded="true"
                     aria-controls=${this.listboxId}
                     aria-autocomplete="list"
-                    aria-activedescendant=${activeDescendant ?? nothing}
                     @input=${this.handleInput}
                     @keydown=${this.handleInputKeyDown}
                 />
@@ -1816,40 +1815,42 @@ export class PkCombobox extends PkFormAssociatedElement {
                     data-open=${this.panelAnimated && !this.closing ? '' : nothing}
                 >
                     ${this.usesPopupMode ? this.renderPanelInput() : nothing}
-                    <div
-                        part="panel-body"
-                        class="panel-body"
-                        id=${this.listboxId}
-                        role="listbox"
-                        aria-multiselectable=${this.multiple ? 'true' : 'false'}
-                        aria-busy=${this.usesAsyncSearch && this.asyncLoading ? 'true' : nothing}
-                        @slotchange=${this.syncOptions}
-                    >
-                        <slot></slot>
+                    <div part="panel-body" class="panel-body">
+                        <!-- Messages sit beside the listbox, which may only own options. -->
+                        <div
+                            class="listbox"
+                            id=${this.listboxId}
+                            role="listbox"
+                            aria-multiselectable=${this.multiple ? 'true' : 'false'}
+                            aria-busy=${this.usesAsyncSearch && this.asyncLoading ? 'true' : nothing}
+                            @slotchange=${this.syncOptions}
+                        >
+                            <slot></slot>
+                            ${showCreate
+                                ? html`
+                                    <button
+                                        type="button"
+                                        part="create-option"
+                                        class=${classMap({
+                                            'create-option': true,
+                                            'is-highlighted': this.createOptionHighlighted,
+                                        })}
+                                        id=${this.createOptionId}
+                                        role="option"
+                                        aria-selected="false"
+                                        tabindex="-1"
+                                        @click=${this.handleCreateOption}
+                                        @mouseenter=${this.handleCreateMouseEnter}
+                                        @keydown=${this.handleCreateKeyDown}
+                                    >
+                                        Create "${createQuery}"
+                                    </button>
+                                `
+                                : nothing}
+                        </div>
                         ${asyncStatus
                             ? html`
                                 <div part="async-status" class="async-status" role="status">${asyncStatus}</div>
-                            `
-                            : nothing}
-                        ${showCreate
-                            ? html`
-                                <button
-                                    type="button"
-                                    part="create-option"
-                                    class=${classMap({
-                                        'create-option': true,
-                                        'is-highlighted': this.createOptionHighlighted,
-                                    })}
-                                    id=${this.createOptionId}
-                                    role="option"
-                                    aria-selected="false"
-                                    tabindex="-1"
-                                    @click=${this.handleCreateOption}
-                                    @mouseenter=${this.handleCreateMouseEnter}
-                                    @keydown=${this.handleCreateKeyDown}
-                                >
-                                    Create "${createQuery}"
-                                </button>
                             `
                             : nothing}
                         ${showEmpty

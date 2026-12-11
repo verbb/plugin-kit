@@ -1,4 +1,4 @@
-import { t as syncListboxSeparators } from "./sync-listbox-separators-saLEtPpJ.js";
+import { t as syncListboxSeparators } from "./sync-listbox-separators-vHqPAH8c.js";
 //#region src/utils/popup-content-exit.ts
 /**
 * Wait for `pk-popup-content-out` on a listbox panel, then clear the `closing` class.
@@ -44,6 +44,26 @@ function syncFilteredOptions(config) {
 		group.toggleAttribute("data-pk-filter-empty", filterEmpty);
 	}
 	syncListboxSeparators(host);
+}
+//#endregion
+//#region src/internal/set-active-descendant.ts
+var supportsElementReflection = typeof Element !== "undefined" && "ariaActiveDescendantElement" in Element.prototype;
+/**
+* Point a focused control (a combobox input) at its highlighted option.
+*
+* `aria-activedescendant` ID references can't cross shadow boundaries, so an input
+* inside a component's shadow root can't name a slotted `pk-option` by ID. Element
+* reflection can reference any element in the control's own tree or an enclosing
+* one, which covers both slotted options and rows rendered beside the input.
+*/
+function setActiveDescendant(control, target) {
+	if (!control) return;
+	if (supportsElementReflection) {
+		if (control.ariaActiveDescendantElement !== target) control.ariaActiveDescendantElement = target;
+		return;
+	}
+	if (target?.id && target.getRootNode() === control.getRootNode()) control.setAttribute("aria-activedescendant", target.id);
+	else control.removeAttribute("aria-activedescendant");
 }
 //#endregion
 //#region src/utils/async-option-fetch.ts
@@ -116,4 +136,6 @@ function matchesOptionFilter(option, query, filter) {
 	return defaultOptionFilter(option, query);
 }
 //#endregion
-export { waitForPopupContentExitAnimation as i, AsyncOptionFetcher as n, syncFilteredOptions as r, matchesOptionFilter as t };
+export { waitForPopupContentExitAnimation as a, syncFilteredOptions as i, AsyncOptionFetcher as n, setActiveDescendant as r, matchesOptionFilter as t };
+
+//# sourceMappingURL=option-filter-B40TT59o.js.map

@@ -35,6 +35,7 @@ import {
 import { waitForPopupContentExitAnimation } from '../../utils/popup-content-exit.js';
 import { isEventInsideOverlay, isPointerInsideOverlay } from '../../utils/popup-pointer.js';
 import { syncFilteredOptions } from '../../internal/sync-filtered-options.js';
+import { setActiveDescendant } from '../../internal/set-active-descendant.js';
 import {
     AsyncOptionFetcher,
     type PkAsyncOptionFetchHandler,
@@ -283,6 +284,8 @@ export class PkAutocomplete extends PkFormAssociatedElement {
             this.applyOptionState();
         }
 
+        setActiveDescendant(this.controlInput, this.open ? this.getActiveDescendant() : null);
+
         super.updated(changed);
     }
 
@@ -529,9 +532,9 @@ export class PkAutocomplete extends PkFormAssociatedElement {
         }
     }
 
-    private getActiveDescendantId(): string | null {
-        const highlighted = this.getEnabledVisibleOptions()[this.highlightedIndex];
-        return highlighted?.optionId || null;
+    /** Slotted options sit outside the input's shadow root, so they're referenced by element. */
+    private getActiveDescendant(): HTMLElement | null {
+        return this.getEnabledVisibleOptions()[this.highlightedIndex] ?? null;
     }
 
     private announceFilterResults(): void {
@@ -933,7 +936,6 @@ export class PkAutocomplete extends PkFormAssociatedElement {
         const showEmpty = this.open && !this.usesAsyncSearch && visibleOptions.length === 0;
         const asyncStatus = this.getAsyncStatusMessage();
         const showClear = (this.clearable || this.withClear) && Boolean(this.value) && !this.disabled;
-        const activeDescendant = this.open ? this.getActiveDescendantId() : null;
 
         return html`
             <input
@@ -968,7 +970,6 @@ export class PkAutocomplete extends PkFormAssociatedElement {
                     aria-expanded=${this.open ? 'true' : 'false'}
                     aria-controls=${this.listboxId}
                     aria-autocomplete="both"
-                    aria-activedescendant=${activeDescendant ?? nothing}
                     @input=${this.handleInput}
                     @keydown=${this.handleInputKeyDown}
                 />
@@ -1008,14 +1009,16 @@ export class PkAutocomplete extends PkFormAssociatedElement {
                     ?hidden=${!this.open && !this.closing}
                     data-open=${this.panelAnimated && !this.closing ? '' : nothing}
                 >
-                    <div
-                        part="panel-body"
-                        class="panel-body"
-                        id=${this.listboxId}
-                        role="listbox"
-                        aria-busy=${this.usesAsyncSearch && this.asyncLoading ? 'true' : nothing}
-                    >
-                        <slot></slot>
+                    <div part="panel-body" class="panel-body">
+                        <!-- Messages sit beside the listbox, which may only own options. -->
+                        <div
+                            class="listbox"
+                            id=${this.listboxId}
+                            role="listbox"
+                            aria-busy=${this.usesAsyncSearch && this.asyncLoading ? 'true' : nothing}
+                        >
+                            <slot></slot>
+                        </div>
                         ${asyncStatus
                             ? html`
                                 <div part="async-status" class="async-status" role="status">${asyncStatus}</div>

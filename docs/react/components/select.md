@@ -173,7 +173,7 @@ This component registers the following elements when it loads.
 
 | Name | Description |
 | --- | --- |
-| `focusControl(preventScroll)` | Focus the option’s inner control (listbox keyboard navigation). |
+| `focusControl(preventScroll)` | Focus the option (listbox keyboard navigation). |
 | `getLabel()` | Label for the closed combobox/select value. Prefers the `label` attribute when set; otherwise default-slot text (excluding `slot="start"`), joined with spaces for multi-node layouts. |
 
 #### Events
@@ -189,7 +189,7 @@ This component registers the following elements when it loads.
 | --- | --- | --- |
 | `check` | Selected-state check indicator | `::part(check)` |
 | `label` | Option label | `::part(label)` |
-| `option` | Option button | `::part(option)` |
+| `option` | Option row | `::part(option)` |
 | `start` | Start decoration container | `::part(start)` |
 
 ### OptionGroup

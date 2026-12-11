@@ -165,7 +165,8 @@ export declare class PkCombobox extends PkFormAssociatedElement {
     private syncHighlightedIndexToSelection;
     private resetHighlightedIndexOnOpen;
     private syncHighlight;
-    private getActiveDescendantId;
+    /** Slotted options sit outside the input's shadow root, so they're referenced by element. */
+    private getActiveDescendant;
     private announceFilterResults;
     private togglePanel;
     show(): Promise<void>;

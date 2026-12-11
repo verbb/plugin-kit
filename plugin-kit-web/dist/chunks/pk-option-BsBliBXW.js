@@ -1,7 +1,9 @@
-import { _ as i, d as o, g as b, l as n, m as A, u as customElement } from "./lit-CF2z8Mxl.js";
-import { c as __decorate, l as PkElement } from "./pk-base-DljpYl24.js";
-import { p as check } from "./icons-DwCpnq8R.js";
-import { n as renderIconHtml } from "./render-C-pfUipf.js";
+import { t as icons_exports } from "./icons-k1pvx6yX.js";
+import { n as renderIconHtml } from "./render-DQZp_Rak.js";
+import { i as customElement, n as PkElement, t as __decorate } from "./decorate-Br_PE9pq.js";
+import { t as property } from "./decorators-BkErmuYK.js";
+import { css, html, nothing } from "lit";
+import { unsafeSVG } from "lit/directives/unsafe-svg.js";
 //#region src/utils/highlight-text.ts
 /** Split label text into matched/unmatched segments for typeahead highlighting. */
 function splitHighlightParts(text, search) {
@@ -39,7 +41,7 @@ function splitHighlightParts(text, search) {
 }
 //#endregion
 //#region src/components/select/pk-option.styles.ts
-var pkOptionStyles = i`
+var pkOptionStyles = css`
     @layer pk-component {
         :host {
             display: block;
@@ -52,6 +54,7 @@ var pkOptionStyles = i`
             font-size: var(--pk-select-item-font-size, var(--pk-font-size-base));
             line-height: var(--pk-select-item-line-height, 1.4);
             color: var(--pk-color-gray-700);
+            outline: none;
         }
 
         .option {
@@ -96,14 +99,16 @@ var pkOptionStyles = i`
             display: none !important;
         }
 
-        .option:focus-visible,
+        :host(:focus-visible) .option,
         :host([highlighted]) .option {
             background: var(--pk-color-slate-100);
         }
 
-        :host([disabled]) .option,
-        .option[aria-disabled='true'] {
+        :host([disabled]) {
             pointer-events: none;
+        }
+
+        :host([disabled]) .option {
             opacity: 0.5;
         }
 
@@ -153,10 +158,19 @@ var pkOptionStyles = i`
 `;
 //#endregion
 //#region src/components/select/pk-option.ts
-var CHECK_ICON = renderIconHtml(check);
+var CHECK_ICON = renderIconHtml(icons_exports.check);
 var PkOption = class PkOption extends PkElement {
-	constructor(..._args) {
-		super(..._args);
+	static {
+		this.shadowRootOptions = {
+			mode: "open",
+			delegatesFocus: false
+		};
+	}
+	static {
+		this.styles = pkOptionStyles;
+	}
+	constructor() {
+		super();
 		this.value = "";
 		this.label = "";
 		this.disabled = false;
@@ -166,13 +180,61 @@ var PkOption = class PkOption extends PkElement {
 		this.focusIndex = -1;
 		this.optionId = "";
 		this.matchQuery = "";
+		this.handleClick = () => {
+			if (this.disabled) return;
+			this.dispatchEvent(new CustomEvent("pk-option-select", {
+				detail: { value: this.value },
+				bubbles: true,
+				composed: true
+			}));
+		};
+		this.handleMouseDown = (event) => {
+			if (this.focusIndex < 0) event.preventDefault();
+		};
+		this.handleMouseEnter = () => {
+			if (this.disabled || this.hidden) return;
+			this.dispatchEvent(new CustomEvent("pk-option-highlight", {
+				detail: { value: this.value },
+				bubbles: true,
+				composed: true
+			}));
+		};
+		this.handleKeyDown = (event) => {
+			if (!(/* @__PURE__ */ new Set([
+				"ArrowDown",
+				"ArrowUp",
+				"ArrowLeft",
+				"ArrowRight",
+				"Home",
+				"End",
+				"Enter",
+				" ",
+				"Escape"
+			])).has(event.key)) return;
+			const owner = this.closest("pk-select, pk-combobox, pk-autocomplete");
+			const panel = owner ? null : this.closest("[role=\"listbox\"]");
+			if (!owner && !panel) return;
+			event.preventDefault();
+			event.stopPropagation();
+			const keydownEvent = new CustomEvent("pk-listbox-keydown", {
+				detail: { keyboardEvent: event },
+				bubbles: true
+			});
+			if (owner) {
+				owner.dispatchEvent(keydownEvent);
+				return;
+			}
+			panel.dispatchEvent(keydownEvent);
+		};
+		this.addEventListener("click", this.handleClick);
+		this.addEventListener("mousedown", this.handleMouseDown);
+		this.addEventListener("mouseenter", this.handleMouseEnter);
+		this.addEventListener("keydown", this.handleKeyDown);
 	}
-	static {
-		this.styles = pkOptionStyles;
-	}
-	/** Focus the option’s inner control (listbox keyboard navigation). */
+	/** Focus the option (listbox keyboard navigation). */
 	focusControl(preventScroll = true) {
-		this.shadowRoot?.querySelector(".option")?.focus({ preventScroll });
+		this.tabIndex = this.focusIndex;
+		this.focus({ preventScroll });
 	}
 	/**
 	* Label for the closed combobox/select value.
@@ -201,6 +263,18 @@ var PkOption = class PkOption extends PkElement {
 	getStartElements() {
 		return [...this.querySelectorAll(":scope > [slot=\"start\"]")].filter((node) => node instanceof HTMLElement);
 	}
+	connectedCallback() {
+		super.connectedCallback();
+		this.setAttribute("role", "option");
+	}
+	willUpdate(changed) {
+		if (changed.has("focusIndex")) this.tabIndex = this.focusIndex;
+		if (changed.has("selected")) this.setAttribute("aria-selected", this.selected ? "true" : "false");
+		if (changed.has("disabled")) {
+			if (this.disabled) this.setAttribute("aria-disabled", "true");
+			else this.removeAttribute("aria-disabled");
+		}
+	}
 	firstUpdated() {
 		(this.shadowRoot?.querySelector("slot[name=\"start\"]"))?.addEventListener("slotchange", () => this.syncStartDecoration());
 		this.syncStartDecoration();
@@ -208,112 +282,58 @@ var PkOption = class PkOption extends PkElement {
 	syncStartDecoration() {
 		this.toggleAttribute("data-has-start", this.getStartElements().length > 0);
 	}
-	handleClick() {
-		if (this.disabled) return;
-		this.dispatchEvent(new CustomEvent("pk-option-select", {
-			detail: { value: this.value },
-			bubbles: true,
-			composed: true
-		}));
-	}
-	handleMouseEnter() {
-		if (this.disabled || this.hidden) return;
-		this.dispatchEvent(new CustomEvent("pk-option-highlight", {
-			detail: { value: this.value },
-			bubbles: true,
-			composed: true
-		}));
-	}
-	handleKeyDown(event) {
-		if (!(/* @__PURE__ */ new Set([
-			"ArrowDown",
-			"ArrowUp",
-			"ArrowLeft",
-			"ArrowRight",
-			"Home",
-			"End",
-			"Enter",
-			" ",
-			"Escape"
-		])).has(event.key)) return;
-		const owner = this.closest("pk-select, pk-combobox, pk-autocomplete");
-		const panel = owner ? null : this.closest("[role=\"listbox\"]");
-		if (!owner && !panel) return;
-		event.preventDefault();
-		event.stopPropagation();
-		const keydownEvent = new CustomEvent("pk-listbox-keydown", {
-			detail: { keyboardEvent: event },
-			bubbles: true
-		});
-		if (owner) {
-			owner.dispatchEvent(keydownEvent);
-			return;
-		}
-		panel.dispatchEvent(keydownEvent);
-	}
 	renderLabel() {
 		const query = this.matchQuery.trim();
-		if (!query || this.hasRichLabelContent()) return b`
+		if (!query || this.hasRichLabelContent()) return html`
                 <span part="label" class="label">
                     <slot></slot>
                 </span>
             `;
 		const parts = splitHighlightParts(this.getLabel(), query);
-		return b`
+		return html`
             <span part="label" class="label">
-                ${parts.map((part) => part.match ? b`<mark class="match">${part.text}</mark>` : b`<span>${part.text}</span>`)}
+                ${parts.map((part) => part.match ? html`<mark class="match">${part.text}</mark>` : html`<span>${part.text}</span>`)}
             </span>
         `;
 	}
 	render() {
-		return b`
-            <button
-                part="option"
-                type="button"
-                class="option"
-                role="option"
-                id=${this.optionId || A}
-                ?disabled=${this.disabled}
-                aria-disabled=${this.disabled ? "true" : A}
-                aria-selected=${this.selected ? "true" : "false"}
-                tabindex=${this.focusIndex}
-                @click=${this.handleClick}
-                @mouseenter=${this.handleMouseEnter}
-                @keydown=${this.handleKeyDown}
-            >
+		return html`
+            <div part="option" class="option" id=${this.optionId || nothing}>
                 <span part="start" class="start">
                     <slot name="start"></slot>
                 </span>
                 ${this.renderLabel()}
-                <span part="check" class="check" aria-hidden="true">${o(CHECK_ICON)}</span>
-            </button>
+                <span part="check" class="check" aria-hidden="true">${unsafeSVG(CHECK_ICON)}</span>
+            </div>
         `;
 	}
 };
-__decorate([n()], PkOption.prototype, "value", void 0);
-__decorate([n()], PkOption.prototype, "label", void 0);
-__decorate([n({
+__decorate([property()], PkOption.prototype, "value", void 0);
+__decorate([property()], PkOption.prototype, "label", void 0);
+__decorate([property({
 	type: Boolean,
 	reflect: true
 })], PkOption.prototype, "disabled", void 0);
-__decorate([n({
+__decorate([property({
 	type: Boolean,
 	reflect: true
 })], PkOption.prototype, "selected", void 0);
-__decorate([n({
+__decorate([property({
 	type: Boolean,
 	reflect: true
 })], PkOption.prototype, "highlighted", void 0);
-__decorate([n({
+__decorate([property({
 	type: Boolean,
 	reflect: true
 })], PkOption.prototype, "hidden", void 0);
-__decorate([n({
+__decorate([property({
 	type: Number,
 	attribute: "focus-index"
 })], PkOption.prototype, "focusIndex", void 0);
-__decorate([n()], PkOption.prototype, "optionId", void 0);
-__decorate([n({ attribute: false })], PkOption.prototype, "matchQuery", void 0);
+__decorate([property()], PkOption.prototype, "optionId", void 0);
+__decorate([property({ attribute: false })], PkOption.prototype, "matchQuery", void 0);
 PkOption = __decorate([customElement("pk-option")], PkOption);
 //#endregion
 export { PkOption as t };
+
+//# sourceMappingURL=pk-option-BsBliBXW.js.map

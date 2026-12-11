@@ -2347,13 +2347,14 @@
             },
             {
               "kind": "method",
-              "name": "getActiveDescendantId",
+              "name": "getActiveDescendant",
               "privacy": "private",
               "return": {
                 "type": {
-                  "text": "string | null"
+                  "text": "HTMLElement | null"
                 }
-              }
+              },
+              "description": "Slotted options sit outside the input's shadow root, so they're referenced by element."
             },
             {
               "kind": "method",
@@ -22733,13 +22734,14 @@
             },
             {
               "kind": "method",
-              "name": "getActiveDescendantId",
+              "name": "getActiveDescendant",
               "privacy": "private",
               "return": {
                 "type": {
-                  "text": "string | null"
+                  "text": "HTMLElement | null"
                 }
-              }
+              },
+              "description": "Slotted options sit outside the input's shadow root, so they're referenced by element."
             },
             {
               "kind": "method",
@@ -42789,7 +42791,7 @@
               "name": "start"
             },
             {
-              "description": "Option button",
+              "description": "Option row",
               "name": "option"
             },
             {
@@ -42812,6 +42814,19 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ mode: 'open', delegatesFocus: false, }",
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            },
             {
               "kind": "field",
               "name": "value",
@@ -42917,7 +42932,7 @@
                   "default": "true"
                 }
               ],
-              "description": "Focus the option’s inner control (listbox keyboard navigation)."
+              "description": "Focus the option (listbox keyboard navigation)."
             },
             {
               "kind": "method",
@@ -42981,60 +42996,29 @@
               }
             },
             {
-              "kind": "method",
+              "kind": "field",
               "name": "handleClick",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
+              "privacy": "private"
             },
             {
-              "kind": "method",
+              "kind": "field",
+              "name": "handleMouseDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
               "name": "handleMouseEnter",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
+              "privacy": "private"
             },
             {
-              "kind": "method",
+              "kind": "field",
               "name": "handleKeyDown",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "KeyboardEvent"
-                  }
-                }
-              ]
+              "privacy": "private"
             },
             {
               "kind": "method",
               "name": "renderLabel",
               "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "shadowRootOptions",
-              "type": {
-                "text": "ShadowRootInit"
-              },
-              "static": true,
-              "default": "{ mode: 'open', delegatesFocus: true, }",
-              "inheritedFrom": {
-                "name": "PkElement",
-                "module": "src/base/pk-element.ts"
-              }
             },
             {
               "kind": "field",
@@ -43075,18 +43059,12 @@
           ],
           "events": [
             {
-              "name": "pk-option-select",
-              "type": {
-                "text": "CustomEvent"
-              },
-              "description": "Emitted when the option is activated (click / Enter)."
+              "description": "Emitted when the option is activated (click / Enter).",
+              "name": "pk-option-select"
             },
             {
-              "name": "pk-option-highlight",
-              "type": {
-                "text": "CustomEvent"
-              },
-              "description": "Emitted when the option becomes the highlighted item."
+              "description": "Emitted when the option becomes the highlighted item.",
+              "name": "pk-option-highlight"
             },
             {
               "name": "pk-error",

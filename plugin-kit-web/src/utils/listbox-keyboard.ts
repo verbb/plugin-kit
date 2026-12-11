@@ -60,18 +60,8 @@ function focusListboxItem(
 }
 
 function activateListboxItem(item: HTMLElement | undefined): void {
-    if (!item) {
-        return;
-    }
-
-    const control = item.shadowRoot?.querySelector('.option');
-
-    if (control instanceof HTMLButtonElement) {
-        control.click();
-        return;
-    }
-
-    item.click();
+    // `pk-option` handles clicks on its host; the create row is a plain button.
+    item?.click();
 }
 
 export function handleListboxKeyDown(event: KeyboardEvent, options: ListboxKeyboardOptions): number {

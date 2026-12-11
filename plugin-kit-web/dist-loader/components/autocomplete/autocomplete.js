@@ -11,8 +11,8 @@ import { i as waitForPopupReposition, r as syncPopupPlacementAnimation } from ".
 import { t as PkClearEvent } from "../../chunks/pk-clear-DHxP_2cm.js";
 import { t as popupContentAnimationStyles } from "../../chunks/popup-content-animation.styles-ou_NOacH.js";
 import { n as isPointerInsideOverlay, t as isEventInsideOverlay } from "../../chunks/popup-pointer-Bh_d205v.js";
-import { a as isListboxTypeToSelectKey, i as handleListboxKeyDown, n as LISTBOX_NAVIGATION_KEYS } from "../../chunks/sync-listbox-separators-saLEtPpJ.js";
-import { i as waitForPopupContentExitAnimation, n as AsyncOptionFetcher, r as syncFilteredOptions, t as matchesOptionFilter } from "../../chunks/option-filter-BkKyBg8L.js";
+import { a as isListboxTypeToSelectKey, i as handleListboxKeyDown, n as LISTBOX_NAVIGATION_KEYS } from "../../chunks/sync-listbox-separators-vHqPAH8c.js";
+import { a as waitForPopupContentExitAnimation, i as syncFilteredOptions, n as AsyncOptionFetcher, r as setActiveDescendant, t as matchesOptionFilter } from "../../chunks/option-filter-B40TT59o.js";
 //#region src/components/autocomplete/pk-autocomplete.styles.ts
 /**
 * Autocomplete chrome matches `pk-input` (text field), not Combobox’s slate
@@ -479,6 +479,7 @@ var PkAutocomplete = class PkAutocomplete extends PkFormAssociatedElement {
 			this.syncHasValueAttribute();
 			this.applyOptionState();
 		}
+		setActiveDescendant(this.controlInput, this.open ? this.getActiveDescendant() : null);
 		super.updated(changed);
 	}
 	get validationTarget() {
@@ -635,8 +636,9 @@ var PkAutocomplete = class PkAutocomplete extends PkFormAssociatedElement {
 			this.controlInput?.focus({ preventScroll: true });
 		}
 	}
-	getActiveDescendantId() {
-		return this.getEnabledVisibleOptions()[this.highlightedIndex]?.optionId || null;
+	/** Slotted options sit outside the input's shadow root, so they're referenced by element. */
+	getActiveDescendant() {
+		return this.getEnabledVisibleOptions()[this.highlightedIndex] ?? null;
 	}
 	announceFilterResults() {
 		if (!this.liveRegion) this.liveRegion = new LiveRegion("polite");
@@ -832,7 +834,6 @@ var PkAutocomplete = class PkAutocomplete extends PkFormAssociatedElement {
 		const showEmpty = this.open && !this.usesAsyncSearch && visibleOptions.length === 0;
 		const asyncStatus = this.getAsyncStatusMessage();
 		const showClear = (this.clearable || this.withClear) && Boolean(this.value) && !this.disabled;
-		const activeDescendant = this.open ? this.getActiveDescendantId() : null;
 		return b`
             <input
                 class="value-input"
@@ -866,7 +867,6 @@ var PkAutocomplete = class PkAutocomplete extends PkFormAssociatedElement {
                     aria-expanded=${this.open ? "true" : "false"}
                     aria-controls=${this.listboxId}
                     aria-autocomplete="both"
-                    aria-activedescendant=${activeDescendant ?? A}
                     @input=${this.handleInput}
                     @keydown=${this.handleInputKeyDown}
                 />
@@ -904,14 +904,16 @@ var PkAutocomplete = class PkAutocomplete extends PkFormAssociatedElement {
                     ?hidden=${!this.open && !this.closing}
                     data-open=${this.panelAnimated && !this.closing ? "" : A}
                 >
-                    <div
-                        part="panel-body"
-                        class="panel-body"
-                        id=${this.listboxId}
-                        role="listbox"
-                        aria-busy=${this.usesAsyncSearch && this.asyncLoading ? "true" : A}
-                    >
-                        <slot></slot>
+                    <div part="panel-body" class="panel-body">
+                        <!-- Messages sit beside the listbox, which may only own options. -->
+                        <div
+                            class="listbox"
+                            id=${this.listboxId}
+                            role="listbox"
+                            aria-busy=${this.usesAsyncSearch && this.asyncLoading ? "true" : A}
+                        >
+                            <slot></slot>
+                        </div>
                         ${asyncStatus ? b`
                                 <div part="async-status" class="async-status" role="status">${asyncStatus}</div>
                             ` : A}

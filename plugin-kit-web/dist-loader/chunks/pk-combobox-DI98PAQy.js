@@ -1,25 +1,18 @@
-import { t as icons_exports } from "./icons-k1pvx6yX.js";
-import { n as renderIconHtml } from "./render-DQZp_Rak.js";
-import { i as customElement, t as __decorate } from "./decorate-Br_PE9pq.js";
-import { n as query, r as state, t as property } from "./decorators-BkErmuYK.js";
-import { t as iconStyles } from "./icon.styles-KWvfi7RV.js";
-import { t as PkFormAssociatedElement } from "./pk-form-associated-element-Doh2K3pG.js";
-import { t as MirrorValidator } from "./mirror-validator-BkZlEv1Z.js";
-import { i as uniqueId, t as LiveRegion } from "./focus-DcVUPVqn.js";
-import { t as PkClearEvent } from "./pk-clear-DHxP_2cm.js";
+import "./pk-popup-D4tk6yC-.js";
+import { d as isTopDismissible, f as registerDismissible, n as uniqueId, p as unregisterDismissible, s as scrollIntoView, t as LiveRegion } from "./pk-a11y-BvsOWgJb.js";
+import { _ as i, c as r, d as o, g as b, l as n, m as A, o as e, s as e$1, u as customElement } from "./lit-CF2z8Mxl.js";
+import { c as __decorate, i as PkFormAssociatedElement, s as iconStyles } from "./pk-base-DljpYl24.js";
+import { at as xmark, m as chevronDown } from "./icons-DwCpnq8R.js";
+import { n as renderIconHtml } from "./render-C-pfUipf.js";
 import { t as HasSlotController } from "./has-slot-DJv86HKx.js";
-import { a as unregisterDismissible, i as registerDismissible, r as isTopDismissible } from "./dismissible-stack-D_0W3Azi.js";
-import "./pk-popup-BhAQq8-2.js";
+import { t as MirrorValidator } from "./mirror-validator-BkZlEv1Z.js";
 import { i as PkShowEvent, n as PkAfterShowEvent, r as PkHideEvent, t as PkAfterHideEvent } from "./overlay-lifecycle-C582MGBJ.js";
 import { i as waitForPopupReposition, r as syncPopupPlacementAnimation } from "./popup-placement-animation-ClUYI79z.js";
+import { t as PkClearEvent } from "./pk-clear-DHxP_2cm.js";
+import { t as popupContentAnimationStyles } from "./popup-content-animation.styles-ou_NOacH.js";
 import { n as isPointerInsideOverlay, t as isEventInsideOverlay } from "./popup-pointer-Bh_d205v.js";
-import { t as popupContentAnimationStyles } from "./popup-content-animation.styles-CJ8zGJz-.js";
-import { i as scrollIntoView } from "./scroll-lock-DE1pElMQ.js";
-import { a as isListboxTypeToSelectKey, i as handleListboxKeyDown, n as LISTBOX_NAVIGATION_KEYS } from "./sync-listbox-separators-saLEtPpJ.js";
-import { i as waitForPopupContentExitAnimation, n as AsyncOptionFetcher, r as syncFilteredOptions, t as matchesOptionFilter } from "./option-filter-BkKyBg8L.js";
-import { css, html, nothing } from "lit";
-import { unsafeSVG } from "lit/directives/unsafe-svg.js";
-import { classMap } from "lit/directives/class-map.js";
+import { a as isListboxTypeToSelectKey, i as handleListboxKeyDown, n as LISTBOX_NAVIGATION_KEYS } from "./sync-listbox-separators-vHqPAH8c.js";
+import { a as waitForPopupContentExitAnimation, i as syncFilteredOptions, n as AsyncOptionFetcher, r as setActiveDescendant, t as matchesOptionFilter } from "./option-filter-B40TT59o.js";
 //#region src/events/pk-create.ts
 /** Fired before a combobox creates a new option — mirrors  `pk-create`. */
 var PkCreateEvent = class extends Event {
@@ -34,7 +27,7 @@ var PkCreateEvent = class extends Event {
 };
 //#endregion
 //#region src/components/combobox/pk-combobox.styles.ts
-var pkComboboxStyles = [popupContentAnimationStyles, css`
+var pkComboboxStyles = [popupContentAnimationStyles, i`
     ${iconStyles}
     @layer pk-component {
         :host {
@@ -800,8 +793,8 @@ var pkComboboxStyles = [popupContentAnimationStyles, css`
 `];
 //#endregion
 //#region src/components/combobox/pk-combobox.ts
-var CHEVRON_ICON = renderIconHtml(icons_exports.chevronDown);
-var XMARK_ICON = renderIconHtml(icons_exports.xmark);
+var CHEVRON_ICON = renderIconHtml(chevronDown);
+var XMARK_ICON = renderIconHtml(xmark);
 var PkCombobox = class PkCombobox extends PkFormAssociatedElement {
 	constructor(..._args) {
 		super(..._args);
@@ -1045,6 +1038,7 @@ var PkCombobox = class PkCombobox extends PkFormAssociatedElement {
 			this.applySelection();
 		}
 		if (changed.has("values") || changed.has("multiple")) this.syncFormValue();
+		setActiveDescendant(this.activeInput, this.open ? this.getActiveDescendant() : null);
 		super.updated(changed);
 	}
 	get validationTarget() {
@@ -1317,10 +1311,11 @@ var PkCombobox = class PkCombobox extends PkFormAssociatedElement {
 			if (this.keepsFocusOnInput()) this.maintainInputFocus();
 		}
 	}
-	getActiveDescendantId() {
+	/** Slotted options sit outside the input's shadow root, so they're referenced by element. */
+	getActiveDescendant() {
 		const enabled = this.getEnabledVisibleOptions();
-		if (this.shouldShowCreateOption() && this.highlightedIndex === enabled.length) return this.createOptionId;
-		return enabled[this.highlightedIndex]?.optionId || null;
+		if (this.shouldShowCreateOption() && this.highlightedIndex === enabled.length) return this.createOptionElement ?? null;
+		return enabled[this.highlightedIndex] ?? null;
 	}
 	announceFilterResults() {
 		if (!this.liveRegion) this.liveRegion = new LiveRegion("polite");
@@ -1672,15 +1667,15 @@ var PkCombobox = class PkCombobox extends PkFormAssociatedElement {
 		});
 	}
 	renderHostDecorationSlot(name) {
-		if (!this.hasSlotController.test(name)) return html`<slot name=${name} hidden></slot>`;
-		return html`
+		if (!this.hasSlotController.test(name)) return b`<slot name=${name} hidden></slot>`;
+		return b`
             <span part=${name} class=${name === "start" ? "control-start" : "control-end"}>
                 <slot name=${name}></slot>
             </span>
         `;
 	}
 	renderChevronButton() {
-		return html`
+		return b`
             <button
                 type="button"
                 class="icon-button expand-button"
@@ -1689,12 +1684,12 @@ var PkCombobox = class PkCombobox extends PkFormAssociatedElement {
                 ?disabled=${this.disabled}
                 @click=${this.togglePanel}
             >
-                <span class="icon" aria-hidden="true">${unsafeSVG(CHEVRON_ICON)}</span>
+                <span class="icon" aria-hidden="true">${o(CHEVRON_ICON)}</span>
             </button>
         `;
 	}
 	renderTags() {
-		return this.getSelectedOptions().map((option) => html`
+		return this.getSelectedOptions().map((option) => b`
             <span class="tag" part="tag">
                 <span class="tag-label">${option.getLabel()}</span>
                 <button
@@ -1705,7 +1700,7 @@ var PkCombobox = class PkCombobox extends PkFormAssociatedElement {
                     ?disabled=${this.disabled}
                     @click=${(event) => this.removeTag(option.value, event)}
                 >
-                    <span class="tag-remove-icon" aria-hidden="true">${unsafeSVG(XMARK_ICON)}</span>
+                    <span class="tag-remove-icon" aria-hidden="true">${o(XMARK_ICON)}</span>
                 </button>
             </span>
         `);
@@ -1715,12 +1710,11 @@ var PkCombobox = class PkCombobox extends PkFormAssociatedElement {
 		return !this.hasSelection();
 	}
 	renderInput() {
-		const activeDescendant = this.open ? this.getActiveDescendantId() : null;
 		const showPlaceholder = this.shouldShowPlaceholder();
-		return html`
+		return b`
             <input
                 part="input"
-                class=${classMap({
+                class=${e({
 			"combobox-input": true,
 			"control-input": true,
 			"combobox-input--inline": this.multiple
@@ -1729,21 +1723,19 @@ var PkCombobox = class PkCombobox extends PkFormAssociatedElement {
                 role="combobox"
                 id=${this.inputId}
                 .value=${this.getDisplayInputValue()}
-                placeholder=${showPlaceholder ? this.placeholder : nothing}
+                placeholder=${showPlaceholder ? this.placeholder : A}
                 ?disabled=${this.disabled}
-                aria-label=${this.ariaLabel ?? nothing}
+                aria-label=${this.ariaLabel ?? A}
                 aria-expanded=${this.open ? "true" : "false"}
                 aria-controls=${this.listboxId}
                 aria-autocomplete="list"
-                aria-activedescendant=${activeDescendant ?? nothing}
                 @input=${this.handleInput}
                 @keydown=${this.handleInputKeyDown}
             />
         `;
 	}
 	renderPanelInput() {
-		const activeDescendant = this.open ? this.getActiveDescendantId() : null;
-		return html`
+		return b`
             <div part="panel-search" class="panel-search">
                 <input
                     part="panel-input"
@@ -1758,7 +1750,6 @@ var PkCombobox = class PkCombobox extends PkFormAssociatedElement {
                     aria-expanded="true"
                     aria-controls=${this.listboxId}
                     aria-autocomplete="list"
-                    aria-activedescendant=${activeDescendant ?? nothing}
                     @input=${this.handleInput}
                     @keydown=${this.handleInputKeyDown}
                 />
@@ -1766,13 +1757,13 @@ var PkCombobox = class PkCombobox extends PkFormAssociatedElement {
         `;
 	}
 	renderPopupTrigger() {
-		return html`
+		return b`
             <button
                 type="button"
                 part="trigger"
                 class="popup-trigger"
                 ?disabled=${this.disabled}
-                aria-label=${this.ariaLabel ?? nothing}
+                aria-label=${this.ariaLabel ?? A}
                 aria-haspopup="listbox"
                 aria-expanded=${this.open ? "true" : "false"}
                 aria-controls=${this.listboxId}
@@ -1780,28 +1771,28 @@ var PkCombobox = class PkCombobox extends PkFormAssociatedElement {
                 @keydown=${this.handleTriggerKeyDown}
             >
                 <span
-                    class=${classMap({
+                    class=${e({
 			"popup-trigger-value": true,
 			"is-placeholder": this.isTriggerPlaceholder()
 		})}
                 >
                     ${this.getTriggerDisplayValue()}
                 </span>
-                <span class="icon popup-trigger-icon" aria-hidden="true">${unsafeSVG(CHEVRON_ICON)}</span>
+                <span class="icon popup-trigger-icon" aria-hidden="true">${o(CHEVRON_ICON)}</span>
             </button>
         `;
 	}
 	renderControlContent() {
 		if (this.usesPopupMode) return this.renderPopupTrigger();
 		const showClear = (this.clearable || this.withClear) && this.hasSelection() && !this.disabled;
-		if (this.multiple) return html`
+		if (this.multiple) return b`
                 ${this.renderHostDecorationSlot("start")}
                 <div class="chips" part="tags">
                     ${this.renderTags()}
                     ${this.renderInput()}
                 </div>
                 ${this.renderHostDecorationSlot("end")}
-                ${showClear ? html`
+                ${showClear ? b`
                         <button
                             type="button"
                             class="clear-button"
@@ -1810,15 +1801,15 @@ var PkCombobox = class PkCombobox extends PkFormAssociatedElement {
                             ?disabled=${this.disabled}
                             @click=${this.handleClear}
                         >
-                            <span class="clear-button-icon" aria-hidden="true">${unsafeSVG(XMARK_ICON)}</span>
+                            <span class="clear-button-icon" aria-hidden="true">${o(XMARK_ICON)}</span>
                         </button>
-                    ` : nothing}
+                    ` : A}
             `;
-		return html`
+		return b`
             ${this.renderHostDecorationSlot("start")}
             ${this.renderInput()}
             ${this.renderHostDecorationSlot("end")}
-            ${showClear ? html`
+            ${showClear ? b`
                     <button
                         type="button"
                         class="clear-button"
@@ -1827,9 +1818,9 @@ var PkCombobox = class PkCombobox extends PkFormAssociatedElement {
                         ?disabled=${this.disabled}
                         @click=${this.handleClear}
                     >
-                        <span class="clear-button-icon" aria-hidden="true">${unsafeSVG(XMARK_ICON)}</span>
+                        <span class="clear-button-icon" aria-hidden="true">${o(XMARK_ICON)}</span>
                     </button>
-                ` : nothing}
+                ` : A}
             ${this.renderChevronButton()}
         `;
 	}
@@ -1839,7 +1830,7 @@ var PkCombobox = class PkCombobox extends PkFormAssociatedElement {
 		const showEmpty = this.open && !this.usesAsyncSearch && visibleOptions.length === 0 && !showCreate;
 		const asyncStatus = this.getAsyncStatusMessage();
 		const createQuery = this.inputValue.trim();
-		return html`
+		return b`
             <input
                 class="value-input"
                 part="value-input"
@@ -1851,13 +1842,13 @@ var PkCombobox = class PkCombobox extends PkFormAssociatedElement {
             />
             <div
                 part="control"
-                class=${classMap({
+                class=${e({
 			control: true,
 			"is-disabled": this.disabled,
 			"control--multiple": this.multiple,
 			"control--popup": this.usesPopupMode
 		})}
-                data-popup-open=${this.open ? "" : nothing}
+                data-popup-open=${this.open ? "" : A}
                 @mousedown=${this.handleControlMouseDown}
             >
                 ${this.renderControlContent()}
@@ -1873,7 +1864,7 @@ var PkCombobox = class PkCombobox extends PkFormAssociatedElement {
             >
                 <div
                     part="panel"
-                    class=${classMap({
+                    class=${e({
 			panel: true,
 			"pk-popup-content": true,
 			closing: this.closing,
@@ -1881,134 +1872,134 @@ var PkCombobox = class PkCombobox extends PkFormAssociatedElement {
 		})}
                     tabindex="-1"
                     ?hidden=${!this.open && !this.closing}
-                    data-open=${this.panelAnimated && !this.closing ? "" : nothing}
+                    data-open=${this.panelAnimated && !this.closing ? "" : A}
                 >
-                    ${this.usesPopupMode ? this.renderPanelInput() : nothing}
-                    <div
-                        part="panel-body"
-                        class="panel-body"
-                        id=${this.listboxId}
-                        role="listbox"
-                        aria-multiselectable=${this.multiple ? "true" : "false"}
-                        aria-busy=${this.usesAsyncSearch && this.asyncLoading ? "true" : nothing}
-                        @slotchange=${this.syncOptions}
-                    >
-                        <slot></slot>
-                        ${asyncStatus ? html`
-                                <div part="async-status" class="async-status" role="status">${asyncStatus}</div>
-                            ` : nothing}
-                        ${showCreate ? html`
-                                <button
-                                    type="button"
-                                    part="create-option"
-                                    class=${classMap({
+                    ${this.usesPopupMode ? this.renderPanelInput() : A}
+                    <div part="panel-body" class="panel-body">
+                        <!-- Messages sit beside the listbox, which may only own options. -->
+                        <div
+                            class="listbox"
+                            id=${this.listboxId}
+                            role="listbox"
+                            aria-multiselectable=${this.multiple ? "true" : "false"}
+                            aria-busy=${this.usesAsyncSearch && this.asyncLoading ? "true" : A}
+                            @slotchange=${this.syncOptions}
+                        >
+                            <slot></slot>
+                            ${showCreate ? b`
+                                    <button
+                                        type="button"
+                                        part="create-option"
+                                        class=${e({
 			"create-option": true,
 			"is-highlighted": this.createOptionHighlighted
 		})}
-                                    id=${this.createOptionId}
-                                    role="option"
-                                    aria-selected="false"
-                                    tabindex="-1"
-                                    @click=${this.handleCreateOption}
-                                    @mouseenter=${this.handleCreateMouseEnter}
-                                    @keydown=${this.handleCreateKeyDown}
-                                >
-                                    Create "${createQuery}"
-                                </button>
-                            ` : nothing}
-                        ${showEmpty ? html`
+                                        id=${this.createOptionId}
+                                        role="option"
+                                        aria-selected="false"
+                                        tabindex="-1"
+                                        @click=${this.handleCreateOption}
+                                        @mouseenter=${this.handleCreateMouseEnter}
+                                        @keydown=${this.handleCreateKeyDown}
+                                    >
+                                        Create "${createQuery}"
+                                    </button>
+                                ` : A}
+                        </div>
+                        ${asyncStatus ? b`
+                                <div part="async-status" class="async-status" role="status">${asyncStatus}</div>
+                            ` : A}
+                        ${showEmpty ? b`
                                 <div part="empty" class="empty">${this.emptyMessage}</div>
-                            ` : nothing}
+                            ` : A}
                     </div>
                 </div>
             </pk-popup>
         `;
 	}
 };
-__decorate([property({
+__decorate([n({
 	type: Boolean,
 	reflect: true
 })], PkCombobox.prototype, "open", void 0);
-__decorate([property({
+__decorate([n({
 	type: Boolean,
 	reflect: true
 })], PkCombobox.prototype, "multiple", void 0);
-__decorate([property({ reflect: true })], PkCombobox.prototype, "placement", void 0);
-__decorate([property({
+__decorate([n({ reflect: true })], PkCombobox.prototype, "placement", void 0);
+__decorate([n({
 	attribute: "side-offset",
 	type: Number
 })], PkCombobox.prototype, "sideOffset", void 0);
-__decorate([property({
+__decorate([n({
 	type: Boolean,
 	reflect: true
 })], PkCombobox.prototype, "clearable", void 0);
-__decorate([property({
+__decorate([n({
 	attribute: "with-clear",
 	type: Boolean
 })], PkCombobox.prototype, "withClear", void 0);
-__decorate([property({
+__decorate([n({
 	attribute: "allow-create",
 	type: Boolean
 })], PkCombobox.prototype, "allowCreate", void 0);
-__decorate([property({
+__decorate([n({
 	attribute: "allow-custom-value",
 	type: Boolean
 })], PkCombobox.prototype, "allowCustomValue", void 0);
-__decorate([property({
+__decorate([n({
 	attribute: "auto-highlight",
 	type: Boolean
 })], PkCombobox.prototype, "autoHighlight", void 0);
-__decorate([property({
+__decorate([n({
 	attribute: "popup-mode",
 	type: Boolean,
 	reflect: true
 })], PkCombobox.prototype, "popupMode", void 0);
-__decorate([property({ attribute: "search-placeholder" })], PkCombobox.prototype, "searchPlaceholder", void 0);
-__decorate([property({
+__decorate([n({ attribute: "search-placeholder" })], PkCombobox.prototype, "searchPlaceholder", void 0);
+__decorate([n({
 	type: Boolean,
 	reflect: true
 })], PkCombobox.prototype, "invalid", void 0);
-__decorate([property({ reflect: true })], PkCombobox.prototype, "size", void 0);
-__decorate([property({ reflect: true })], PkCombobox.prototype, "width", void 0);
-__decorate([property()], PkCombobox.prototype, "placeholder", void 0);
-__decorate([property({ attribute: "empty-message" })], PkCombobox.prototype, "emptyMessage", void 0);
-__decorate([property()], PkCombobox.prototype, "value", void 0);
-__decorate([property({ attribute: "default-value" })], PkCombobox.prototype, "defaultValue", void 0);
-__decorate([property({
+__decorate([n({ reflect: true })], PkCombobox.prototype, "size", void 0);
+__decorate([n({ reflect: true })], PkCombobox.prototype, "width", void 0);
+__decorate([n()], PkCombobox.prototype, "placeholder", void 0);
+__decorate([n({ attribute: "empty-message" })], PkCombobox.prototype, "emptyMessage", void 0);
+__decorate([n()], PkCombobox.prototype, "value", void 0);
+__decorate([n({ attribute: "default-value" })], PkCombobox.prototype, "defaultValue", void 0);
+__decorate([n({
 	type: Array,
 	attribute: false
 })], PkCombobox.prototype, "values", void 0);
-__decorate([property({ attribute: false })], PkCombobox.prototype, "defaultValues", void 0);
-__decorate([property()], PkCombobox.prototype, "label", void 0);
-__decorate([property()], PkCombobox.prototype, "instructions", void 0);
-__decorate([property({ attribute: "aria-label" })], PkCombobox.prototype, "ariaLabel", void 0);
-__decorate([property({
+__decorate([n({ attribute: false })], PkCombobox.prototype, "defaultValues", void 0);
+__decorate([n()], PkCombobox.prototype, "label", void 0);
+__decorate([n()], PkCombobox.prototype, "instructions", void 0);
+__decorate([n({ attribute: "aria-label" })], PkCombobox.prototype, "ariaLabel", void 0);
+__decorate([n({
 	attribute: "loop-focus",
 	type: Boolean
 })], PkCombobox.prototype, "loopFocus", void 0);
-__decorate([property({ attribute: false })], PkCombobox.prototype, "filter", void 0);
-__decorate([property({
+__decorate([n({ attribute: false })], PkCombobox.prototype, "filter", void 0);
+__decorate([n({
 	type: Boolean,
 	reflect: true
 })], PkCombobox.prototype, "async", void 0);
-__decorate([property({ attribute: "loading-message" })], PkCombobox.prototype, "loadingMessage", void 0);
-__decorate([property({ attribute: "start-typing-message" })], PkCombobox.prototype, "startTypingMessage", void 0);
-__decorate([property({ attribute: false })], PkCombobox.prototype, "fetchOptions", void 0);
-__decorate([query("pk-popup")], PkCombobox.prototype, "popupElement", void 0);
-__decorate([query(".control")], PkCombobox.prototype, "controlElement", void 0);
-__decorate([query(".control-input")], PkCombobox.prototype, "controlInput", void 0);
-__decorate([query(".popup-trigger")], PkCombobox.prototype, "popupTrigger", void 0);
-__decorate([query(".create-option")], PkCombobox.prototype, "createOptionElement", void 0);
-__decorate([query(".value-input")], PkCombobox.prototype, "input", void 0);
-__decorate([state()], PkCombobox.prototype, "inputValue", void 0);
-__decorate([state()], PkCombobox.prototype, "highlightedIndex", void 0);
-__decorate([state()], PkCombobox.prototype, "createOptionHighlighted", void 0);
-__decorate([state()], PkCombobox.prototype, "closing", void 0);
-__decorate([state()], PkCombobox.prototype, "panelAnimated", void 0);
-__decorate([state()], PkCombobox.prototype, "asyncLoading", void 0);
-__decorate([state()], PkCombobox.prototype, "asyncError", void 0);
+__decorate([n({ attribute: "loading-message" })], PkCombobox.prototype, "loadingMessage", void 0);
+__decorate([n({ attribute: "start-typing-message" })], PkCombobox.prototype, "startTypingMessage", void 0);
+__decorate([n({ attribute: false })], PkCombobox.prototype, "fetchOptions", void 0);
+__decorate([e$1("pk-popup")], PkCombobox.prototype, "popupElement", void 0);
+__decorate([e$1(".control")], PkCombobox.prototype, "controlElement", void 0);
+__decorate([e$1(".control-input")], PkCombobox.prototype, "controlInput", void 0);
+__decorate([e$1(".popup-trigger")], PkCombobox.prototype, "popupTrigger", void 0);
+__decorate([e$1(".create-option")], PkCombobox.prototype, "createOptionElement", void 0);
+__decorate([e$1(".value-input")], PkCombobox.prototype, "input", void 0);
+__decorate([r()], PkCombobox.prototype, "inputValue", void 0);
+__decorate([r()], PkCombobox.prototype, "highlightedIndex", void 0);
+__decorate([r()], PkCombobox.prototype, "createOptionHighlighted", void 0);
+__decorate([r()], PkCombobox.prototype, "closing", void 0);
+__decorate([r()], PkCombobox.prototype, "panelAnimated", void 0);
+__decorate([r()], PkCombobox.prototype, "asyncLoading", void 0);
+__decorate([r()], PkCombobox.prototype, "asyncError", void 0);
 PkCombobox = __decorate([customElement("pk-combobox")], PkCombobox);
 //#endregion
-export { PkCreateEvent as n, PkCombobox as t };
-
-//# sourceMappingURL=pk-combobox-DnQLgD1A.js.map
+export { PkCombobox as t };

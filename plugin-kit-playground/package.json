@@ -12,6 +12,7 @@
         "test:form-associated-toggles": "node scripts/test-form-associated-toggles.mjs",
         "test:choice-cards": "node scripts/test-choice-cards.mjs",
         "test:code-block": "node scripts/test-code-block.mjs",
+        "test:combobox-active-option": "node scripts/test-combobox-active-option.mjs",
         "test:popover-focus": "node scripts/test-popover-focus.mjs",
         "test:data-table-remote": "node scripts/test-data-table-remote.mjs",
         "test:data-table": "node scripts/test-data-table.mjs",

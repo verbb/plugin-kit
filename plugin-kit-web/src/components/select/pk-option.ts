@@ -1,4 +1,5 @@
 import { html, nothing } from 'lit';
+import type { PropertyValues } from 'lit';
 import { customElement, property } from '../../decorators.js';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 
@@ -16,7 +17,7 @@ const CHECK_ICON = renderIconHtml(check);
  * @slot - Option label
  *
  * @csspart start - Start decoration container
- * @csspart option - Option button
+ * @csspart option - Option row
  * @csspart label - Option label
  * @csspart check - Selected-state check indicator
  *
@@ -25,6 +26,12 @@ const CHECK_ICON = renderIconHtml(check);
  */
 @customElement('pk-option')
 export class PkOption extends PkElement {
+    // The host takes focus itself; delegating would look for a focusable descendant.
+    static override shadowRootOptions: ShadowRootInit = {
+        mode: 'open',
+        delegatesFocus: false,
+    };
+
     static override styles = pkOptionStyles;
 
     /** Option value submitted / emitted when selected. */
@@ -64,9 +71,19 @@ export class PkOption extends PkElement {
     @property({ attribute: false })
     matchQuery = '';
 
-    /** Focus the option’s inner control (listbox keyboard navigation). */
+    constructor() {
+        super();
+        // Host listeners catch clicks on slotted content and keys while the host has focus.
+        this.addEventListener('click', this.handleClick);
+        this.addEventListener('mousedown', this.handleMouseDown);
+        this.addEventListener('mouseenter', this.handleMouseEnter);
+        this.addEventListener('keydown', this.handleKeyDown);
+    }
+
+    /** Focus the option (listbox keyboard navigation). */
     focusControl(preventScroll = true): void {
-        this.shadowRoot?.querySelector<HTMLButtonElement>('.option')?.focus({ preventScroll });
+        this.tabIndex = this.focusIndex;
+        this.focus({ preventScroll });
     }
 
     /**
@@ -116,6 +133,32 @@ export class PkOption extends PkElement {
         );
     }
 
+    override connectedCallback(): void {
+        super.connectedCallback();
+        // The host is the option, so a combobox input can reference it from inside
+        // its own shadow root and Select can focus it. Host attributes rather than
+        // ElementInternals, so tools that read the DOM (Playwright roles, axe) see it.
+        this.setAttribute('role', 'option');
+    }
+
+    protected override willUpdate(changed: PropertyValues<this>): void {
+        if (changed.has('focusIndex')) {
+            this.tabIndex = this.focusIndex;
+        }
+
+        if (changed.has('selected')) {
+            this.setAttribute('aria-selected', this.selected ? 'true' : 'false');
+        }
+
+        if (changed.has('disabled')) {
+            if (this.disabled) {
+                this.setAttribute('aria-disabled', 'true');
+            } else {
+                this.removeAttribute('aria-disabled');
+            }
+        }
+    }
+
     override firstUpdated(): void {
         const startSlot = this.shadowRoot?.querySelector<HTMLSlotElement>('slot[name="start"]');
 
@@ -127,7 +170,7 @@ export class PkOption extends PkElement {
         this.toggleAttribute('data-has-start', this.getStartElements().length > 0);
     }
 
-    private handleClick(): void {
+    private handleClick = (): void => {
         if (this.disabled) {
             return;
         }
@@ -137,9 +180,17 @@ export class PkOption extends PkElement {
             bubbles: true,
             composed: true,
         }));
-    }
+    };
 
-    private handleMouseEnter(): void {
+    private handleMouseDown = (event: MouseEvent): void => {
+        // Only the roving focus target may take focus. Combobox options leave focus
+        // on the owner's input, which carries the active-option reference.
+        if (this.focusIndex < 0) {
+            event.preventDefault();
+        }
+    };
+
+    private handleMouseEnter = (): void => {
         if (this.disabled || this.hidden) {
             return;
         }
@@ -149,9 +200,9 @@ export class PkOption extends PkElement {
             bubbles: true,
             composed: true,
         }));
-    }
+    };
 
-    private handleKeyDown(event: KeyboardEvent): void {
+    private handleKeyDown = (event: KeyboardEvent): void => {
         const navKeys = new Set([
             'ArrowDown',
             'ArrowUp',
@@ -189,7 +240,7 @@ export class PkOption extends PkElement {
         }
 
         panel!.dispatchEvent(keydownEvent);
-    }
+    };
 
     private renderLabel() {
         const query = this.matchQuery.trim();
@@ -217,26 +268,13 @@ export class PkOption extends PkElement {
 
     override render() {
         return html`
-            <button
-                part="option"
-                type="button"
-                class="option"
-                role="option"
-                id=${this.optionId || nothing}
-                ?disabled=${this.disabled}
-                aria-disabled=${this.disabled ? 'true' : nothing}
-                aria-selected=${this.selected ? 'true' : 'false'}
-                tabindex=${this.focusIndex}
-                @click=${this.handleClick}
-                @mouseenter=${this.handleMouseEnter}
-                @keydown=${this.handleKeyDown}
-            >
+            <div part="option" class="option" id=${this.optionId || nothing}>
                 <span part="start" class="start">
                     <slot name="start"></slot>
                 </span>
                 ${this.renderLabel()}
                 <span part="check" class="check" aria-hidden="true">${unsafeSVG(CHECK_ICON)}</span>
-            </button>
+            </div>
         `;
     }
 }

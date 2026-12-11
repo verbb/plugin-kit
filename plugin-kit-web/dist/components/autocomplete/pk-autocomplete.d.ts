@@ -120,7 +120,8 @@ export declare class PkAutocomplete extends PkFormAssociatedElement {
     private syncValueInput;
     private resetHighlightedIndexOnOpen;
     private syncHighlight;
-    private getActiveDescendantId;
+    /** Slotted options sit outside the input's shadow root, so they're referenced by element. */
+    private getActiveDescendant;
     private announceFilterResults;
     private openPanel;
     private closePanel;

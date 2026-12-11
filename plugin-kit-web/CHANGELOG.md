@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Changed
+- `pk-option` is now the option element itself, with `role="option"`, `aria-selected` and `aria-disabled` on the host, and `pk-select` moves keyboard focus to it. Its `option` part is a plain container rather than a button, so a style written as `pk-option::part(option):focus-visible` now needs `pk-option:focus-visible::part(option)`.
+
+### Fixed
+- Fixed screen readers announcing nothing while arrowing through `pk-combobox` and `pk-autocomplete` options. The input pointed `aria-activedescendant` at an ID inside the option's shadow root, which it can't reach, and now references the highlighted option directly.
+- Fixed `pk-combobox` and `pk-autocomplete` placing their loading, “No matches” and empty messages inside the listbox, which may only hold options. The messages now sit just below it in the same panel.
+
 ## 2.4.0 - 2026-11-28
 
 ### Added

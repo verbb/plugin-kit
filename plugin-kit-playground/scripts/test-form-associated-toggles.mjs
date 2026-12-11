@@ -139,10 +139,10 @@ try {
         results.multiInitial = entries(multiForm);
 
         await select.show();
-        selectOptions[0].shadowRoot.querySelector('button').click();
+        selectOptions[0].click();
         await select.updateComplete;
         await combobox.show();
-        comboboxOptions[0].shadowRoot.querySelector('button').click();
+        comboboxOptions[0].click();
         await combobox.updateComplete;
         results.multiAfterPointer = entries(multiForm);
 

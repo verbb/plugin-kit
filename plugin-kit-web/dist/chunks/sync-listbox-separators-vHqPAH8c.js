@@ -32,13 +32,7 @@ function focusListboxItem(enabled, index, focusItem) {
 	item?.focus();
 }
 function activateListboxItem(item) {
-	if (!item) return;
-	const control = item.shadowRoot?.querySelector(".option");
-	if (control instanceof HTMLButtonElement) {
-		control.click();
-		return;
-	}
-	item.click();
+	item?.click();
 }
 function handleListboxKeyDown(event, options) {
 	const enabled = getEnabledListboxItems(options.items);
@@ -145,3 +139,5 @@ var syncListboxSeparators = (root) => {
 };
 //#endregion
 export { isListboxTypeToSelectKey as a, handleListboxKeyDown as i, LISTBOX_NAVIGATION_KEYS as n, createTypeToSelectHandler as r, syncListboxSeparators as t };
+
+//# sourceMappingURL=sync-listbox-separators-vHqPAH8c.js.map
