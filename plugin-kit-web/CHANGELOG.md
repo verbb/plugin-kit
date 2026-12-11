@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.4.1 - 2026-12-11
+
 ### Changed
 - `pk-option` is now the option element itself, with `role="option"`, `aria-selected` and `aria-disabled` on the host, and `pk-select` moves keyboard focus to it. Its `option` part is a plain container rather than a button, so a style written as `pk-option::part(option):focus-visible` now needs `pk-option:focus-visible::part(option)`.
 

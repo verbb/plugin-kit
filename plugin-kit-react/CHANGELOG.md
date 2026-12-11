@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 2.4.1 - 2026-12-11
+
+### Changed
+- Released alongside the other `@verbb/plugin-kit-*` packages to keep versions aligned.
+
 ## 2.4.0 - 2026-11-28
 
 ### Added
