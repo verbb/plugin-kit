@@ -13,6 +13,6 @@ type TextareaFieldProps = {
         translatable?: boolean;
     };
 };
-export declare const TextareaField: ({ form, field }: TextareaFieldProps) => import('react/jsx-runtime').JSX.Element;
+export declare const TextareaField: ({ form, field }: TextareaFieldProps) => import("react/jsx-runtime").JSX.Element;
 export {};
 //# sourceMappingURL=TextareaField.d.ts.map

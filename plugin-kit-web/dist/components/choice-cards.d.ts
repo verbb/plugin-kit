@@ -1,2 +1,2 @@
-export * from './choice-cards/index.js'
+export * from './choice-cards/index'
 export {}

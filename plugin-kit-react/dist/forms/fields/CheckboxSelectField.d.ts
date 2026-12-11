@@ -14,6 +14,6 @@ type CheckboxSelectFieldProps = {
         disabled?: boolean;
     };
 };
-export declare const CheckboxSelectField: ({ form, field }: CheckboxSelectFieldProps) => import('react/jsx-runtime').JSX.Element;
+export declare const CheckboxSelectField: ({ form, field }: CheckboxSelectFieldProps) => import("react/jsx-runtime").JSX.Element;
 export {};
 //# sourceMappingURL=CheckboxSelectField.d.ts.map

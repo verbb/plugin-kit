@@ -1,2 +1,2 @@
-export * from './dropdown-menu/index.js'
+export * from './dropdown-menu/index'
 export {}

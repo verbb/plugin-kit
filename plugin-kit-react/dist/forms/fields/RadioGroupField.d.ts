@@ -20,6 +20,6 @@ type RadioGroupFieldProps = {
         disabled?: boolean;
     };
 };
-export declare const RadioGroupField: ({ form, field }: RadioGroupFieldProps) => import('react/jsx-runtime').JSX.Element;
+export declare const RadioGroupField: ({ form, field }: RadioGroupFieldProps) => import("react/jsx-runtime").JSX.Element;
 export {};
 //# sourceMappingURL=RadioGroupField.d.ts.map

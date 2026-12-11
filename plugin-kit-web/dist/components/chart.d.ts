@@ -1,2 +1,2 @@
-export * from './chart/index.js'
+export * from './chart/index'
 export {}

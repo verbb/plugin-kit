@@ -1,2 +1,2 @@
-export * from './wizard/index.js'
+export * from './wizard/index'
 export {}

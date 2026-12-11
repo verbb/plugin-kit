@@ -1,2 +1,2 @@
-export * from './image-browser/index.js'
+export * from './image-browser/index'
 export {}

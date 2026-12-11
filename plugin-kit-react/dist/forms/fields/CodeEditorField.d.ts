@@ -15,6 +15,6 @@ type CodeEditorFieldProps = {
         disabled?: boolean;
     };
 };
-export declare const CodeEditorField: ({ form, field }: CodeEditorFieldProps) => import('react/jsx-runtime').JSX.Element;
+export declare const CodeEditorField: ({ form, field }: CodeEditorFieldProps) => import("react/jsx-runtime").JSX.Element;
 export {};
 //# sourceMappingURL=CodeEditorField.d.ts.map

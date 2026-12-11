@@ -1,2 +1,2 @@
-export * from './combobox/index.js'
+export * from './combobox/index'
 export {}

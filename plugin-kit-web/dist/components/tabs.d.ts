@@ -1,2 +1,2 @@
-export * from './tabs/index.js'
+export * from './tabs/index'
 export {}

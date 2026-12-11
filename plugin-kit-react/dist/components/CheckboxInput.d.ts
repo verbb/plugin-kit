@@ -10,5 +10,5 @@ export interface CheckboxInputProps extends Omit<CheckboxProps, 'children'> {
  * `plugin-kit-react` `CheckboxInput`. Layout uses a plain wrapping `<label>` (no Tailwind) — the
  * checkbox itself is styled inside the web component's shadow root.
  */
-export declare function CheckboxInput({ label, description, className, disabled, ...props }: CheckboxInputProps): import('react/jsx-runtime').JSX.Element;
+export declare function CheckboxInput({ label, description, className, disabled, ...props }: CheckboxInputProps): import("react/jsx-runtime").JSX.Element;
 //# sourceMappingURL=CheckboxInput.d.ts.map

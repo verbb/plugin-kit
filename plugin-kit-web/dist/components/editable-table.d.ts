@@ -1,2 +1,2 @@
-export * from './editable-table/index.js'
+export * from './editable-table/index'
 export {}

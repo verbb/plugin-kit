@@ -1,2 +1,2 @@
-export * from './autocomplete/index.js'
+export * from './autocomplete/index'
 export {}

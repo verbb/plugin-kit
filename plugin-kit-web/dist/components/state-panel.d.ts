@@ -1,2 +1,2 @@
-export * from './state-panel/index.js'
+export * from './state-panel/index'
 export {}

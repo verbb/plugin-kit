@@ -1,2 +1,2 @@
-export * from './input/index.js'
+export * from './input/index'
 export {}

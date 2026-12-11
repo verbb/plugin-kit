@@ -1,2 +1,2 @@
-export * from './tooltip/index.js'
+export * from './tooltip/index'
 export {}

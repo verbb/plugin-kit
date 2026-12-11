@@ -12,6 +12,6 @@ type NumberFieldProps = {
         disabled?: boolean;
     };
 };
-export declare const NumberField: ({ form, field }: NumberFieldProps) => import('react/jsx-runtime').JSX.Element;
+export declare const NumberField: ({ form, field }: NumberFieldProps) => import("react/jsx-runtime").JSX.Element;
 export {};
 //# sourceMappingURL=NumberField.d.ts.map

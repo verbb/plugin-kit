@@ -1,2 +1,2 @@
-export * from './lightswitch/index.js'
+export * from './lightswitch/index'
 export {}

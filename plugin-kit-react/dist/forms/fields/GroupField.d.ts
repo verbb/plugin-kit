@@ -14,6 +14,6 @@ type GroupFieldProps = {
     };
     children?: ReactNode;
 };
-export declare const GroupField: ({ form, field, children }: GroupFieldProps) => import('react/jsx-runtime').JSX.Element | null;
+export declare const GroupField: ({ form, field, children }: GroupFieldProps) => import("react/jsx-runtime").JSX.Element | null;
 export {};
 //# sourceMappingURL=GroupField.d.ts.map

@@ -17,6 +17,6 @@ type ComboboxFieldProps = {
         width?: 'full';
     };
 };
-export declare const ComboboxField: ({ form, field }: ComboboxFieldProps) => import('react/jsx-runtime').JSX.Element;
+export declare const ComboboxField: ({ form, field }: ComboboxFieldProps) => import("react/jsx-runtime").JSX.Element;
 export {};
 //# sourceMappingURL=ComboboxField.d.ts.map

@@ -1,2 +1,2 @@
-export * from './code-editor/index.js'
+export * from './code-editor/index'
 export {}

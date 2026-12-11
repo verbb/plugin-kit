@@ -1,2 +1,2 @@
-export * from './separator/index.js'
+export * from './separator/index'
 export {}

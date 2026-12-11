@@ -1,9 +1,5 @@
-export declare const setTranslateFunction: (fn?: (category: string, message: string, params?: TranslateParams) => string) => void;
-
+export type TranslateParams = Record<string, string>;
 export declare const setTranslationCategory: (category: string) => void;
-
+export declare const setTranslateFunction: (fn?: (category: string, message: string, params?: TranslateParams) => string) => void;
 export declare const translate: (message: string, params?: TranslateParams) => string;
-
-export declare type TranslateParams = Record<string, string>;
-
-export { }
+//# sourceMappingURL=translate.d.ts.map

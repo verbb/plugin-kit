@@ -1,2 +1,2 @@
-export * from './select/index.js'
+export * from './select/index'
 export {}

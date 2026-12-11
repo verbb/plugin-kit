@@ -12,6 +12,6 @@ type TextFieldProps = {
         translatable?: boolean;
     };
 };
-export declare const TextField: ({ form, field }: TextFieldProps) => import('react/jsx-runtime').JSX.Element;
+export declare const TextField: ({ form, field }: TextFieldProps) => import("react/jsx-runtime").JSX.Element;
 export {};
 //# sourceMappingURL=TextField.d.ts.map

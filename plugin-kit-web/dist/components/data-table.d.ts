@@ -1,2 +1,2 @@
-export * from './data-table/index.js'
+export * from './data-table/index'
 export {}

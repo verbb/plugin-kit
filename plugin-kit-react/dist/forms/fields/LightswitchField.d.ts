@@ -9,6 +9,6 @@ type LightswitchFieldProps = {
         required?: boolean;
     };
 };
-export declare const LightswitchField: ({ form, field }: LightswitchFieldProps) => import('react/jsx-runtime').JSX.Element;
+export declare const LightswitchField: ({ form, field }: LightswitchFieldProps) => import("react/jsx-runtime").JSX.Element;
 export {};
 //# sourceMappingURL=LightswitchField.d.ts.map

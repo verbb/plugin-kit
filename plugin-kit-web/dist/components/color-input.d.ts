@@ -1,2 +1,2 @@
-export * from './color-input/index.js'
+export * from './color-input/index'
 export {}

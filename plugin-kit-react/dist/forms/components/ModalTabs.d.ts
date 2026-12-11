@@ -16,21 +16,21 @@ declare const ModalTabs: (({ children, schemaNode, schema, _id: _schemaId, _data
     schema?: SchemaNode;
     _id?: string;
     _data?: Record<string, unknown>;
-}) => import('react/jsx-runtime').JSX.Element) & {
+}) => import("react/jsx-runtime").JSX.Element) & {
     usesSchemaNode: true;
 };
 declare function ModalTabsList({ children }: {
     children?: ReactNode;
-}): import('react/jsx-runtime').JSX.Element;
+}): import("react/jsx-runtime").JSX.Element;
 declare function ModalTabsTrigger({ children, value, className, ...props }: {
     children?: ReactNode;
     value?: string;
     className?: string;
-}): import('react/jsx-runtime').JSX.Element;
+}): import("react/jsx-runtime").JSX.Element;
 declare function ModalTabsContent({ children, className, ...props }: {
     children?: ReactNode;
     className?: string;
     value?: string;
-}): import('react/jsx-runtime').JSX.Element;
+}): import("react/jsx-runtime").JSX.Element;
 export { ModalTabs, ModalTabsList, ModalTabsTrigger, ModalTabsContent, };
 //# sourceMappingURL=ModalTabs.d.ts.map

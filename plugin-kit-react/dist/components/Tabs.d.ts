@@ -21,7 +21,7 @@ export type TabHeadingProps = React.ComponentProps<typeof PkTabHeadingElement>;
 export type TabPanelProps = React.ComponentProps<typeof PkTabPanelElement>;
 export type { PkTabsActivation, PkTabsOrientation, PkTabsPlacement, PkTabsVariant };
 /** React facade over `<pk-tabs>` — only forwards host-originated tab events. */
-export declare function Tabs({ onPkChange, onPkTabShow, onPkTabHide, ...props }: TabsProps): import('react/jsx-runtime').JSX.Element;
+export declare function Tabs({ onPkChange, onPkTabShow, onPkTabHide, ...props }: TabsProps): import("react/jsx-runtime").JSX.Element;
 export declare const Tab: import('@lit/react').ReactWebComponent<PkTab, {
     onPkTabSelect: string;
     onPkTabKeydown: string;

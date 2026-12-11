@@ -1,2 +1,2 @@
-export * from './setup-checklist/index.js'
+export * from './setup-checklist/index'
 export {}

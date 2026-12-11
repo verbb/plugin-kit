@@ -8,6 +8,6 @@ export type SpinnerProps = React.ComponentProps<typeof PkSpinnerElement> & {
     centered?: boolean;
 };
 /** React facade over `<pk-spinner>`. Behavior and styles live in the web component. */
-export declare function Spinner({ variant, size, tone, centered, ...props }: SpinnerProps): import('react/jsx-runtime').JSX.Element;
+export declare function Spinner({ variant, size, tone, centered, ...props }: SpinnerProps): import("react/jsx-runtime").JSX.Element;
 export { PkSpinnerElement };
 //# sourceMappingURL=Spinner.d.ts.map

@@ -1,2 +1,2 @@
-export * from './copy-button/index.js'
+export * from './copy-button/index'
 export {}

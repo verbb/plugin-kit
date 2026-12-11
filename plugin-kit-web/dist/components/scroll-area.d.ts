@@ -1,2 +1,2 @@
-export * from './scroll-area/index.js'
+export * from './scroll-area/index'
 export {}

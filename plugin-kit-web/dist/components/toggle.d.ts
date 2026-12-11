@@ -1,2 +1,2 @@
-export * from './toggle/index.js'
+export * from './toggle/index'
 export {}
