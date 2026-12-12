@@ -1,2 +1,2 @@
-export * from './textarea/index'
+export * from './textarea/index.js'
 export {}

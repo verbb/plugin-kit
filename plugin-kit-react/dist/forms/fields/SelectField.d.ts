@@ -20,6 +20,6 @@ type SelectFieldProps = {
         disabled?: boolean;
     };
 };
-export declare const SelectField: ({ form, field }: SelectFieldProps) => import("react/jsx-runtime").JSX.Element;
+export declare const SelectField: ({ form, field }: SelectFieldProps) => import('react/jsx-runtime').JSX.Element;
 export {};
 //# sourceMappingURL=SelectField.d.ts.map

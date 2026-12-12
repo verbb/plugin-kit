@@ -23,6 +23,6 @@ export type CheckboxProps = Omit<React.ComponentProps<typeof PkCheckboxElement>,
     onCheckedChange?: (checked: boolean) => void;
 };
 /** React facade over `<pk-checkbox>`. Behavior and styles live in the web component. */
-export declare function Checkbox({ children, checked, defaultChecked, indeterminate, disabled, invalid, required, value, 'data-state': dataState, onCheckedChange, onPkChange, ...props }: CheckboxProps): import("react/jsx-runtime").JSX.Element;
+export declare function Checkbox({ children, checked, defaultChecked, indeterminate, disabled, invalid, required, value, 'data-state': dataState, onCheckedChange, onPkChange, ...props }: CheckboxProps): import('react/jsx-runtime').JSX.Element;
 export { PkCheckboxElement };
 //# sourceMappingURL=Checkbox.d.ts.map

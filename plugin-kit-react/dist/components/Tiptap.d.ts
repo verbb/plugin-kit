@@ -36,8 +36,8 @@ export type TiptapContentProps = React.ComponentProps<typeof PkTiptapContentElem
  * TipTap editors are form-associated. Never forward `disabled={undefined}` —
  * @lit/react assigns the property, and FAE must not treat that as a toggle force.
  */
-export declare function TiptapEditor({ value, onChange, onPkChange, disabled, invalid, readonly, readOnly, ...props }: TiptapEditorProps): import("react/jsx-runtime").JSX.Element;
-export declare function TiptapInput({ onChange, onPkChange, disabled, invalid, readonly, readOnly, fitCell, ...props }: TiptapInputProps): import("react/jsx-runtime").JSX.Element;
+export declare function TiptapEditor({ value, onChange, onPkChange, disabled, invalid, readonly, readOnly, ...props }: TiptapEditorProps): import('react/jsx-runtime').JSX.Element;
+export declare function TiptapInput({ onChange, onPkChange, disabled, invalid, readonly, readOnly, fitCell, ...props }: TiptapInputProps): import('react/jsx-runtime').JSX.Element;
 export declare const TiptapContent: import('@lit/react').ReactWebComponent<PkTiptapContent, {}>;
 export {};
 //# sourceMappingURL=Tiptap.d.ts.map

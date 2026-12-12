@@ -22,5 +22,5 @@ export type FieldLayoutProps = {
  * tables, etc.) need full width. FieldWrap clusters shrink nested hosts via
  * `[data-pk-field-wrap-controls] pk-field` in `style.css`.
  */
-export declare const FieldLayout: ({ name, label, instructions, warning, tip, required, translatable, errors, headerEnd, className, style, children, }: FieldLayoutProps) => import("react/jsx-runtime").JSX.Element;
+export declare const FieldLayout: ({ name, label, instructions, warning, tip, required, translatable, errors, headerEnd, className, style, children, }: FieldLayoutProps) => import('react/jsx-runtime').JSX.Element;
 //# sourceMappingURL=Field.d.ts.map

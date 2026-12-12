@@ -1,2 +1,2 @@
-export * from './spinner/index'
+export * from './spinner/index.js'
 export {}

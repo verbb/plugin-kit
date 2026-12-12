@@ -1,2 +1,2 @@
-export * from './radio-group/index'
+export * from './radio-group/index.js'
 export {}

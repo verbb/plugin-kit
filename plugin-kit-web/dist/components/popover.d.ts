@@ -1,2 +1,2 @@
-export * from './popover/index'
+export * from './popover/index.js'
 export {}

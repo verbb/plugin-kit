@@ -1,2 +1,2 @@
-export * from './alert/index'
+export * from './alert/index.js'
 export {}

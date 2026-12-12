@@ -1,2 +1,2 @@
-export * from './tiptap/pk-tiptap-content'
+export * from './tiptap/pk-tiptap-content.js'
 export {}

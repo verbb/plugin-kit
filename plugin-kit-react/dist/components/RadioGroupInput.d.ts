@@ -15,5 +15,5 @@ export interface RadioGroupInputProps extends Omit<RadioGroupProps, 'children' |
  * Convenience facade over `<pk-radio-group>` with an `options[]` array plus controlled
  * `value`/`onChange`, instead of slotted `<pk-radio>` children the raw `RadioGroup` exposes.
  */
-export declare function RadioGroupInput({ options, value, onChange, onPkChange, ...props }: RadioGroupInputProps): import("react/jsx-runtime").JSX.Element;
+export declare function RadioGroupInput({ options, value, onChange, onPkChange, ...props }: RadioGroupInputProps): import('react/jsx-runtime').JSX.Element;
 //# sourceMappingURL=RadioGroupInput.d.ts.map
