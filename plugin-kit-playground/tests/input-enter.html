@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Input Enter key</title>
+</head>
+<body>
+    <form id="main-form" action="/submitted"><pk-input id="page"></pk-input></form>
+    <form id="cp-screen-1" action="/submitted"><pk-input id="slideout"></pk-input></form>
+    <form id="schema" action="/submitted"><pk-input id="schema-field"></pk-input></form>
+    <script type="module">
+        import '@verbb/plugin-kit-web/components/input/pk-input.js';
+
+        window.seen = [];
+        window.implicitSubmits = 0;
+
+        // Stands in for a component that opens on Enter, such as Icon Picker’s field.
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                window.seen.push(event.target.id);
+            }
+        });
+        // SchemaFormEngine and other handlers claim the submit with preventDefault().
+        document.getElementById('schema').addEventListener('pk-implicit-submit', (event) => {
+            event.preventDefault();
+            window.implicitSubmits += 1;
+        });
+
+        await customElements.whenDefined('pk-input');
+        document.body.dataset.ready = 'true';
+    </script>
+</body>
+</html>

@@ -3,7 +3,7 @@
  *
  * Native light-DOM text inputs inside a <form> submit on Enter via the default
  * submitter. Shadow inputs do not — the host must request submit on the schema
- * form (never Craft’s outer #main when nested under the CP form).
+ * form (never Craft’s outer #main-form when nested under the CP form).
  *
  * Prefer `pk-implicit-submit` (handled by SchemaFormEngine → handleSubmit) over
  * `HTMLFormElement.requestSubmit()`, which will navigate if the wrong form is
@@ -22,7 +22,10 @@ const NON_IMPLICIT_SUBMIT_INPUT_TYPES = new Set([
     'hidden',
 ]);
 
-/** Dispatched on the schema <form>; SchemaFormEngine calls handleSubmit(). */
+/**
+ * Dispatched on the schema <form>; SchemaFormEngine calls handleSubmit(). A
+ * handler claims Enter with preventDefault().
+ */
 const PK_IMPLICIT_SUBMIT_EVENT = 'pk-implicit-submit';
 
 type ImplicitSubmitHost = HTMLElement & {
@@ -52,7 +55,7 @@ const shouldRequestFormSubmitOnEnter = (
 /**
  * Resolve the form that should receive implicit submit.
  * Inside pk-dialog, prefer the SchemaFormEngine form in the dialog — not Craft’s
- * outer #main form (nested forms make FACE form owner ambiguous / wrong).
+ * outer #main-form (nested forms make FACE form owner ambiguous / wrong).
  */
 const resolveSubmitForm = (host: ImplicitSubmitHost): HTMLFormElement | null => {
     const dialog = host.closest?.('pk-dialog');
@@ -68,7 +71,7 @@ const resolveSubmitForm = (host: ImplicitSubmitHost): HTMLFormElement | null => 
     const associated = host.form;
 
     // Never treat Craft’s CP shell form as an implicit-submit target from kit controls.
-    if (associated && associated.id === 'main') {
+    if (associated && associated.id === 'main-form') {
         return host.closest?.('form') !== associated ? host.closest('form') : null;
     }
 
@@ -94,19 +97,25 @@ const requestAssociatedFormSubmitOnEnter = (
 
     const form = resolveSubmitForm(host);
 
-    if (!form || form.id === 'main') {
+    if (!form) {
+        return false;
+    }
+
+    // SchemaFormEngine listens and runs handleSubmit() — no HTML navigation risk.
+    const handled = !form.dispatchEvent(new CustomEvent(PK_IMPLICIT_SUBMIT_EVENT, {
+        bubbles: false,
+        cancelable: true,
+    }));
+
+    // Most forms around a control, such as Craft’s slideouts, have no handler. Leave
+    // Enter alone there, as the control’s own component may open or select with it.
+    if (!handled) {
         return false;
     }
 
     // Stop Craft / other document listeners from treating Enter as CP form submit.
     event.preventDefault();
     event.stopPropagation();
-
-    // SchemaFormEngine listens and runs handleSubmit() — no HTML navigation risk.
-    form.dispatchEvent(new CustomEvent(PK_IMPLICIT_SUBMIT_EVENT, {
-        bubbles: false,
-        cancelable: true,
-    }));
 
     return true;
 };

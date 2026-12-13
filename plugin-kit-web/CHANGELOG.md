@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Fixed
+- Fixed `pk-input` swallowing Enter in Craft's edit pages and slideouts, which stopped components that open or select on Enter from receiving it. Enter is now only claimed when the form handles `pk-implicit-submit`.
+
 ## 2.4.1 - 2026-12-11
 
 ### Changed

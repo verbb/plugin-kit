@@ -1,25 +1,19 @@
-import { i as customElement, t as __decorate } from "./decorate-Br_PE9pq.js";
-import { n as query, r as state, t as property } from "./decorators-BkErmuYK.js";
-import { n as buttonGroupCornerRadiusStyles, r as buttonGroupCornerRoleStyles, t as buttonGroupBorderJoinStyles } from "./button-group-item.styles-D7tuu-sr.js";
-import { t as formControlStyles } from "./form-control.styles-CQ93gnVf.js";
-import { n as syncStandaloneControlAria } from "./control-aria-CtNg2izr.js";
-import { t as PkFormAssociatedElement } from "./pk-form-associated-element-Doh2K3pG.js";
+import { n as uniqueId } from "./pk-a11y-BvsOWgJb.js";
+import { _ as i, c as r, g as b, i as o, l as n, m as A, r as l, s as e, u as customElement } from "./lit-CF2z8Mxl.js";
+import { c as __decorate, i as PkFormAssociatedElement, n as formControlStyles, o as syncStandaloneControlAria } from "./pk-base-DljpYl24.js";
+import { t as HasSlotController } from "./has-slot-DJv86HKx.js";
+import { n as buttonGroupCornerRadiusStyles, r as buttonGroupCornerRoleStyles, t as buttonGroupBorderJoinStyles } from "./button-group-item.styles-DuStDG_V.js";
 import { t as MirrorValidator } from "./mirror-validator-BkZlEv1Z.js";
 import { t as RequiredValidator } from "./required-validator-I58oJGZ3.js";
-import { i as uniqueId } from "./focus-DcVUPVqn.js";
-import { t as PkClearEvent } from "./pk-clear-DHxP_2cm.js";
-import { t as HasSlotController } from "./has-slot-DJv86HKx.js";
 import { n as readLegacyInstructions, t as hasInstructionContent } from "./field-labels-pY-gQDwQ.js";
-import { css, html, nothing } from "lit";
-import { live } from "lit/directives/live.js";
-import { ifDefined } from "lit/directives/if-defined.js";
+import { t as PkClearEvent } from "./pk-clear-DHxP_2cm.js";
 //#region src/internal/implicit-form-submit.ts
 /**
 * Restore HTML “implicit submission” for FACE controls with a shadow native input.
 *
 * Native light-DOM text inputs inside a <form> submit on Enter via the default
 * submitter. Shadow inputs do not — the host must request submit on the schema
-* form (never Craft’s outer #main when nested under the CP form).
+* form (never Craft’s outer #main-form when nested under the CP form).
 *
 * Prefer `pk-implicit-submit` (handled by SchemaFormEngine → handleSubmit) over
 * `HTMLFormElement.requestSubmit()`, which will navigate if the wrong form is
@@ -37,8 +31,6 @@ var NON_IMPLICIT_SUBMIT_INPUT_TYPES = /* @__PURE__ */ new Set([
 	"image",
 	"hidden"
 ]);
-/** Dispatched on the schema <form>; SchemaFormEngine calls handleSubmit(). */
-var PK_IMPLICIT_SUBMIT_EVENT = "pk-implicit-submit";
 var shouldRequestFormSubmitOnEnter = (event, inputType) => {
 	if (event.key !== "Enter" || event.defaultPrevented || event.isComposing) return false;
 	if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return false;
@@ -48,7 +40,7 @@ var shouldRequestFormSubmitOnEnter = (event, inputType) => {
 /**
 * Resolve the form that should receive implicit submit.
 * Inside pk-dialog, prefer the SchemaFormEngine form in the dialog — not Craft’s
-* outer #main form (nested forms make FACE form owner ambiguous / wrong).
+* outer #main-form (nested forms make FACE form owner ambiguous / wrong).
 */
 var resolveSubmitForm = (host) => {
 	const dialog = host.closest?.("pk-dialog");
@@ -57,7 +49,7 @@ var resolveSubmitForm = (host) => {
 		if (dialogForm) return dialogForm;
 	}
 	const associated = host.form;
-	if (associated && associated.id === "main") return host.closest?.("form") !== associated ? host.closest("form") : null;
+	if (associated && associated.id === "main-form") return host.closest?.("form") !== associated ? host.closest("form") : null;
 	return associated;
 };
 /**
@@ -68,18 +60,18 @@ var requestAssociatedFormSubmitOnEnter = (host, event, inputType) => {
 	if (host.disabled || host.readonly) return false;
 	if (!shouldRequestFormSubmitOnEnter(event, inputType)) return false;
 	const form = resolveSubmitForm(host);
-	if (!form || form.id === "main") return false;
-	event.preventDefault();
-	event.stopPropagation();
-	form.dispatchEvent(new CustomEvent(PK_IMPLICIT_SUBMIT_EVENT, {
+	if (!form) return false;
+	if (!!form.dispatchEvent(new CustomEvent("pk-implicit-submit", {
 		bubbles: false,
 		cancelable: true
-	}));
+	}))) return false;
+	event.preventDefault();
+	event.stopPropagation();
 	return true;
 };
 //#endregion
 //#region src/components/input/pk-input.styles.ts
-var pkInputStyles = css`
+var pkInputStyles = i`
     @layer pk-component {
         :host {
             display: block;
@@ -645,11 +637,11 @@ var PkInput = class PkInput extends PkFormAssociatedElement {
 		const showClear = this.withClear && !this.disabled && !this.readonly && this.value.length > 0;
 		const hasStart = this.hasSlotController.test("start");
 		const hasEnd = this.hasSlotController.test("end");
-		return html`
+		return b`
             <div part="form-control" class="form-control">
-                ${hasLabel || hasInstructions ? html`
+                ${hasLabel || hasInstructions ? b`
                         <div part="header" class="form-control__header">
-                            ${hasLabel ? html`
+                            ${hasLabel ? b`
                                     <label
                                         part="label"
                                         class="form-control__label"
@@ -658,9 +650,9 @@ var PkInput = class PkInput extends PkFormAssociatedElement {
                                     >
                                         <slot name="label">${this.label}</slot>
                                     </label>
-                                ` : nothing}
+                                ` : A}
 
-                            ${hasInstructions ? html`
+                            ${hasInstructions ? b`
                                     <p
                                         part="instructions"
                                         class="form-control__instructions"
@@ -669,32 +661,32 @@ var PkInput = class PkInput extends PkFormAssociatedElement {
                                         <slot name="instructions">${this.instructions}</slot>
                                         <slot name="hint"></slot>
                                     </p>
-                                ` : nothing}
+                                ` : A}
                         </div>
-                    ` : nothing}
+                    ` : A}
 
                 <div part="base" class="form-control__input">
-                    ${hasStart ? html`
+                    ${hasStart ? b`
                             <span part="start" class="form-control__start">
                                 <slot name="start"></slot>
                             </span>
-                        ` : html`<slot name="start" hidden></slot>`}
+                        ` : b`<slot name="start" hidden></slot>`}
 
                     <input
                         part="input"
                         class="input"
                         ?data-custom-clear=${this.withClear}
-                        id=${hasLabel ? `${this.inputId}-control` : nothing}
+                        id=${hasLabel ? `${this.inputId}-control` : A}
                         type=${this.type}
-                        .value=${live(this.value)}
-                        placeholder=${this.placeholder || nothing}
-                        pattern=${ifDefined(this.pattern)}
-                        minlength=${ifDefined(this.minlength)}
-                        maxlength=${ifDefined(this.maxlength)}
-                        min=${ifDefined(this.min)}
-                        max=${ifDefined(this.max)}
-                        step=${ifDefined(this.step)}
-                        autocomplete=${ifDefined(this.autocomplete)}
+                        .value=${l(this.value)}
+                        placeholder=${this.placeholder || A}
+                        pattern=${o(this.pattern)}
+                        minlength=${o(this.minlength)}
+                        maxlength=${o(this.maxlength)}
+                        min=${o(this.min)}
+                        max=${o(this.max)}
+                        step=${o(this.step)}
+                        autocomplete=${o(this.autocomplete)}
                         ?disabled=${this.disabled}
                         ?readonly=${this.readonly}
                         ?required=${this.required}
@@ -712,7 +704,7 @@ var PkInput = class PkInput extends PkFormAssociatedElement {
 		}))}
                     />
 
-                    ${showClear ? html`
+                    ${showClear ? b`
                             <button
                                 part="clear-button"
                                 class="icon-button clear-button"
@@ -722,72 +714,70 @@ var PkInput = class PkInput extends PkFormAssociatedElement {
                             >
                                 <slot name="clear-icon">×</slot>
                             </button>
-                        ` : nothing}
+                        ` : A}
 
-                    ${hasEnd ? html`
+                    ${hasEnd ? b`
                             <span part="end" class=${this.endHasAction() ? "form-control__end has-action" : "form-control__end"}>
                                 <slot name="end" @slotchange=${this.handleEndSlotChange}></slot>
                             </span>
-                        ` : html`<slot name="end" hidden></slot>`}
+                        ` : b`<slot name="end" hidden></slot>`}
                 </div>
             </div>
         `;
 	}
 };
-__decorate([query("input")], PkInput.prototype, "input", void 0);
-__decorate([property({ reflect: true })], PkInput.prototype, "type", void 0);
-__decorate([state()], PkInput.prototype, "value", null);
-__decorate([property({
+__decorate([e("input")], PkInput.prototype, "input", void 0);
+__decorate([n({ reflect: true })], PkInput.prototype, "type", void 0);
+__decorate([r()], PkInput.prototype, "value", null);
+__decorate([n({
 	attribute: "value",
 	reflect: true
 })], PkInput.prototype, "defaultValue", void 0);
-__decorate([property({ reflect: true })], PkInput.prototype, "size", void 0);
-__decorate([property()], PkInput.prototype, "label", void 0);
-__decorate([property()], PkInput.prototype, "instructions", void 0);
-__decorate([property({
+__decorate([n({ reflect: true })], PkInput.prototype, "size", void 0);
+__decorate([n()], PkInput.prototype, "label", void 0);
+__decorate([n()], PkInput.prototype, "instructions", void 0);
+__decorate([n({
 	attribute: "with-clear",
 	type: Boolean
 })], PkInput.prototype, "withClear", void 0);
-__decorate([property({ attribute: "clear-label" })], PkInput.prototype, "clearLabel", void 0);
-__decorate([property()], PkInput.prototype, "placeholder", void 0);
-__decorate([property({
+__decorate([n({ attribute: "clear-label" })], PkInput.prototype, "clearLabel", void 0);
+__decorate([n()], PkInput.prototype, "placeholder", void 0);
+__decorate([n({
 	type: Boolean,
 	reflect: true
 })], PkInput.prototype, "readonly", void 0);
-__decorate([property({
+__decorate([n({
 	type: Boolean,
 	reflect: true
 })], PkInput.prototype, "invalid", void 0);
-__decorate([property({
+__decorate([n({
 	type: Boolean,
 	reflect: true,
 	attribute: "fit-cell"
 })], PkInput.prototype, "fitCell", void 0);
-__decorate([property({
+__decorate([n({
 	type: Boolean,
 	reflect: true
 })], PkInput.prototype, "mono", void 0);
-__decorate([property()], PkInput.prototype, "pattern", void 0);
-__decorate([property({ type: Number })], PkInput.prototype, "minlength", void 0);
-__decorate([property({ type: Number })], PkInput.prototype, "maxlength", void 0);
-__decorate([property()], PkInput.prototype, "min", void 0);
-__decorate([property()], PkInput.prototype, "max", void 0);
-__decorate([property()], PkInput.prototype, "step", void 0);
-__decorate([property()], PkInput.prototype, "autocomplete", void 0);
-__decorate([property({
+__decorate([n()], PkInput.prototype, "pattern", void 0);
+__decorate([n({ type: Number })], PkInput.prototype, "minlength", void 0);
+__decorate([n({ type: Number })], PkInput.prototype, "maxlength", void 0);
+__decorate([n()], PkInput.prototype, "min", void 0);
+__decorate([n()], PkInput.prototype, "max", void 0);
+__decorate([n()], PkInput.prototype, "step", void 0);
+__decorate([n()], PkInput.prototype, "autocomplete", void 0);
+__decorate([n({
 	type: Boolean,
 	reflect: true
 })], PkInput.prototype, "autofocus", void 0);
-__decorate([property({
+__decorate([n({
 	attribute: "with-label",
 	type: Boolean
 })], PkInput.prototype, "withLabel", void 0);
-__decorate([property({
+__decorate([n({
 	attribute: "with-instructions",
 	type: Boolean
 })], PkInput.prototype, "withInstructions", void 0);
 PkInput = __decorate([customElement("pk-input")], PkInput);
 //#endregion
 export { PkInput as t };
-
-//# sourceMappingURL=pk-input-OJU_0hYY.js.map

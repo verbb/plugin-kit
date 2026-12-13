@@ -7,7 +7,7 @@ import { t as formControlStyles } from "./form-control.styles-CQ93gnVf.js";
 import { t as PkFormAssociatedElement } from "./pk-form-associated-element-Doh2K3pG.js";
 import { t as MirrorValidator } from "./mirror-validator-BkZlEv1Z.js";
 import { i as uniqueId } from "./focus-DcVUPVqn.js";
-import "./pk-input-OJU_0hYY.js";
+import "./pk-input-BTW_cGgT.js";
 import "./pk-checkbox-BTDm0HfC.js";
 import "./pk-dropdown-item-DPM5KJ--.js";
 import "./pk-dropdown-menu-CxPvOe32.js";
@@ -1408,4 +1408,4 @@ PkTiptapEditor = __decorate([customElement("pk-tiptap-editor")], PkTiptapEditor)
 //#endregion
 export { PkTiptapEditor as t };
 
-//# sourceMappingURL=pk-tiptap-editor-DPXDzNMM.js.map
+//# sourceMappingURL=pk-tiptap-editor-CSDuYUty.js.map

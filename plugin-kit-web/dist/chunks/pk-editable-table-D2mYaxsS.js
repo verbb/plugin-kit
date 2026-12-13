@@ -4,7 +4,7 @@ import { r as state, t as property } from "./decorators-BkErmuYK.js";
 import "./pk-button-Dzt2a5Nc.js";
 import { t as PkFormAssociatedElement } from "./pk-form-associated-element-Doh2K3pG.js";
 import { t as RequiredValidator } from "./required-validator-I58oJGZ3.js";
-import "./pk-input-OJU_0hYY.js";
+import "./pk-input-BTW_cGgT.js";
 import "./pk-checkbox-BTDm0HfC.js";
 import "./pk-select-CjfVfZK9.js";
 import "./pk-option-BsBliBXW.js";
@@ -1763,4 +1763,4 @@ PkEditableTable = __decorate([customElement("pk-editable-table")], PkEditableTab
 //#endregion
 export { nextRowId as a, isCustomColumn as i, BUILTIN_COLUMN_TYPES as n, getCustomCellSlotName as r, PkEditableTable as t };
 
-//# sourceMappingURL=pk-editable-table--4974Vr0.js.map
+//# sourceMappingURL=pk-editable-table-D2mYaxsS.js.map

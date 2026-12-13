@@ -1,4 +1,7 @@
-/** Dispatched on the schema <form>; SchemaFormEngine calls handleSubmit(). */
+/**
+ * Dispatched on the schema <form>; SchemaFormEngine calls handleSubmit(). A
+ * handler claims Enter with preventDefault().
+ */
 declare const PK_IMPLICIT_SUBMIT_EVENT = "pk-implicit-submit";
 type ImplicitSubmitHost = HTMLElement & {
     form: HTMLFormElement | null;
