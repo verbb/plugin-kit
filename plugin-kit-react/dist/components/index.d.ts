@@ -1,6 +1,7 @@
 export * from './DataTable.js';
 export * from './DataTableToolbar.js';
 export * from './Alert.js';
+export * from './Avatar.js';
 export * from './Badge.js';
 export * from './ButtonGroup.js';
 export * from './CopyButton.js';

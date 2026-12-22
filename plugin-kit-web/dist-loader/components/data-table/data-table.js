@@ -1,5 +1,5 @@
 import { n as translatePluginKit } from "../../chunks/translate-DrB3jtbL.js";
-import { a as o$1, c as r, d as o, g as b, h as D, l as n, m as A, r as l, t as c, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
+import { a as o$1, c as r, d as o, g as b, h as D, i as o$2, l as n, m as A, r as l, t as c, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
 import { c as __decorate, l as PkElement } from "../../chunks/pk-base-DljpYl24.js";
 import { T as ellipsis, W as magnifyingGlass, X as slidersOutline, _ as chevronUp, at as xmark, g as chevronRight, h as chevronLeft, k as gripMove, m as chevronDown, q as pen, x as clipboard } from "../../chunks/icons-DwCpnq8R.js";
 import { t as getIcon } from "../../chunks/registry-CJc164pT.js";
@@ -18,6 +18,7 @@ import "../../chunks/pk-button-group-DONKYOzt.js";
 import "../../chunks/pk-popover-53Tt9mnF.js";
 import "../../chunks/pk-option-DIWGJIf7.js";
 import "../../chunks/pk-select-zLqGknQW.js";
+import { n as formatHostDateTime } from "../../chunks/host-date-CWeEH712.js";
 import { t as dataTableStyles } from "../../chunks/styles-pGhrExjl.js";
 //#region src/components/data-table/filter-model.ts
 /** The first operator preserves the original value-only filter semantics. */
@@ -1094,7 +1095,7 @@ var PkDataTable = class PkDataTable extends PkElement {
 			clearTimeout(this.searchTimer);
 			this.searchDraft = void 0;
 			const previous = changed.get("query");
-			this.sortLoading = !this.manualOrder && Boolean(previous?.sort.length && JSON.stringify(previous.sort) !== JSON.stringify(this.query.sort));
+			this.sortLoading = !this.manualOrder && !this.error && Boolean(previous?.sort.length && JSON.stringify(previous.sort) !== JSON.stringify(this.query.sort));
 			if (previous && JSON.stringify([
 				previous.criteria,
 				previous.search,
@@ -1842,13 +1843,29 @@ var PkDataTable = class PkDataTable extends PkElement {
 		}
 		if (column.type === "number" && Number.isFinite(Number(value))) return new Intl.NumberFormat(this.locale || void 0, column.numberOptions).format(Number(value));
 		if (column.type === "date") {
-			const date = value instanceof Date ? value : new Date(dataTableText(value));
-			if (!Number.isFinite(date.getTime())) return "—";
-			return b`<time datetime=${date.toISOString()}
-                >${new Intl.DateTimeFormat(this.locale || void 0, {
-				...this.timeZone ? { timeZone: this.timeZone } : {},
-				...column.dateOptions
-			}).format(date)}</time
+			if (this.locale || this.timeZone || column.dateOptions) {
+				const date = value instanceof Date ? value : new Date(dataTableText(value));
+				if (!Number.isFinite(date.getTime())) return "—";
+				const zone = this.timeZone ? { timeZone: this.timeZone } : {};
+				return b`<time
+                    datetime=${date.toISOString()}
+                    title=${new Intl.DateTimeFormat(this.locale || void 0, {
+					...zone,
+					dateStyle: "short",
+					timeStyle: "short"
+				}).format(date)}
+                    >${new Intl.DateTimeFormat(this.locale || void 0, {
+					...zone,
+					...column.dateOptions
+				}).format(date)}</time
+                >`;
+			}
+			const date = formatHostDateTime(value, column.dateStyle ?? "list");
+			if (!date) return "—";
+			return b`<time
+                datetime=${date.datetime}
+                title=${o$2(column.dateStyle === "full" ? void 0 : date.title)}
+                >${date.text}</time
             >`;
 		}
 		if (column.type === "status") return b`<pk-status-label
@@ -1959,6 +1976,8 @@ var PkDataTable = class PkDataTable extends PkElement {
 		const busy = this.loading || Boolean(this.error);
 		const sorting = this.loading && this.sortLoading;
 		const bodyLoading = this.loading && !sorting;
+		const failed = Boolean(this.error) && !this.loading;
+		const rows = failed ? [] : result.rows;
 		const proxy = this.layout === "index" && !this.hideFooter && this.hasHorizontalOverflow;
 		const paged = this.pagination !== "none";
 		const total = result.total ?? result.rows.length;
@@ -1967,6 +1986,7 @@ var PkDataTable = class PkDataTable extends PkElement {
 			end,
 			total: result.total ?? 0
 		}) : this.text(total === 1 ? "totalOne" : "total", { total });
+		const errorPanel = failed ? b`<pk-state-panel variant="error" .heading=${this.error}><pk-button slot="actions" @click=${() => this.refresh()}>${this.text("retry")}</pk-button></pk-state-panel>` : A;
 		return b`
             ${this.toolbarHost ? A : b`<div class="header-shell" part="header-shell">
                 ${this.renderToolbar()}
@@ -1978,9 +1998,8 @@ var PkDataTable = class PkDataTable extends PkElement {
                 <span role="status" class="sr-only">${this.rowOrderAnnouncement}</span>
             ` : A}
             <div role="status" aria-live="polite" class="sr-only">
-                ${this.loading ? this.text(result.rows.length ? "updating" : "loading") : selected.size ? `${count}. ${this.text("selected", { count: selected.size })}` : count}
+                ${this.loading ? this.text(result.rows.length ? "updating" : "loading") : failed ? this.error : selected.size ? `${count}. ${this.text("selected", { count: selected.size })}` : count}
             </div>
-            ${this.error ? b`<pk-state-panel variant="error" .heading=${this.error}><pk-button slot="actions" @click=${() => this.refresh()}>${this.text("retry")}</pk-button></pk-state-panel>` : A}
             <div class="table-frame">
                 <div
                     class="scroll"
@@ -2017,7 +2036,7 @@ var PkDataTable = class PkDataTable extends PkElement {
                             </tr>
                         </thead>
                         <tbody class=${busy && !sorting ? "busy" : ""} ?inert=${busy} ?data-loading=${bodyLoading}>
-                            ${c(result.rows, (row) => this.key(row), (row) => {
+                            ${c(rows, (row) => this.key(row), (row) => {
 			const actions = this.rowActions?.(row) ?? [];
 			return b`<tr
                                         ?data-selected=${this.selectable && selected.has(this.key(row))}
@@ -2069,8 +2088,9 @@ var PkDataTable = class PkDataTable extends PkElement {
                         ${!result.rows.length ? b`<div class="loading-space" aria-hidden="true"></div>` : A}
                         <div class="loading-indicator" aria-hidden="true"><pk-spinner></pk-spinner></div>
                     ` : A}
-                    ${!result.rows.length && !bodyLoading && !this.error ? b`<slot name="empty"><pk-state-panel .heading=${this.text(this.query.search || Object.keys(this.query.filters).length ? "noResults" : "empty")}></pk-state-panel></slot>` : A}
+                    ${!result.rows.length && !bodyLoading && !failed ? b`<slot name="empty"><pk-state-panel .heading=${this.text(this.query.search || Object.keys(this.query.filters).length ? "noResults" : "empty")}></pk-state-panel></slot>` : A}
                 </div>
+                ${errorPanel}
                 ${this.hideFooter ? A : b`<div class="footer-shell" part="footer-shell">
                               ${proxy ? b`<div class="scrollbar" part="scrollbar" role="region" aria-label=${this.text("scrollColumns", { label: this.label })} tabindex="0" @scroll=${(event) => this.syncHorizontalScroll(event, ".scroll")}><div style=${o$1({ width: `${this.tableScrollWidth}px` })}></div></div>` : A}
                               <div class="footer" part="footer">
@@ -2094,8 +2114,8 @@ var PkDataTable = class PkDataTable extends PkElement {
                                           @click=${() => this.page(1, result)}
                                           >${this.icon(chevronRight)}</pk-button
                                       >
-                                      <span>${count}</span>
-                                  </nav>` : b`<span class="total">${count}</span>`}
+                                      ${failed ? A : b`<span>${count}</span>`}
+                                  </nav>` : failed ? A : b`<span class="total">${count}</span>`}
                                   ${this.selectable ? b`<div
                                                 class="selection"
                                                 part="selection"

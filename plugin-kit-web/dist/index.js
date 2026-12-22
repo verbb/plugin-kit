@@ -9,7 +9,7 @@ import { t as MirrorValidator } from "./chunks/mirror-validator-BkZlEv1Z.js";
 import { t as RequiredValidator } from "./chunks/required-validator-I58oJGZ3.js";
 import { n as getDeepestActiveElement, t as activeElements } from "./chunks/active-elements-739kISON.js";
 import { i as uniqueId, n as createFocusTrap, r as getFocusableElements, t as LiveRegion } from "./chunks/focus-DcVUPVqn.js";
-import { t as PkInput } from "./chunks/pk-input-BTW_cGgT.js";
+import { t as PkInput } from "./chunks/pk-input-CM8Q1LYf.js";
 import { t as PkCheckbox } from "./chunks/pk-checkbox-BTDm0HfC.js";
 import { a as unregisterDismissible, i as registerDismissible, r as isTopDismissible } from "./chunks/dismissible-stack-D_0W3Azi.js";
 import { n as PkRepositionEvent, t as PkPopup } from "./chunks/pk-popup-BhAQq8-2.js";
@@ -27,13 +27,16 @@ import { i as PkCopyEvent, n as resolveCopyValue, r as PkCopyErrorEvent, t as co
 import { t as PkCopyButton } from "./chunks/pk-copy-button-7oheJ8IE.js";
 import { PkIcon } from "./components/icon/pk-icon.js";
 import { t as PkStatePanel } from "./chunks/pk-state-panel-DE2B4F3O.js";
-import { a as dataTableText, c as queryDataTable, i as dataTableCellSlot, l as dataTableLabels, n as persistDataTableView, o as dataTableValue, r as DataTableRequestController, s as defaultDataTableQuery, t as PkDataTable, u as dataTableFilterOperators } from "./chunks/pk-data-table-B8kcwBEp.js";
+import { a as hostDateLabels, i as toHostDate, n as formatHostDateTime } from "./chunks/host-date-C8JR9M6w.js";
+import { a as dataTableText, c as queryDataTable, i as dataTableCellSlot, l as dataTableLabels, n as persistDataTableView, o as dataTableValue, r as DataTableRequestController, s as defaultDataTableQuery, t as PkDataTable, u as dataTableFilterOperators } from "./chunks/pk-data-table-C2jKKfIG.js";
 import { t as PkDialog } from "./chunks/pk-dialog-CwDbc9sJ.js";
 import { PkDataTableToolbar } from "./components/data-table/pk-data-table-toolbar.js";
 import "./components/data-table.js";
 import { n as PkDismissEvent, t as PkAlert } from "./chunks/pk-alert-LzX_WqiY.js";
 import "./components/alert.js";
 import "./components/state-panel.js";
+import { a as avatarSizes, i as avatarInitials, n as avatarColorIndex, o as avatarStyles, r as avatarColors, s as defaultAvatarSize, t as PkAvatar } from "./chunks/pk-avatar-Dn4xQ9ru.js";
+import "./components/avatar.js";
 import { t as PkBadge } from "./chunks/pk-badge-Cnus5jHS.js";
 import "./components/badge.js";
 import { t as PkBrowserFrame } from "./chunks/pk-browser-frame-CJ3vCpNi.js";
@@ -42,7 +45,7 @@ import "./components/button.js";
 import { t as PkButtonGroupSeparator } from "./chunks/pk-button-group-separator-B1a8dP9A.js";
 import { t as PkButtonGroupText } from "./chunks/pk-button-group-text-CWNlZkyV.js";
 import "./components/button-group.js";
-import { a as PkPointSelectEvent, i as PkLegendToggleEvent, t as PkChartElement } from "./chunks/pk-chart-element-C8qER0Oe.js";
+import { a as PkPointSelectEvent, i as PkLegendToggleEvent, t as PkChartElement } from "./chunks/pk-chart-element-a2A_jh9r.js";
 import { PkLineChart } from "./components/chart/pk-line-chart.js";
 import { PkBarChart } from "./components/chart/pk-bar-chart.js";
 import { PkDonutChart } from "./components/chart/pk-donut-chart.js";
@@ -71,7 +74,7 @@ import { t as PkInputGroupInput } from "./chunks/pk-input-group-input-Cm1MoHgN.j
 import { t as PkInputGroupText } from "./chunks/pk-input-group-text-CtyJZ_Kg.js";
 import { t as PkInputGroupTextarea } from "./chunks/pk-input-group-textarea-BxmKGjdt.js";
 import "./components/input-group.js";
-import { t as PkTextarea } from "./chunks/pk-textarea-CpAAH8YI.js";
+import { t as PkTextarea } from "./chunks/pk-textarea-eYxR_7Yd.js";
 import "./components/textarea.js";
 import { t as PkSeparator } from "./chunks/pk-separator-ZkRowI5Y.js";
 import "./components/separator.js";
@@ -93,9 +96,9 @@ import { PkDropdownSeparator } from "./components/dropdown-menu/pk-dropdown-sepa
 import "./components/dropdown-menu.js";
 import { t as PkColorInput } from "./chunks/pk-color-input-nkhf6bmG.js";
 import { t as PkCalendar } from "./chunks/pk-calendar-BiKdGyWw.js";
-import { t as PkDatePicker } from "./chunks/pk-date-picker-VI1dLLTM.js";
+import { t as PkDatePicker } from "./chunks/pk-date-picker-D35WByP-.js";
 import { t as PkTimePicker } from "./chunks/pk-time-picker-DhX_ivOI.js";
-import { a as nextRowId, i as isCustomColumn, n as BUILTIN_COLUMN_TYPES, r as getCustomCellSlotName, t as PkEditableTable } from "./chunks/pk-editable-table-D2mYaxsS.js";
+import { a as nextRowId, i as isCustomColumn, n as BUILTIN_COLUMN_TYPES, r as getCustomCellSlotName, t as PkEditableTable } from "./chunks/pk-editable-table-8H3cyc82.js";
 import "./components/editable-table.js";
 import { t as PkField } from "./chunks/pk-field-BLALsGMm.js";
 import "./components/field.js";
@@ -127,10 +130,10 @@ import "./components/select.js";
 import "./components/time-picker.js";
 import "./components/spinner.js";
 import { t as PkTiptapContent } from "./chunks/pk-tiptap-content-BqgOhwKm.js";
-import { t as PkTiptapEditor } from "./chunks/pk-tiptap-editor-CSDuYUty.js";
+import { t as PkTiptapEditor } from "./chunks/pk-tiptap-editor-CJNUKNhW.js";
 import { t as PkTiptapInput } from "./chunks/pk-tiptap-input-Dw8BreCR.js";
-import { _ as setPortalClassName, a as startLoader, c as setBasePath, d as getPortalClassName, f as getPortalContainer, g as resolvePositionMethod, h as getShadowRootSelectors, i as preventTurboFouce, l as allDefined, m as getPortalTargetForAppend, n as FOUCE_TIMEOUT_MS, o as stopLoader, p as getPortalMountElement, r as discover, s as getBasePath, t as DISCOVERY_COMPLETE_EVENT, u as configurePluginKitWeb, v as setPortalContainer, y as setShadowRootSelectors } from "./chunks/autoloader-7gspwMLO.js";
-import { t as BUNDLER_TAG_IMPORT_PATHS } from "./chunks/component-registry-CRqGnA8q.js";
+import { _ as setPortalClassName, a as startLoader, c as setBasePath, d as getPortalClassName, f as getPortalContainer, g as resolvePositionMethod, h as getShadowRootSelectors, i as preventTurboFouce, l as allDefined, m as getPortalTargetForAppend, n as FOUCE_TIMEOUT_MS, o as stopLoader, p as getPortalMountElement, r as discover, s as getBasePath, t as DISCOVERY_COMPLETE_EVENT, u as configurePluginKitWeb, v as setPortalContainer, y as setShadowRootSelectors } from "./chunks/autoloader-BZNRxYcu.js";
+import { t as BUNDLER_TAG_IMPORT_PATHS } from "./chunks/component-registry-3GULUaew.js";
 import { t as createRegisterComponents } from "./chunks/register-components-CZtpgZe3.js";
 import { registerAll } from "./register.js";
 export * from "@verbb/plugin-kit-icons";
@@ -146,6 +149,7 @@ __reExport(/* @__PURE__ */ __exportAll({
 	PkAfterHideEvent: () => PkAfterHideEvent,
 	PkAfterShowEvent: () => PkAfterShowEvent,
 	PkAlert: () => PkAlert,
+	PkAvatar: () => PkAvatar,
 	PkBadge: () => PkBadge,
 	PkBarChart: () => PkBarChart,
 	PkBrowserFrame: () => PkBrowserFrame,
@@ -237,6 +241,11 @@ __reExport(/* @__PURE__ */ __exportAll({
 	RequiredValidator: () => RequiredValidator,
 	activeElements: () => activeElements,
 	allDefined: () => allDefined,
+	avatarColorIndex: () => avatarColorIndex,
+	avatarColors: () => avatarColors,
+	avatarInitials: () => avatarInitials,
+	avatarSizes: () => avatarSizes,
+	avatarStyles: () => avatarStyles,
 	componentImportPaths: () => BUNDLER_TAG_IMPORT_PATHS,
 	configurePluginKitWeb: () => configurePluginKitWeb,
 	copyToClipboard: () => copyToClipboard,
@@ -249,8 +258,10 @@ __reExport(/* @__PURE__ */ __exportAll({
 	dataTableLabels: () => dataTableLabels,
 	dataTableText: () => dataTableText,
 	dataTableValue: () => dataTableValue,
+	defaultAvatarSize: () => 32,
 	defaultDataTableQuery: () => defaultDataTableQuery,
 	discover: () => discover,
+	formatHostDateTime: () => formatHostDateTime,
 	getBasePath: () => getBasePath,
 	getButtonSpinnerSize: () => getButtonSpinnerSize,
 	getCustomCellSlotName: () => getCustomCellSlotName,
@@ -263,6 +274,7 @@ __reExport(/* @__PURE__ */ __exportAll({
 	getPortalTargetForAppend: () => getPortalTargetForAppend,
 	getShadowRootSelectors: () => getShadowRootSelectors,
 	highlightCode: () => highlightCode,
+	hostDateLabels: () => hostDateLabels,
 	isCustomColumn: () => isCustomColumn,
 	isTopDismissible: () => isTopDismissible,
 	lockBodyScrolling: () => lockBodyScrolling,
@@ -283,12 +295,13 @@ __reExport(/* @__PURE__ */ __exportAll({
 	setShadowRootSelectors: () => setShadowRootSelectors,
 	startLoader: () => startLoader,
 	stopLoader: () => stopLoader,
+	toHostDate: () => toHostDate,
 	tokenizeCode: () => tokenizeCode,
 	uniqueId: () => uniqueId,
 	unlockBodyScrolling: () => unlockBodyScrolling,
 	unregisterDismissible: () => unregisterDismissible
 }), icons_exports);
 //#endregion
-export { ALL_VALUE, BUILTIN_COLUMN_TYPES, CustomErrorValidator, DISCOVERY_COMPLETE_EVENT, DataTableRequestController, FOUCE_TIMEOUT_MS, LiveRegion, MirrorValidator, PkAfterHideEvent, PkAfterShowEvent, PkAlert, PkBadge, PkBarChart, PkBrowserFrame, PkButton, PkButtonGroup, PkButtonGroupSeparator, PkButtonGroupText, PkCalendar, PkChartElement, PkCheckbox, PkCheckboxSelect, PkChoiceCard, PkChoiceCards, PkCodeBlock, PkCodeEditor, PkColorInput, PkCombobox, PkConnect, PkConnectOauth, PkCopyButton, PkCopyErrorEvent, PkCopyEvent, PkCreateEvent, PkDataTable, PkDataTableToolbar, PkDatePicker, PkDialog, PkDismissEvent, PkDonutChart, PkDropdownItem, PkDropdownLabel, PkDropdownMenu, PkDropdownSeparator, PkEditableTable, PkElement, PkField, PkFormAssociatedElement, PkFunnelChart, PkHideEvent, PkIcon, PkInput, PkInputGroup, PkInputGroupAddon, PkInputGroupButton, PkInputGroupInput, PkInputGroupText, PkInputGroupTextarea, PkInvalidEvent, PkLegendToggleEvent, PkLightswitch, PkLineChart, PkMeter, PkOption, PkOptionGroup, PkPointSelectEvent, PkPopover, PkPopup, PkRadio, PkRadioGroup, PkRepositionEvent, PkScrollArea, PkSelect, PkSeparator, PkSetupChecklist, PkSetupStep, PkShowEvent, PkSparkline, PkSpinner, PkStatePanel, PkStatus, PkStatusLabel, PkStepChangeEvent, PkTab, PkTabHeading, PkTabPanel, PkTabs, PkTextarea, PkTimePicker, PkTiptapContent, PkTiptapEditor, PkTiptapInput, PkToggle, PkToggleGroup, PkTooltip, PkWizard, PkWizardCancelEvent, PkWizardFinishEvent, PkWizardStep, RequiredValidator, activeElements, allDefined, BUNDLER_TAG_IMPORT_PATHS as componentImportPaths, configurePluginKitWeb, copyToClipboard, createFocusTrap, createIconElement, createRegisterComponents, createTranslationIconElement, dataTableCellSlot, dataTableFilterOperators, dataTableLabels, dataTableText, dataTableValue, defaultDataTableQuery, discover, getBasePath, getButtonSpinnerSize, getCustomCellSlotName, getDeepestActiveElement, getFocusableElements, getOffset, getPortalClassName, getPortalContainer, getPortalMountElement, getPortalTargetForAppend, getShadowRootSelectors, highlightCode, isCustomColumn, isTopDismissible, lockBodyScrolling, nextRowId, persistDataTableView, preventTurboFouce, queryDataTable, registerAll, registerDismissible, renderIconHtml, resolveCopyValue, resolvePositionMethod, resolveSpinnerVariant, scrollIntoView, setBasePath, setPortalClassName, setPortalContainer, setShadowRootSelectors, startLoader, stopLoader, tokenizeCode, uniqueId, unlockBodyScrolling, unregisterDismissible };
+export { ALL_VALUE, BUILTIN_COLUMN_TYPES, CustomErrorValidator, DISCOVERY_COMPLETE_EVENT, DataTableRequestController, FOUCE_TIMEOUT_MS, LiveRegion, MirrorValidator, PkAfterHideEvent, PkAfterShowEvent, PkAlert, PkAvatar, PkBadge, PkBarChart, PkBrowserFrame, PkButton, PkButtonGroup, PkButtonGroupSeparator, PkButtonGroupText, PkCalendar, PkChartElement, PkCheckbox, PkCheckboxSelect, PkChoiceCard, PkChoiceCards, PkCodeBlock, PkCodeEditor, PkColorInput, PkCombobox, PkConnect, PkConnectOauth, PkCopyButton, PkCopyErrorEvent, PkCopyEvent, PkCreateEvent, PkDataTable, PkDataTableToolbar, PkDatePicker, PkDialog, PkDismissEvent, PkDonutChart, PkDropdownItem, PkDropdownLabel, PkDropdownMenu, PkDropdownSeparator, PkEditableTable, PkElement, PkField, PkFormAssociatedElement, PkFunnelChart, PkHideEvent, PkIcon, PkInput, PkInputGroup, PkInputGroupAddon, PkInputGroupButton, PkInputGroupInput, PkInputGroupText, PkInputGroupTextarea, PkInvalidEvent, PkLegendToggleEvent, PkLightswitch, PkLineChart, PkMeter, PkOption, PkOptionGroup, PkPointSelectEvent, PkPopover, PkPopup, PkRadio, PkRadioGroup, PkRepositionEvent, PkScrollArea, PkSelect, PkSeparator, PkSetupChecklist, PkSetupStep, PkShowEvent, PkSparkline, PkSpinner, PkStatePanel, PkStatus, PkStatusLabel, PkStepChangeEvent, PkTab, PkTabHeading, PkTabPanel, PkTabs, PkTextarea, PkTimePicker, PkTiptapContent, PkTiptapEditor, PkTiptapInput, PkToggle, PkToggleGroup, PkTooltip, PkWizard, PkWizardCancelEvent, PkWizardFinishEvent, PkWizardStep, RequiredValidator, activeElements, allDefined, avatarColorIndex, avatarColors, avatarInitials, avatarSizes, avatarStyles, BUNDLER_TAG_IMPORT_PATHS as componentImportPaths, configurePluginKitWeb, copyToClipboard, createFocusTrap, createIconElement, createRegisterComponents, createTranslationIconElement, dataTableCellSlot, dataTableFilterOperators, dataTableLabels, dataTableText, dataTableValue, defaultAvatarSize, defaultDataTableQuery, discover, formatHostDateTime, getBasePath, getButtonSpinnerSize, getCustomCellSlotName, getDeepestActiveElement, getFocusableElements, getOffset, getPortalClassName, getPortalContainer, getPortalMountElement, getPortalTargetForAppend, getShadowRootSelectors, highlightCode, hostDateLabels, isCustomColumn, isTopDismissible, lockBodyScrolling, nextRowId, persistDataTableView, preventTurboFouce, queryDataTable, registerAll, registerDismissible, renderIconHtml, resolveCopyValue, resolvePositionMethod, resolveSpinnerVariant, scrollIntoView, setBasePath, setPortalClassName, setPortalContainer, setShadowRootSelectors, startLoader, stopLoader, toHostDate, tokenizeCode, uniqueId, unlockBodyScrolling, unregisterDismissible };
 
 //# sourceMappingURL=index.js.map

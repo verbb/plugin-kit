@@ -1,6 +1,6 @@
 import { i as customElement, n as PkElement, t as __decorate } from "../../chunks/decorate-Br_PE9pq.js";
 import { t as property } from "../../chunks/decorators-BkErmuYK.js";
-import { n as resolveHostLocale } from "../../chunks/host-date-Df90G3ns.js";
+import { r as resolveHostLocale } from "../../chunks/host-date-C8JR9M6w.js";
 import { css, html, nothing } from "lit";
 import { unsafeSVG } from "lit/directives/unsafe-svg.js";
 import { styleMap } from "lit/directives/style-map.js";

@@ -2,6 +2,8 @@
 export declare function registerPkAlert(): Promise<void>;
 /** Register `pk-autocomplete` only (async side-effect import). */
 export declare function registerPkAutocomplete(): Promise<void>;
+/** Register `pk-avatar` only (async side-effect import). */
+export declare function registerPkAvatar(): Promise<void>;
 /** Register `pk-badge` only (async side-effect import). */
 export declare function registerPkBadge(): Promise<void>;
 /** Register `pk-bar-chart` only (async side-effect import). */

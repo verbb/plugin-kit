@@ -1,7 +1,7 @@
 import { n as resolveSpinnerVariant, t as getButtonSpinnerSize } from "./chunks/spinner-utils-DXwIxQ6z.js";
 import { t as PkSpinner } from "./chunks/pk-spinner-Bxkn4iVO.js";
 import { t as PkButton } from "./chunks/pk-button-Dzt2a5Nc.js";
-import { t as PkInput } from "./chunks/pk-input-BTW_cGgT.js";
+import { t as PkInput } from "./chunks/pk-input-CM8Q1LYf.js";
 import { t as PkCheckbox } from "./chunks/pk-checkbox-BTDm0HfC.js";
 import { t as PkPopup } from "./chunks/pk-popup-BhAQq8-2.js";
 import { t as PkPopover } from "./chunks/pk-popover-B-AGAtXz.js";
@@ -18,6 +18,8 @@ import { t as PkDialog } from "./chunks/pk-dialog-CwDbc9sJ.js";
 import { t as PkAlert } from "./chunks/pk-alert-LzX_WqiY.js";
 import "./components/alert.js";
 import "./components/state-panel.js";
+import { a as avatarSizes, i as avatarInitials, n as avatarColorIndex, o as avatarStyles, r as avatarColors, s as defaultAvatarSize, t as PkAvatar } from "./chunks/pk-avatar-Dn4xQ9ru.js";
+import "./components/avatar.js";
 import { t as PkBadge } from "./chunks/pk-badge-Cnus5jHS.js";
 import "./components/badge.js";
 import { t as PkBrowserFrame } from "./chunks/pk-browser-frame-CJ3vCpNi.js";
@@ -46,7 +48,7 @@ import { t as PkInputGroupInput } from "./chunks/pk-input-group-input-Cm1MoHgN.j
 import { t as PkInputGroupText } from "./chunks/pk-input-group-text-CtyJZ_Kg.js";
 import { t as PkInputGroupTextarea } from "./chunks/pk-input-group-textarea-BxmKGjdt.js";
 import "./components/input-group.js";
-import { t as PkTextarea } from "./chunks/pk-textarea-CpAAH8YI.js";
+import { t as PkTextarea } from "./chunks/pk-textarea-eYxR_7Yd.js";
 import "./components/textarea.js";
 import { t as PkSeparator } from "./chunks/pk-separator-ZkRowI5Y.js";
 import "./components/separator.js";
@@ -67,9 +69,9 @@ import { PkDropdownSeparator } from "./components/dropdown-menu/pk-dropdown-sepa
 import "./components/dropdown-menu.js";
 import { t as PkColorInput } from "./chunks/pk-color-input-nkhf6bmG.js";
 import { t as PkCalendar } from "./chunks/pk-calendar-BiKdGyWw.js";
-import { t as PkDatePicker } from "./chunks/pk-date-picker-VI1dLLTM.js";
+import { t as PkDatePicker } from "./chunks/pk-date-picker-D35WByP-.js";
 import { t as PkTimePicker } from "./chunks/pk-time-picker-DhX_ivOI.js";
-import { t as PkEditableTable } from "./chunks/pk-editable-table-D2mYaxsS.js";
+import { t as PkEditableTable } from "./chunks/pk-editable-table-8H3cyc82.js";
 import { t as PkField } from "./chunks/pk-field-BLALsGMm.js";
 import "./components/field.js";
 import "./components/popover.js";
@@ -99,9 +101,9 @@ import "./components/select.js";
 import "./components/time-picker.js";
 import "./components/spinner.js";
 import { t as PkTiptapContent } from "./chunks/pk-tiptap-content-BqgOhwKm.js";
-import { t as PkTiptapEditor } from "./chunks/pk-tiptap-editor-CSDuYUty.js";
+import { t as PkTiptapEditor } from "./chunks/pk-tiptap-editor-CJNUKNhW.js";
 import { t as PkTiptapInput } from "./chunks/pk-tiptap-input-Dw8BreCR.js";
-import { t as BUNDLER_TAG_IMPORT_PATHS } from "./chunks/component-registry-CRqGnA8q.js";
+import { t as BUNDLER_TAG_IMPORT_PATHS } from "./chunks/component-registry-3GULUaew.js";
 import { t as createRegisterComponents } from "./chunks/register-components-CZtpgZe3.js";
 import "@verbb/plugin-kit-icons/all.js";
 //#region src/register.ts
@@ -110,6 +112,7 @@ var COMPONENTS = [
 	["pk-state-panel", PkStatePanel],
 	["pk-spinner", PkSpinner],
 	["pk-icon", PkIcon],
+	["pk-avatar", PkAvatar],
 	["pk-badge", PkBadge],
 	["pk-browser-frame", PkBrowserFrame],
 	["pk-button", PkButton],
@@ -176,6 +179,6 @@ function registerAll() {
 	for (const [tag, ctor] of COMPONENTS) if (!customElements.get(tag)) customElements.define(tag, ctor);
 }
 //#endregion
-export { ALL_VALUE, PkAlert, PkBadge, PkBrowserFrame, PkButton, PkButtonGroup, PkButtonGroupSeparator, PkButtonGroupText, PkCalendar, PkCheckbox, PkCheckboxSelect, PkChoiceCard, PkChoiceCards, PkCodeBlock, PkCodeEditor, PkColorInput, PkCombobox, PkConnect, PkConnectOauth, PkCopyButton, PkDatePicker, PkDialog, PkDropdownItem, PkDropdownLabel, PkDropdownMenu, PkDropdownSeparator, PkEditableTable, PkField, PkIcon, PkInput, PkInputGroup, PkInputGroupAddon, PkInputGroupButton, PkInputGroupInput, PkInputGroupText, PkInputGroupTextarea, PkLightswitch, PkOption, PkOptionGroup, PkPopover, PkPopup, PkRadio, PkRadioGroup, PkScrollArea, PkSelect, PkSeparator, PkSetupChecklist, PkSetupStep, PkSpinner, PkStatePanel, PkStatus, PkTab, PkTabHeading, PkTabPanel, PkTabs, PkTextarea, PkTimePicker, PkTiptapContent, PkTiptapEditor, PkTiptapInput, PkToggle, PkToggleGroup, PkTooltip, PkWizard, PkWizardStep, BUNDLER_TAG_IMPORT_PATHS as componentImportPaths, createRegisterComponents, getButtonSpinnerSize, highlightCode, registerAll, resolveSpinnerVariant, tokenizeCode };
+export { ALL_VALUE, PkAlert, PkAvatar, PkBadge, PkBrowserFrame, PkButton, PkButtonGroup, PkButtonGroupSeparator, PkButtonGroupText, PkCalendar, PkCheckbox, PkCheckboxSelect, PkChoiceCard, PkChoiceCards, PkCodeBlock, PkCodeEditor, PkColorInput, PkCombobox, PkConnect, PkConnectOauth, PkCopyButton, PkDatePicker, PkDialog, PkDropdownItem, PkDropdownLabel, PkDropdownMenu, PkDropdownSeparator, PkEditableTable, PkField, PkIcon, PkInput, PkInputGroup, PkInputGroupAddon, PkInputGroupButton, PkInputGroupInput, PkInputGroupText, PkInputGroupTextarea, PkLightswitch, PkOption, PkOptionGroup, PkPopover, PkPopup, PkRadio, PkRadioGroup, PkScrollArea, PkSelect, PkSeparator, PkSetupChecklist, PkSetupStep, PkSpinner, PkStatePanel, PkStatus, PkTab, PkTabHeading, PkTabPanel, PkTabs, PkTextarea, PkTimePicker, PkTiptapContent, PkTiptapEditor, PkTiptapInput, PkToggle, PkToggleGroup, PkTooltip, PkWizard, PkWizardStep, avatarColorIndex, avatarColors, avatarInitials, avatarSizes, avatarStyles, BUNDLER_TAG_IMPORT_PATHS as componentImportPaths, createRegisterComponents, defaultAvatarSize, getButtonSpinnerSize, highlightCode, registerAll, resolveSpinnerVariant, tokenizeCode };
 
 //# sourceMappingURL=register.js.map

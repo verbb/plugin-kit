@@ -1,6 +1,6 @@
 import { _ as i, a as o, d as o$1, g as b, l as n, m as A, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
 import { c as __decorate, l as PkElement } from "../../chunks/pk-base-DljpYl24.js";
-import { n as resolveHostLocale } from "../../chunks/host-date-Df90G3ns.js";
+import { r as resolveHostLocale } from "../../chunks/host-date-CWeEH712.js";
 import { t as createFormatter } from "../../chunks/format-gF_xvdEf.js";
 //#region src/components/chart/pk-meter.ts
 var WARNING_ICON = "<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M10 2l8.5 15h-17zm-.9 5v5h1.8V7zm0 6.5v1.8h1.8v-1.8z\"/></svg>";

@@ -3540,6 +3540,272 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/avatar/pk-avatar.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A person's photo or initials in a circle. Filled initials are someone with an account, in a colour that's theirs\non every screen, and outlined initials are someone without one, such as a guest. An icon stands for something\nthat isn't a person.\n\nIt's decorative and hidden from assistive technology, so always show the person's name beside it.",
+          "name": "PkAvatar",
+          "cssParts": [
+            {
+              "description": "The circle.",
+              "name": "base"
+            },
+            {
+              "description": "The photo, when it's shown.",
+              "name": "photo"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Custom icon, used in place of `icon`.",
+              "name": "icon"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ mode: 'open', delegatesFocus: false, }",
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hasSlotController",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, 'icon')"
+            },
+            {
+              "kind": "field",
+              "name": "fullName",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The person's name, which gives their initials.",
+              "attribute": "full-name"
+            },
+            {
+              "kind": "field",
+              "name": "initials",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Initials to show in place of the ones from `fullName`, such as initials the server worked out.",
+              "attribute": "initials"
+            },
+            {
+              "kind": "field",
+              "name": "userId",
+              "type": {
+                "text": "number | null"
+              },
+              "default": "null",
+              "description": "The Craft user ID of someone with an account, which fills the avatar and picks its colour. Leave it out for\nanyone without an account, including the inactive users Craft Commerce creates for guest customers.",
+              "attribute": "user-id"
+            },
+            {
+              "kind": "field",
+              "name": "photo",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Photo URL. The initials show when there isn't one, or when it doesn't load.",
+              "attribute": "photo"
+            },
+            {
+              "kind": "field",
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Registered icon name, for something that isn't a person. A custom `icon` slot takes precedence.",
+              "attribute": "icon"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "PkAvatarSize"
+              },
+              "default": "32",
+              "description": "Size in pixels: 20, 24, 32 or 48.",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "photoFailed",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "handlePhotoError",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "pkRenderFailed",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false",
+              "description": "When set, subclasses should skip normal render — base shows a minimal error shell.",
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "handleRenderFailure",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "error",
+                  "type": {
+                    "text": "unknown"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "full-name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The person's name, which gives their initials.",
+              "fieldName": "fullName"
+            },
+            {
+              "name": "initials",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Initials to show in place of the ones from `fullName`, such as initials the server worked out.",
+              "fieldName": "initials"
+            },
+            {
+              "name": "user-id",
+              "type": {
+                "text": "number | null"
+              },
+              "default": "null",
+              "description": "The Craft user ID of someone with an account, which fills the avatar and picks its colour. Leave it out for\nanyone without an account, including the inactive users Craft Commerce creates for guest customers.",
+              "fieldName": "userId"
+            },
+            {
+              "name": "photo",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Photo URL. The initials show when there isn't one, or when it doesn't load.",
+              "fieldName": "photo"
+            },
+            {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Registered icon name, for something that isn't a person. A custom `icon` slot takes precedence.",
+              "fieldName": "icon"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "PkAvatarSize"
+              },
+              "default": "32",
+              "description": "Size in pixels: 20, 24, 32 or 48.",
+              "fieldName": "size"
+            }
+          ],
+          "superclass": {
+            "name": "PkElement",
+            "module": "/src/base/pk-element.js"
+          },
+          "dependencies": [
+            {
+              "name": "pk-icon",
+              "description": "Icon for `icon`."
+            }
+          ],
+          "tagName": "pk-avatar",
+          "customElement": true,
+          "events": [
+            {
+              "name": "pk-error",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PkAvatarSize",
+          "declaration": {
+            "name": "PkAvatarSize",
+            "module": "src/components/avatar/pk-avatar.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PkAvatar",
+          "declaration": {
+            "name": "PkAvatar",
+            "module": "src/components/avatar/pk-avatar.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "pk-avatar",
+          "declaration": {
+            "name": "PkAvatar",
+            "module": "src/components/avatar/pk-avatar.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/badge/pk-badge.ts",
       "declarations": [
         {

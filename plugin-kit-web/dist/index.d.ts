@@ -1,6 +1,7 @@
 export * from './components/data-table/index.js';
 export * from './components/alert/index.js';
 export * from './components/state-panel/index.js';
+export * from './components/avatar/index.js';
 export * from './components/badge/index.js';
 export * from './components/browser-frame/index.js';
 export * from './components/button/index.js';
@@ -58,6 +59,8 @@ export { PkStepChangeEvent, PkWizardFinishEvent, PkWizardCancelEvent } from './e
 export type { PkStepChangeDetail, PkWizardDirection } from './events/pk-wizard.js';
 export { copyToClipboard, resolveCopyValue } from './utils/copy-to-clipboard.js';
 export { configurePluginKitWeb, type PluginKitWebConfig } from './utils/config.js';
+export { formatHostDateTime, toHostDate, type HostDateStyle, type HostDateText } from './utils/host-date.js';
+export { hostDateLabels, type HostDateLabels } from './utils/host-date-labels.js';
 export { allDefined, type AllDefinedOptions } from './utilities/defined.js';
 export { discover, DISCOVERY_COMPLETE_EVENT, FOUCE_TIMEOUT_MS, preventTurboFouce, startLoader, stopLoader, } from './utilities/autoloader.js';
 export { getBasePath, setBasePath } from './utilities/base-path.js';
