@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Avatar regression</title>
+</head>
+<body>
+    <div id="fixture"></div>
+    <pk-data-table id="table"></pk-data-table>
+    <script type="module">
+        import '@verbb/plugin-kit-web/tokens.css';
+        import '@verbb/plugin-kit-web/components/avatar/pk-avatar.js';
+        import '@verbb/plugin-kit-web/components/data-table/pk-data-table.js';
+        import * as kit from '@verbb/plugin-kit-web';
+
+        window.kit = {
+            colors: kit.avatarColors, sizes: kit.avatarSizes, styles: kit.avatarStyles, defaultSize: kit.defaultAvatarSize,
+            initials: kit.avatarInitials, colorIndex: kit.avatarColorIndex,
+        };
+
+        const table = document.getElementById('table');
+        table.label = 'Customers';
+        table.rows = [{ id: 1, name: 'Alex Morgan', userId: 12 }];
+        table.columns = [{
+            id: 'name',
+            label: 'Customer',
+            type: 'custom',
+            renderCell: ({ row }) => {
+                const avatar = document.createElement('pk-avatar');
+                avatar.fullName = row.name;
+                avatar.userId = row.userId;
+                return avatar;
+            },
+        }];
+
+        await customElements.whenDefined('pk-avatar');
+        document.body.dataset.ready = 'true';
+    </script>
+</body>
+</html>

@@ -3,6 +3,7 @@ import { componentRegistry } from './data/component-registry.js';
 /** Components with a native web playground renderer in `src/web/mount.ts`. */
 export const WEB_PREVIEW_IDS = new Set([
     'button',
+    'avatar',
     'badge',
     'button-group',
     'spinner',
@@ -130,6 +131,7 @@ export const REACT_ADAPTER_IDS = new Set(componentRegistry.map((entry) => entry.
  * Editable Table has a WC but no Vue facade yet (React-only composite).
  */
 export const VUE_ADAPTER_IDS = new Set([
+    'avatar',
     'badge',
     'button',
     'button-group',

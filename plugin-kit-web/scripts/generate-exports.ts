@@ -29,6 +29,8 @@ const STATIC_EXPORTS = {
     },
     // English source strings for hosts that vendor the `plugin-kit` translation category, such as Verbb Base.
     './translations/plugin-kit.json': './translations/plugin-kit.json',
+    // The avatar's colours and sizes, for hosts that render it on the server, such as Verbb Base.
+    './avatars/avatar.json': './avatars/avatar.json',
     './plugin-kit.loader.js': {
         types: './dist-loader/plugin-kit.loader.d.ts',
         default: './dist-loader/plugin-kit.loader.js',

@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- Added `pk-avatar`, a person's photo or initials in a circle, at 20, 24, 32 or 48px. `user-id` fills the initials in for someone with an account, in one of eight colours that's theirs on every screen, and without it they're outlined, for guests. A photo that doesn't load falls back to the initials, and `icon` shows a grey icon for something that isn't a person.
+- Added `@verbb/plugin-kit-web/avatars/avatar.json`, which lists the avatar's colours and sizes for hosts that render it on the server.
 - Added `formatHostDateTime()`, which formats a date the way Craft's control panel does, in Craft's time zone and the user's short date and time formats. It has `list`, `elapsed`, `full` and `day` styles and returns the text, a full date for a title and an ISO value.
 - Added `dateStyle` to `pk-data-table` date columns, to show a date in one of those styles.
 

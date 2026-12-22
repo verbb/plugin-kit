@@ -7,6 +7,7 @@ import { PkWizard } from './components/wizard/pk-wizard.js';
 import { PkWizardStep } from './components/wizard/pk-wizard-step.js';
 import { PkSetupChecklist } from './components/setup-checklist/pk-setup-checklist.js';
 import { PkSetupStep } from './components/setup-checklist/pk-setup-step.js';
+import { PkAvatar } from './components/avatar/pk-avatar.js';
 import { PkBadge } from './components/badge/pk-badge.js';
 import { PkBrowserFrame } from './components/browser-frame/pk-browser-frame.js';
 import { PkButton } from './components/button/pk-button.js';
@@ -70,6 +71,7 @@ export * from './components/alert/index.js';
 export * from './components/state-panel/index.js';
 export * from './components/wizard/index.js';
 export * from './components/setup-checklist/index.js';
+export * from './components/avatar/index.js';
 export * from './components/badge/index.js';
 export * from './components/browser-frame/index.js';
 export * from './components/button/index.js';
@@ -108,6 +110,7 @@ export * from './components/tiptap/index.js';
 
 export {
     PkAlert,
+    PkAvatar,
     PkBadge,
     PkBrowserFrame,
     PkStatePanel,
@@ -176,6 +179,7 @@ const COMPONENTS: [string, CustomElementConstructor][] = [
     ['pk-state-panel', PkStatePanel],
     ['pk-spinner', PkSpinner],
     ['pk-icon', PkIcon],
+    ['pk-avatar', PkAvatar],
     ['pk-badge', PkBadge],
     ['pk-browser-frame', PkBrowserFrame],
     ['pk-button', PkButton],

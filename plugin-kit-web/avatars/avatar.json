@@ -1,0 +1,45 @@
+{
+    "colors": [
+        "#3b6ea5",
+        "#8a5a2b",
+        "#2f7d4f",
+        "#8a3f7d",
+        "#b0532a",
+        "#237a7a",
+        "#5a4fa3",
+        "#6b7a2a"
+    ],
+    "styles": {
+        "filled": {
+            "color": "#fff"
+        },
+        "outlined": {
+            "color": "hsl(209, 14%, 37%)",
+            "background": "#fff",
+            "border": "hsl(211, 13%, 65%)"
+        },
+        "icon": {
+            "color": "hsl(209, 14%, 37%)",
+            "background": "hsl(212, 30%, 85%)"
+        }
+    },
+    "sizes": {
+        "20": {
+            "fontSize": 9,
+            "iconSize": 12
+        },
+        "24": {
+            "fontSize": 10,
+            "iconSize": 14
+        },
+        "32": {
+            "fontSize": 12,
+            "iconSize": 16
+        },
+        "48": {
+            "fontSize": 17,
+            "iconSize": 24
+        }
+    },
+    "defaultSize": 32
+}

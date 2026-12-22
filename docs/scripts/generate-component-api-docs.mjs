@@ -81,6 +81,7 @@ const PAGE_APIS = {
     'state-panel.md': { tags: ['pk-state-panel'] },
     'status.md': { tags: ['pk-status'] },
     'status-label.md': { tags: ['pk-status-label'] },
+    'avatar.md': { tags: ['pk-avatar'] },
     'badge.md': { tags: ['pk-badge'] },
     'tabs.md': { tags: ['pk-tabs', 'pk-tab', 'pk-tab-heading', 'pk-tab-panel'] },
     'textarea.md': { tags: ['pk-textarea'] },
