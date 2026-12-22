@@ -11,6 +11,7 @@
 
 ### Fixed
 - Fixed `pk-input` swallowing Enter in Craft's edit pages and slideouts, which stopped components that open or select on Enter from receiving it. Enter is now only claimed when the form handles `pk-implicit-submit`.
+- Fixed `pk-data-table` showing a failed load above the table instead of in place of its rows. Rows and record counts from an earlier load are no longer shown with the error, and the error is now announced to screen readers.
 
 ## 2.4.1 - 2026-12-11
 

@@ -213,9 +213,13 @@ export async function testDataTableRowOrder(page) {
     await table.evaluate((el) => { el.loading = true; });
     await settle();
     assert.equal(await table.locator('.row-handle').first().isDisabled(), true);
-    await table.evaluate((el) => { el.loading = false; el.error = 'Save failed'; });
+    // A load error takes the place of the rows, so there is nothing to reorder until it clears.
+    await table.evaluate((el) => { el.loading = false; el.error = 'Load failed'; });
     await settle();
-    assert.equal(await table.locator('.row-handle').first().isDisabled(), true);
+    assert.equal(await table.locator('.row-handle').count(), 0);
+    await table.evaluate((el) => { el.error = ''; });
+    await settle();
+    assert.equal(await table.locator('.row-handle').first().isDisabled(), false);
     await reset();
     await table.evaluate((el) => { el.manualOrder = false; });
     await settle();

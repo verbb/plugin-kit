@@ -373,7 +373,7 @@ In remote mode, return every matching record from the loader or assign them all 
 
 ## Empty and Error States
 
-An empty dataset and a filtered query with no matches have distinct messages. Loading and updating feedback are announced. Failed loads show retry while preventing actions against stale rows. These messages follow the [translation](#translation) rules like every other built-in string. Use the `empty` slot for a product-specific next step.
+An empty dataset and a filtered query with no matches have distinct messages. Loading and updating feedback are announced. A failed load replaces the rows with an error message and a Retry button, and hides the record count until a load succeeds. These messages follow the [translation](#translation) rules like every other built-in string. Use the `empty` slot for a product-specific next step.
 
 <ComponentPreview src="./examples/data-table-empty.preview.web.ts" />
 

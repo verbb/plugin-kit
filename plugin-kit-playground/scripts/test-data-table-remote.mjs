@@ -67,6 +67,28 @@ try {
                 assert.equal(await region.getAttribute('aria-busy'), 'false');
                 assert.equal(await table.locator('.loading-indicator').count(), 0);
             };
+            // A failed load takes the place of the rows, between the column headings and the footer.
+            const failed = async () => {
+                const state = await table.evaluate(el => {
+                    const root = el.shadowRoot;
+                    const box = selector => root.querySelector(selector).getBoundingClientRect();
+                    const frame = box('.table-frame');
+                    const panel = box('pk-state-panel[variant="error"]');
+                    return {
+                        panels: root.querySelectorAll('pk-state-panel').length,
+                        belowHeadings: panel.top >= box('thead').bottom - 1,
+                        aboveFooter: panel.bottom <= box('.footer').top + 1,
+                        insideFrame: panel.left >= frame.left && panel.right <= frame.right,
+                        rows: root.querySelectorAll('tbody tr').length,
+                        count: root.querySelector('.pager').textContent.trim(),
+                        status: root.querySelector('div[role="status"]').textContent.trim(),
+                    };
+                });
+                assert.deepEqual(state, {
+                    panels: 1, belowHeadings: true, aboveFooter: true, insideFrame: true,
+                    rows: 0, count: '', status: 'Unable to load records',
+                });
+            };
             await busy();
             await idle();
             assert.equal(await table.locator('tbody tr').count(), 8);
@@ -126,9 +148,21 @@ try {
             await page.getByLabel('Next response', { exact: true }).selectOption('error');
             await page.getByRole('button', { name: 'Reload current query', exact: true }).click();
             await busy(); await idle();
+            await failed();
             await table.getByRole('button', { name: 'Retry', exact: true }).click();
             await busy(); await idle();
             assert.equal(await table.evaluate(el => el.error), '');
+            assert.equal(await table.locator('pk-state-panel').count(), 0);
+            assert.equal(await table.locator('tbody tr').count(), 8);
+
+            // A failed page change must not leave the previous page's rows under the new page's range.
+            await page.getByLabel('Next response', { exact: true }).selectOption('error');
+            await table.getByRole('button', { name: 'Next', exact: true }).click();
+            await busy(); await idle();
+            await failed();
+            await table.getByRole('button', { name: 'Previous', exact: true }).click();
+            await busy(); await idle();
+            assert.equal(await table.locator('tbody tr').count(), 8);
             await page.getByLabel('Next response', { exact: true }).selectOption('empty');
             await page.getByRole('button', { name: 'Reload current query', exact: true }).click();
             await busy(); await idle();

@@ -1545,6 +1545,9 @@ export class PkDataTable extends PkElement {
         const busy = this.loading || Boolean(this.error);
         const sorting = this.loading && this.sortLoading;
         const bodyLoading = this.loading && !sorting;
+        const failed = Boolean(this.error) && !this.loading;
+        // Rows kept from the last successful load may not match the query that failed.
+        const rows = failed ? [] : result.rows;
         const proxy =
             this.layout === 'index' &&
             !this.hideFooter &&
@@ -1558,6 +1561,10 @@ export class PkDataTable extends PkElement {
                   total: result.total ?? 0,
               })
             : this.text(total === 1 ? 'totalOne' : 'total', { total });
+        // Rendered outside the scroll area, so Retry stays in view when wide columns are scrolled.
+        const errorPanel = failed
+            ? html`<pk-state-panel variant="error" .heading=${this.error}><pk-button slot="actions" @click=${() => this.refresh()}>${this.text('retry')}</pk-button></pk-state-panel>`
+            : nothing;
         return html`
             ${this.toolbarHost ? nothing : html`<div class="header-shell" part="header-shell">
                 ${this.renderToolbar()}
@@ -1569,9 +1576,8 @@ export class PkDataTable extends PkElement {
                 <span role="status" class="sr-only">${this.rowOrderAnnouncement}</span>
             ` : nothing}
             <div role="status" aria-live="polite" class="sr-only">
-                ${this.loading ? this.text(result.rows.length ? 'updating' : 'loading') : selected.size ? `${count}. ${this.text('selected', { count: selected.size })}` : count}
+                ${this.loading ? this.text(result.rows.length ? 'updating' : 'loading') : failed ? this.error : selected.size ? `${count}. ${this.text('selected', { count: selected.size })}` : count}
             </div>
-            ${this.error ? html`<pk-state-panel variant="error" .heading=${this.error}><pk-button slot="actions" @click=${() => this.refresh()}>${this.text('retry')}</pk-button></pk-state-panel>` : nothing}
             <div class="table-frame">
                 <div
                     class="scroll"
@@ -1611,7 +1617,7 @@ export class PkDataTable extends PkElement {
                         </thead>
                         <tbody class=${busy && !sorting ? 'busy' : ''} ?inert=${busy} ?data-loading=${bodyLoading}>
                             ${repeat(
-                                result.rows,
+                                rows,
                                 (row) => this.key(row),
                                 (row) => {
                                     const actions = this.rowActions?.(row) ?? [];
@@ -1685,8 +1691,9 @@ export class PkDataTable extends PkElement {
                         ${!result.rows.length ? html`<div class="loading-space" aria-hidden="true"></div>` : nothing}
                         <div class="loading-indicator" aria-hidden="true"><pk-spinner></pk-spinner></div>
                     ` : nothing}
-                    ${!result.rows.length && !bodyLoading && !this.error ? html`<slot name="empty"><pk-state-panel .heading=${this.text(this.query.search || Object.keys(this.query.filters).length ? 'noResults' : 'empty')}></pk-state-panel></slot>` : nothing}
+                    ${!result.rows.length && !bodyLoading && !failed ? html`<slot name="empty"><pk-state-panel .heading=${this.text(this.query.search || Object.keys(this.query.filters).length ? 'noResults' : 'empty')}></pk-state-panel></slot>` : nothing}
                 </div>
+                ${errorPanel}
                 ${
                     this.hideFooter
                         ? nothing
@@ -1713,8 +1720,8 @@ export class PkDataTable extends PkElement {
                                           @click=${() => this.page(1, result)}
                                           >${this.icon(chevronRight)}</pk-button
                                       >
-                                      <span>${count}</span>
-                                  </nav>` : html`<span class="total">${count}</span>`}
+                                      ${failed ? nothing : html`<span>${count}</span>`}
+                                  </nav>` : failed ? nothing : html`<span class="total">${count}</span>`}
                                   ${
                                       this.selectable
                                           ? html`<div
