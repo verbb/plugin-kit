@@ -1,4 +1,5 @@
 import { html, nothing, render, type PropertyValues } from 'lit';
+import { ifDefined } from 'lit/directives/if-defined.js';
 import { live } from 'lit/directives/live.js';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import {
@@ -35,6 +36,7 @@ import '../status-label/pk-status-label.js';
 import '../state-panel/pk-state-panel.js';
 import '../spinner/pk-spinner.js';
 import '../copy-button/pk-copy-button.js';
+import { formatHostDateTime } from '../../utils/host-date.js';
 import { translatePluginKit } from '../../utils/translate.js';
 import { dataTableStyles } from './styles.js';
 import { DataTableFilterController } from './filter-controller.js';
@@ -1384,11 +1386,25 @@ export class PkDataTable extends PkElement {
                 column.numberOptions,
             ).format(Number(value));
         if (column.type === 'date') {
-            const date =
-                value instanceof Date ? value : new Date(dataTableText(value));
-            if (!Number.isFinite(date.getTime())) return '—';
-            return html`<time datetime=${date.toISOString()}
-                >${new Intl.DateTimeFormat(this.locale || undefined, { ...(this.timeZone ? { timeZone: this.timeZone } : {}), ...column.dateOptions }).format(date)}</time
+            // An explicit locale, time zone or format keeps Intl formatting. Otherwise dates follow Craft's own
+            // formats and time zone, as its element index columns do.
+            if (this.locale || this.timeZone || column.dateOptions) {
+                const date =
+                    value instanceof Date ? value : new Date(dataTableText(value));
+                if (!Number.isFinite(date.getTime())) return '—';
+                const zone = this.timeZone ? { timeZone: this.timeZone } : {};
+                return html`<time
+                    datetime=${date.toISOString()}
+                    title=${new Intl.DateTimeFormat(this.locale || undefined, { ...zone, dateStyle: 'short', timeStyle: 'short' }).format(date)}
+                    >${new Intl.DateTimeFormat(this.locale || undefined, { ...zone, ...column.dateOptions }).format(date)}</time
+                >`;
+            }
+            const date = formatHostDateTime(value, column.dateStyle ?? 'list');
+            if (!date) return '—';
+            return html`<time
+                datetime=${date.datetime}
+                title=${ifDefined(column.dateStyle === 'full' ? undefined : date.title)}
+                >${date.text}</time
             >`;
         }
         if (column.type === 'status')

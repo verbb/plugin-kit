@@ -4,6 +4,10 @@
 
 ### Added
 - Added `formatHostDateTime()`, which formats a date the way Craft's control panel does, in Craft's time zone and the user's short date and time formats. It has `list`, `elapsed`, `full` and `day` styles and returns the text, a full date for a title and an ISO value.
+- Added `dateStyle` to `pk-data-table` date columns, to show a date in one of those styles.
+
+### Changed
+- `pk-data-table` date columns now read like Craft's own date columns in Craft (“4:30 PM”, “Yesterday”, “Thursday”, then the short date), in Craft's time zone, with the full date as their title. Columns with `dateOptions`, or tables with `locale` or `timeZone`, keep Intl formatting and also gain the title.
 
 ### Fixed
 - Fixed `pk-input` swallowing Enter in Craft's edit pages and slideouts, which stopped components that open or select on Enter from receiving it. Enter is now only claimed when the form handles `pk-implicit-submit`.

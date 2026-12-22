@@ -8,6 +8,7 @@ export {
 } from './filter-model.js';
 export { dataTableLabels, type DataTableLabels } from './labels.js';
 import type { TemplateResult } from 'lit';
+import type { HostDateStyle } from '../../utils/host-date.js';
 import type { PkStatusVariant } from '../status/pk-status.js';
 
 export type DataTableRow = Record<string, unknown>;
@@ -47,7 +48,10 @@ export type DataTableColumn = {
     /** Text/custom cells wrap by default; links truncate, and dates/numbers/statuses/handles stay on one line. */
     wrap?: boolean;
     numberOptions?: Intl.NumberFormatOptions;
+    /** Intl options for a date column. Setting them, or the table's `locale` or `timeZone`, formats dates with Intl instead of Craft's formats. */
     dateOptions?: Intl.DateTimeFormatOptions;
+    /** How a date column reads in Craft's formats: `list` (the default), `elapsed`, `full` or `day`. See `formatHostDateTime()`. */
+    dateStyle?: HostDateStyle;
     /** StatusLabel colour defaults to the cell value; the cell value remains the visible badge label. */
     status?: (row: DataTableRow) => PkStatusVariant;
     href?: (row: DataTableRow) => string;

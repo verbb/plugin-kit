@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Host dates</title></head>
+<body><pk-data-table id="craft"></pk-data-table><pk-data-table id="intl"></pk-data-table>
+<script>
+// A stand-in for the date settings Craft gives scripts: Melbourne time, US short formats and a German “Yesterday”.
+window.Craft = {
+    timezone: 'Australia/Melbourne',
+    language: 'en-US',
+    datepickerOptions: { dayNames: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] },
+    timepickerOptions: { timeFormat: 'g:i A', lang: { AM: 'AM', PM: 'PM', am: 'am', pm: 'pm' } },
+    formatDate: (date) => `${date.getMonth() + 1}/${date.getDate()}/${date.getFullYear()}`,
+    t: (category, message) => (category === 'plugin-kit' && message === 'Yesterday' ? 'Gestern' : message),
+};
+</script>
+<script type="module">
+import '@verbb/plugin-kit-web/tokens.css';
+import '@verbb/plugin-kit-web/components/data-table/pk-data-table.js';
+import { formatHostDateTime, hostDateLabels } from '@verbb/plugin-kit-web';
+window.formatHostDateTime = formatHostDateTime;
+window.hostDateLabels = hostDateLabels;
+// The table uses the real clock, so its date is a fixed distance back: a month gives the short date.
+const rows = [{ id: 1, name: 'Recent', at: '2026-12-13T12:00:00Z' }];
+const craft = document.getElementById('craft');
+craft.label = 'Craft dates';
+craft.rows = [{ id: 1, name: 'Recent', at: new Date(Date.now() - 30 * 86400000).toISOString() }];
+craft.columns = [
+    { id: 'name', label: 'Name' },
+    { id: 'at', label: 'Listed', type: 'date' },
+    { id: 'full', label: 'Full', type: 'date', dateStyle: 'full', value: (row) => row.at },
+];
+const intl = document.getElementById('intl');
+intl.label = 'Intl dates';
+intl.rows = rows;
+intl.locale = 'en-AU';
+intl.timeZone = 'Australia/Melbourne';
+intl.columns = [{ id: 'name', label: 'Name' }, { id: 'at', label: 'At', type: 'date', dateOptions: { day: 'numeric', month: 'short' } }];
+</script>
+</body></html>

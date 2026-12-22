@@ -117,8 +117,25 @@ The examples below cover the built-in column types. `text` is the default when `
 | `handle` | Field handles and machine names | Monospaced pill with a copy button for the complete value. |
 | `status` | Approved, Awaiting review and Inactive | `status(row)` maps the visible label to a badge colour and indicator. |
 | `number` | Orders, revenue and conversion | `numberOptions` controls integer, currency and percentage formatting. |
-| `date` | Campaign update dates | `dateOptions`, `locale` and `timeZone` control the displayed date. |
+| `date` | Campaign update dates | Craft's date column format by default. `dateStyle` picks another, and `dateOptions`, `locale` and `timeZone` switch to Intl formatting. See [dates](#dates). |
 | `custom` | Participant name with a secondary email line | `renderCell` or a named cell slot supplies the content. |
+
+### Dates
+
+In Craft, a date column reads like Craft's own date columns: the time for today, “Yesterday”, the weekday within the last week, then the short date. It uses Craft's time zone and the user's short date and time formats rather than the browser's, and its title shows the full date and time with the time zone. A date string without a time zone is read as UTC, as Craft stores dates, and a number is read as a Unix timestamp in seconds.
+
+Set `dateStyle` on the column to show a date another way:
+
+| Style | Reads | Use it for |
+| --- | --- | --- |
+| `list` | “4:30 PM”, “Yesterday”, “Thursday”, then “12/2/2026” | Most tables. This is the default. |
+| `elapsed` | “24 minutes ago”, “Yesterday”, “4 days ago”, then “12/2/2026” | Activity and “last checked” columns. |
+| `full` | “12/14/2026, 4:30 PM AEDT” | Audit logs, where the exact time matters. |
+| `day` | “12/14/2026” | Dates where the time means nothing. |
+
+Setting `dateOptions` on the column, or `locale` or `timeZone` on the table, formats with `Intl.DateTimeFormat` instead, as the [numbers and dates example](#numbers-and-dates) does. Outside Craft, dates use the browser's language and time zone.
+
+The same formatting is available as `formatHostDateTime(value, style)` from `@verbb/plugin-kit-web`, which returns the text, the full date for a `title` and the ISO value for a `datetime` attribute. Its words, such as “Yesterday” and “{count} days ago”, translate through the shared `plugin-kit` category described under [translation](#translation). The time zone abbreviation comes from the browser, so it can read “GMT+11” where Craft says “AEDT”. When the server can format a date, sending the finished text is more exact.
 
 ### Handles
 
