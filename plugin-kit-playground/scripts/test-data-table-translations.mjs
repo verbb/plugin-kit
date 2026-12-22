@@ -53,10 +53,10 @@ try {
         assert.equal(await overridden.getByRole('searchbox', { name: 'Find contacts', exact: true }).count(), 1);
         assert.equal(await overridden.getByRole('navigation', { name: 'Seitennavigation für Contacts', exact: true }).count(), 1);
 
-        // The published file is current with the component's defaults.
+        // The published file is current with the component's defaults, which come first. Other shared strings follow.
         const defaults = await page.evaluate(() => [...new Set(Object.values(window.dataTableLabels))]);
         assert.equal(published.category, 'plugin-kit');
-        assert.deepEqual(published.messages, defaults);
+        assert.deepEqual(published.messages.slice(0, defaults.length), defaults);
 
         assert.deepEqual(errors, []);
     } finally {

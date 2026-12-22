@@ -86,6 +86,13 @@
         "Row move canceled.",
         "Move {label} earlier",
         "Move {label} later",
-        "Sort by {label}"
+        "Sort by {label}",
+        "Just now",
+        "1 minute ago",
+        "{count} minutes ago",
+        "1 hour ago",
+        "{count} hours ago",
+        "Yesterday",
+        "{count} days ago"
     ]
 }

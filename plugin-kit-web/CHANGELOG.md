@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Added
+- Added `formatHostDateTime()`, which formats a date the way Craft's control panel does, in Craft's time zone and the user's short date and time formats. It has `list`, `elapsed`, `full` and `day` styles and returns the text, a full date for a title and an ISO value.
+
 ### Fixed
 - Fixed `pk-input` swallowing Enter in Craft's edit pages and slideouts, which stopped components that open or select on Enter from receiving it. Enter is now only claimed when the form handles `pk-implicit-submit`.
 

@@ -58,6 +58,8 @@ export { PkStepChangeEvent, PkWizardFinishEvent, PkWizardCancelEvent } from './e
 export type { PkStepChangeDetail, PkWizardDirection } from './events/pk-wizard.js';
 export { copyToClipboard, resolveCopyValue } from './utils/copy-to-clipboard.js';
 export { configurePluginKitWeb, type PluginKitWebConfig } from './utils/config.js';
+export { formatHostDateTime, toHostDate, type HostDateStyle, type HostDateText } from './utils/host-date.js';
+export { hostDateLabels, type HostDateLabels } from './utils/host-date-labels.js';
 export { allDefined, type AllDefinedOptions } from './utilities/defined.js';
 export {
     discover,
