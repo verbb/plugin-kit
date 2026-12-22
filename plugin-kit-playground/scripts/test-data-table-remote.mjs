@@ -163,6 +163,17 @@ try {
             await table.getByRole('button', { name: 'Previous', exact: true }).click();
             await busy(); await idle();
             assert.equal(await table.locator('tbody tr').count(), 8);
+
+            // Sorting after a failed first load shows the body spinner, not the empty state.
+            await page.getByLabel('Next response', { exact: true }).selectOption('error');
+            await page.getByRole('button', { name: 'Restart initial load', exact: true }).click();
+            await busy(); await idle();
+            await failed();
+            await table.getByRole('button', { name: 'Sort by Status', exact: true }).click();
+            await busy();
+            assert.equal(await table.locator('pk-state-panel').count(), 0);
+            await idle();
+            assert.equal(await table.locator('tbody tr').count(), 8);
             await page.getByLabel('Next response', { exact: true }).selectOption('empty');
             await page.getByRole('button', { name: 'Reload current query', exact: true }).click();
             await busy(); await idle();

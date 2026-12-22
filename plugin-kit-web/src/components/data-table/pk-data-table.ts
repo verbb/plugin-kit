@@ -315,7 +315,8 @@ export class PkDataTable extends PkElement {
             this.searchDraft = undefined;
             // Also reset selection for externally supplied criteria, including browser history.
             const previous = changed.get('query') as DataTableQuery | undefined;
-            this.sortLoading = !this.manualOrder && Boolean(previous?.sort.length &&
+            // After a failed load there are no current rows to keep visible while sorting.
+            this.sortLoading = !this.manualOrder && !this.error && Boolean(previous?.sort.length &&
                 JSON.stringify(previous.sort) !== JSON.stringify(this.query.sort));
             if (
                 previous &&
