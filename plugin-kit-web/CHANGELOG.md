@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.5.0 - 2026-12-22
+
 ### Added
 - Added `pk-avatar`, a person's photo or initials in a circle, at 20, 24, 32 or 48px. `user-id` fills the initials in for someone with an account, in one of eight colours that's theirs on every screen, and without it they're outlined, for guests. A photo that doesn't load falls back to the initials, and `icon` shows a grey icon for something that isn't a person.
 - Added `@verbb/plugin-kit-web/avatars/avatar.json`, which lists the avatar's colours and sizes for hosts that render it on the server.

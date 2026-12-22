@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.5.0 - 2026-12-22
+
 ### Added
 - Added `Avatar`, a facade over the new `pk-avatar`.
 
