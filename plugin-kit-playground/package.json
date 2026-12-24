@@ -15,6 +15,7 @@
         "test:combobox-active-option": "node scripts/test-combobox-active-option.mjs",
         "test:popover-focus": "node scripts/test-popover-focus.mjs",
         "test:input-enter": "node scripts/test-input-enter.mjs",
+        "test:connect-error": "node scripts/test-connect-error.mjs",
         "test:data-table-remote": "node scripts/test-data-table-remote.mjs",
         "test:data-table": "node scripts/test-data-table.mjs",
         "test:data-table-translations": "node scripts/test-data-table-translations.mjs",

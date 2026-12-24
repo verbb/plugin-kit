@@ -65,6 +65,10 @@ export class PkConnect extends LitElement {
     @property()
     type = '';
 
+    /** Show the browser's JavaScript stack trace in error details. Set only when Craft is in Dev Mode. */
+    @property({ type: Boolean, attribute: 'show-stack' })
+    showStack = false;
+
     @property({ attribute: 'label-connected' })
     labelConnected = 'Connected';
 
@@ -287,7 +291,9 @@ export class PkConnect extends LitElement {
         } catch (error) {
             this.loading = false;
             this.setConnectStatus('error');
-            this.showErrorModal(resolveConnectError(error, this.labels));
+            this.showErrorModal(
+                resolveConnectError(error, this.labels, { showStack: this.showStack }),
+            );
         }
     }
 

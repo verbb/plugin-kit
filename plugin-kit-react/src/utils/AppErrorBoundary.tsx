@@ -13,6 +13,8 @@ export type AppErrorBoundaryProps = {
     copiedLabel?: string;
     copyErrorLabel?: string;
     reloadLabel?: string;
+    /** Include the browser's JavaScript stack trace in the details. Set only when Craft is in Dev Mode. */
+    showStack?: boolean;
     size?: PkStatePanelSize;
     className?: string;
 };
@@ -49,6 +51,7 @@ export class AppErrorBoundary extends Component<AppErrorBoundaryProps, State> {
             copiedLabel,
             copyErrorLabel,
             reloadLabel,
+            showStack,
             size,
             className,
         } = this.props;
@@ -63,6 +66,7 @@ export class AppErrorBoundary extends Component<AppErrorBoundaryProps, State> {
                 copiedLabel={copiedLabel}
                 copyErrorLabel={copyErrorLabel}
                 actionLabel={reloadLabel}
+                showStack={showStack}
                 size={size}
                 onAction={() => {
                     window.location.reload();

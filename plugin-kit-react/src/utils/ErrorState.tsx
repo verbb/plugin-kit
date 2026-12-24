@@ -16,6 +16,8 @@ export type ErrorStateProps = {
     actionLabel?: string | null;
     onAction?: (() => void) | null;
     showDetails?: boolean;
+    /** Include the browser's JavaScript stack trace in the details. Set only when Craft is in Dev Mode. */
+    showStack?: boolean;
     size?: PkStatePanelSize;
     className?: string;
     children?: ReactNode;
@@ -36,11 +38,12 @@ export function ErrorState({
     actionLabel = null,
     onAction = null,
     showDetails = true,
+    showStack = false,
     size = 'default',
     className,
     children = null,
 }: ErrorStateProps) {
-    const resolvedError = error ? getErrorMessage(error) : null;
+    const resolvedError = error ? getErrorMessage(error, undefined, { showStack }) : null;
     const resolvedHeading = heading || resolvedError?.heading || 'Something went wrong';
     const resolvedMessage = message || resolvedError?.text || 'An error has occurred.';
     const resolvedDetailsLabel = detailsLabel || 'Show error details';

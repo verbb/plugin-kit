@@ -1,4 +1,4 @@
-import { getErrorMessage, type ErrorContent } from './forms.js';
+import { getErrorMessage, type ErrorContent, type ErrorMessageOptions } from './forms.js';
 
 export type ConnectStatus = 'connected' | 'disconnected' | 'connecting' | 'error';
 
@@ -194,6 +194,7 @@ export const buildConnectPayload = (
 export const resolveConnectError = (
     sourceError: unknown,
     labels: Pick<ConnectLabels, 'errorHeading' | 'genericError'>,
+    options: ErrorMessageOptions = {},
 ): ErrorContent => {
     if (sourceError == null || sourceError === '') {
         return {
@@ -232,7 +233,11 @@ export const resolveConnectError = (
         };
     }
 
-    const parsed = getErrorMessage(normalized as Parameters<typeof getErrorMessage>[0]);
+    const parsed = getErrorMessage(
+        normalized as Parameters<typeof getErrorMessage>[0],
+        undefined,
+        options,
+    );
 
     if (parsed.text) {
         return parsed;

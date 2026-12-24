@@ -24,6 +24,18 @@ describe('ErrorState', () => {
         );
     });
 
+    it('only shows the browser stack trace when asked', () => {
+        const error = new Error('Request failed');
+        error.stack = 'Error: Request failed\n    at renderBuilder (Builder.tsx:42:7)';
+
+        const hidden = renderToStaticMarkup(<ErrorState error={error} />);
+        const shown = renderToStaticMarkup(<ErrorState error={error} showStack />);
+
+        expect(hidden).toContain('slot="details"');
+        expect(hidden).not.toContain('Builder.tsx:42:7');
+        expect(shown).toContain('Builder.tsx:42:7');
+    });
+
     it('falls back to the error message when no safe message is supplied', () => {
         const markup = renderToStaticMarkup(
             <ErrorState error={new Error('Fallback error message')} />,

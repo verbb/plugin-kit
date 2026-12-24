@@ -37,6 +37,21 @@ describe('AppErrorBoundary', () => {
         expect(markup).toContain('Reload');
     });
 
+    it('only shows the browser stack trace when asked', () => {
+        const error = new Error('Render failed');
+        error.stack = 'Error: Render failed\n    at renderBuilder (Builder.tsx:42:7)';
+
+        const render = (showStack?: boolean) => {
+            const boundary = new AppErrorBoundary({ children: null, showStack });
+            boundary.state = { hasError: true, error };
+
+            return renderToStaticMarkup(boundary.render());
+        };
+
+        expect(render()).not.toContain('Builder.tsx:42:7');
+        expect(render(true)).toContain('Builder.tsx:42:7');
+    });
+
     it('enters the fallback state when React reports a render error', () => {
         const error = new Error('Render failed');
 

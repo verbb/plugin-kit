@@ -76,9 +76,11 @@ Import from **`@verbb/plugin-kit-react/utils`**.
 | Export | Purpose |
 | --- | --- |
 | `AppErrorBoundary` | Class boundary that catches React render/lifecycle errors and paints a fallback. |
-| `ErrorState` | Error adapter over the shared `StatePanel`, with optional stack details. |
+| `ErrorState` | Error adapter over the shared `StatePanel`, with collapsed technical details. |
 
 When `message` is supplied, it remains the user-facing copy. Technical exception details stay collapsed and can be copied for support. Use `copyLabel`, `copiedLabel`, and `copyErrorLabel` to translate the copy control and its status messages.
+
+Details include the error message and any file and line trace in Craft's response. The browser's JavaScript stack trace is hidden unless you set `showStack`. Pass Craft's Dev Mode setting from PHP, so editors on a live site don't see it.
 
 Set `size="sm"` for a compact replacement state or `size="lg"` for a prominent content region. The size is passed through to the shared `StatePanel`, including its details, copy control, and action button.
 
@@ -94,6 +96,7 @@ import { AppErrorBoundary } from '@verbb/plugin-kit-react/utils';
   copiedLabel={Craft.t('my-plugin', 'Error details copied.')}
   copyErrorLabel={Craft.t('my-plugin', 'Copy failed. Select the details and copy them manually.')}
   reloadLabel={Craft.t('my-plugin', 'Reload')}
+  showStack={settings.devMode}
 >
   <App />
 </AppErrorBoundary>

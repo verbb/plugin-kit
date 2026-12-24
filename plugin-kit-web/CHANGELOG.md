@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Added
+- Added a `show-stack` attribute to `pk-connect`, to include the browser's JavaScript stack trace in its error details. Set it only when Craft is in Dev Mode.
+
+### Changed
+- `pk-connect` no longer shows the browser's JavaScript stack trace in its error details by default. Craft's own file and line trace is still shown when the response has one.
+
 ## 2.5.0 - 2026-12-22
 
 ### Added

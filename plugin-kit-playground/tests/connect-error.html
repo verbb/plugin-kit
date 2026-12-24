@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Connect error details</title>
+</head>
+<body>
+    <form id="main-form">
+        <pk-connect id="live" action="test/browser-error"></pk-connect>
+        <pk-connect id="dev" action="test/browser-error" show-stack></pk-connect>
+        <pk-connect id="server" action="test/server-error"></pk-connect>
+    </form>
+    <script type="module">
+        import '@verbb/plugin-kit-web/components/connect/pk-connect.js';
+
+        window.Craft = {
+            // Rejects the way Craft’s Axios wrapper does. Only Dev Mode responses carry a file and line.
+            sendActionRequest: async (method, action) => {
+                const error = new Error('Request failed');
+                error.stack = 'Error: Request failed\n    at browser-stack.js:1:2';
+                error.response = {
+                    data: action === 'test/server-error'
+                        ? { message: 'Not connected', file: '/app/Provider.php', line: 10 }
+                        : { message: 'Not connected' },
+                };
+                throw error;
+            },
+        };
+
+        await customElements.whenDefined('pk-connect');
+        document.body.dataset.ready = 'true';
+    </script>
+</body>
+</html>

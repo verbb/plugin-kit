@@ -6,6 +6,14 @@ export interface ErrorContent {
     traceAsArray: string[];
 }
 
+export type ErrorMessageOptions = {
+    /**
+     * Include the browser's JavaScript stack trace when the server sent no trace.
+     * Hidden by default. Hosts should only turn this on when Craft is in Dev Mode.
+     */
+    showStack?: boolean;
+};
+
 interface ServerError {
     response?: {
         statusText?: string;
@@ -74,7 +82,11 @@ const getErrorText = (error: ServerError | null | undefined): string => {
     return String(error);
 };
 
-const getErrorTrace = (error: ServerError | null | undefined, maxTraceLines: number = 5): { traces: string[], traceAsString: string } => {
+const getErrorTrace = (
+    error: ServerError | null | undefined,
+    maxTraceLines: number,
+    showStack: boolean,
+): { traces: string[], traceAsString: string } => {
     const traces: string[] = [];
 
     if (!error) {
@@ -103,8 +115,9 @@ const getErrorTrace = (error: ServerError | null | undefined, maxTraceLines: num
         }
     }
 
-    // Client-side stack trace - only if there's no server-side trace
-    if (error.stack && traces.length === 0) {
+    // Client-side stack trace - only when the host opts in, and there's no server-side trace.
+    // Craft leaves its own trace out of responses when Dev Mode is off, but the browser always has a stack.
+    if (showStack && error.stack && traces.length === 0) {
         traces.push(error.stack);
     }
 
@@ -114,7 +127,11 @@ const getErrorTrace = (error: ServerError | null | undefined, maxTraceLines: num
     };
 };
 
-export const getErrorMessage = function(error: ServerError | null | undefined, maxTraceLines: number = 5): ErrorContent {
+export const getErrorMessage = function(
+    error: ServerError | null | undefined,
+    maxTraceLines: number = 5,
+    { showStack = false }: ErrorMessageOptions = {},
+): ErrorContent {
     if (error == null) {
         return {
             heading: 'An error has occurred',
@@ -125,7 +142,7 @@ export const getErrorMessage = function(error: ServerError | null | undefined, m
         };
     }
 
-    const { traces, traceAsString } = getErrorTrace(error, maxTraceLines);
+    const { traces, traceAsString } = getErrorTrace(error, maxTraceLines, showStack);
 
     return {
         heading: getErrorHeading(error),

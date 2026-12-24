@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Added
+- Added a `showStack` prop to `ErrorState` and `AppErrorBoundary`, to include the browser's JavaScript stack trace in the error details. Set it only when Craft is in Dev Mode.
+
+### Changed
+- `ErrorState` and `AppErrorBoundary` no longer show the browser's JavaScript stack trace by default. Craft's own file and line trace is still shown when the response has one.
+
 ## 2.5.0 - 2026-12-22
 
 ### Added
