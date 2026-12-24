@@ -21,6 +21,11 @@ export function isTopDismissible(key: object): boolean {
     return dismissibleStack.length > 0 && dismissibleStack[dismissibleStack.length - 1] === key;
 }
 
+/** The topmost open overlay. */
+export function getTopDismissible(): object | undefined {
+    return dismissibleStack[dismissibleStack.length - 1];
+}
+
 /** Overlays registered after `key`, bottom → top. Empty when `key` is not on the stack. */
 export function getDismissiblesAbove(key: object): object[] {
     const index = dismissibleStack.lastIndexOf(key);

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Dialog focus return</title></head>
+<body>
+    <button id="plain" data-opens>Plain button</button>
+
+    <pk-dropdown-menu id="page-menu">
+        <pk-button slot="trigger" id="page-trigger">Actions</pk-button>
+        <pk-dropdown-item id="page-item" data-opens>Change closing time…</pk-dropdown-item>
+        <pk-dropdown-item id="parent-item">
+            More
+            <pk-dropdown-item slot="submenu" id="sub-item" data-opens>Archive…</pk-dropdown-item>
+        </pk-dropdown-item>
+    </pk-dropdown-menu>
+
+    <button id="external-trigger">External</button>
+    <pk-dropdown-menu id="external-menu" for="external-trigger">
+        <pk-dropdown-item id="external-item" data-opens>Rename…</pk-dropdown-item>
+    </pk-dropdown-menu>
+
+    <!-- Stands in for a data table: focusing the host goes to its first field. -->
+    <div id="history"></div>
+
+    <pk-dialog id="dialog" label="Correct vote"><input aria-label="Reason"></pk-dialog>
+    <script type="module">
+        import '@verbb/plugin-kit-web/components/button/pk-button.js';
+        import '@verbb/plugin-kit-web/components/dialog/pk-dialog.js';
+        import '@verbb/plugin-kit-web/components/dropdown-menu/pk-dropdown-item.js';
+        import '@verbb/plugin-kit-web/components/dropdown-menu/pk-dropdown-menu.js';
+
+        const history = document.querySelector('#history').attachShadow({ mode: 'open', delegatesFocus: true });
+        history.innerHTML = `
+            <input aria-label="Search votes">
+            <button id="row-button" data-opens>View</button>
+            <pk-dropdown-menu id="row-menu">
+                <pk-button slot="trigger" id="row-trigger">Row actions</pk-button>
+                <pk-dropdown-item id="row-item" data-opens>Correct…</pk-dropdown-item>
+            </pk-dropdown-menu>
+        `;
+
+        const dialog = document.querySelector('#dialog');
+        // Both ways a host opens a dialog from an item: from its click, before the menu closes, and from its selection.
+        for (const root of [document, history]) {
+            for (const opener of root.querySelectorAll('[data-opens]')) {
+                opener.addEventListener('click', () => { if (window.openOn === 'click') dialog.show(); });
+                opener.addEventListener('pk-select', () => { if (window.openOn === 'select') dialog.show(); });
+            }
+        }
+        window.openOn = 'click';
+
+        // The deepest focused element, named by the nearest host or element with an ID.
+        window.focusedId = () => {
+            let active = document.activeElement;
+            let id = active?.id || active?.getAttribute('aria-label') || active?.localName;
+            while (active?.shadowRoot?.activeElement) {
+                active = active.shadowRoot.activeElement;
+                id = active.id || active.getAttribute('aria-label') || id;
+            }
+            return id;
+        };
+        document.body.dataset.ready = 'true';
+    </script>
+</body>
+</html>

@@ -10,6 +10,7 @@
         "test:nested-overlays:chrome": "HEADLESS=0 CHROME_CHANNEL=chrome node scripts/repro-nested-overlays.mjs",
         "test:editable-table-menu": "node scripts/test-editable-table-menu.mjs",
         "test:control-labels": "node scripts/test-control-labels.mjs",
+        "test:dialog-focus-return": "node scripts/test-dialog-focus-return.mjs",
         "test:form-associated-toggles": "node scripts/test-form-associated-toggles.mjs",
         "test:choice-cards": "node scripts/test-choice-cards.mjs",
         "test:code-block": "node scripts/test-code-block.mjs",

@@ -6,6 +6,7 @@ import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 
 import {
     getDismissiblesAbove,
+    getTopDismissible,
     isTopDismissible,
     registerDismissible,
     unregisterDismissible,
@@ -21,6 +22,7 @@ import {
     type PkOverlaySource,
 } from '../../events/overlay-lifecycle.js';
 import { animateWithClass } from '../../utils/animate-with-class.js';
+import type { PkDropdownMenu } from '../dropdown-menu/pk-dropdown-menu.js';
 import { observeCraftHostModal, type CraftHostModalObserver } from '../../utils/craft-host-modal.js';
 import { pkDialogStyles } from './pk-dialog.styles.js';
 
@@ -49,6 +51,39 @@ const composedContains = (container: Node, node: Node): boolean => {
     }
 
     return false;
+};
+
+const isDropdownMenu = (node: unknown): node is PkDropdownMenu => {
+    return node instanceof HTMLElement && node.localName === 'pk-dropdown-menu';
+};
+
+/** The menu that focus is in, or that's open, as a dialog opens. */
+const openingMenu = (active: HTMLElement | null): PkDropdownMenu | null => {
+    let current: Node | null = active;
+
+    while (current) {
+        if (isDropdownMenu(current)) {
+            return current;
+        }
+
+        current = current.parentNode ?? (current instanceof ShadowRoot ? current.host : null);
+    }
+
+    // Safari doesn't focus a clicked button, so a clicked menu item leaves no focus to go by.
+    const topOverlay = getTopDismissible();
+
+    return isDropdownMenu(topOverlay) ? topOverlay : null;
+};
+
+/**
+ * Where focus goes when a dialog closes: the control that had it, or the menu's trigger when a menu item opened the
+ * dialog, since the menu has closed by then and its items can't take focus.
+ */
+const focusReturnTarget = (): HTMLElement | null => {
+    const active = deepActiveElement();
+    const trigger = openingMenu(active)?.getTrigger();
+
+    return trigger && !(active && composedContains(trigger, active)) ? trigger : active;
 };
 
 /**
@@ -113,7 +148,8 @@ export class PkDialog extends PkElement {
     @state()
     private triggerElement: HTMLElement | null = null;
 
-    private previouslyFocused: HTMLElement | null = null;
+    /** Focus targets for when this closes, best first. The page's own active element stands in for an opener that's gone. */
+    private previouslyFocused: (HTMLElement | null)[] = [];
 
     /** True while demoted from `showModal` so a Craft Garnish modal can stack above. */
     private yieldingToHostModal = false;
@@ -326,10 +362,11 @@ export class PkDialog extends PkElement {
                 return;
             }
 
-            this.addOpenListeners();
+            // Read before this dialog joins the overlay stack, where a menu that opened it is still on top.
             if (!this.dialogElement.open) {
-                this.previouslyFocused = document.activeElement as HTMLElement | null;
+                this.previouslyFocused = [focusReturnTarget(), document.activeElement as HTMLElement | null];
             }
+            this.addOpenListeners();
             this.open = true;
             if (!this.dialogElement.open) {
                 this.dialogElement.showModal();
@@ -423,15 +460,18 @@ export class PkDialog extends PkElement {
         }
 
         const restoreFocus = this.previouslyFocused;
-        this.previouslyFocused = null;
+        this.previouslyFocused = [];
 
-        if (restoreFocus?.isConnected) {
-            window.setTimeout(() => {
-                if (transitionId === this.transitionId && !this.open) {
-                    restoreFocus.focus({ preventScroll: true });
-                }
-            }, 0);
-        }
+        window.setTimeout(() => {
+            if (transitionId === this.transitionId && !this.open) {
+                // An opener that was removed or disabled in the meantime can't take focus.
+                restoreFocus.some((element) => {
+                    element?.focus({ preventScroll: true });
+
+                    return element?.matches(':focus-within');
+                });
+            }
+        }, 0);
 
         this.dispatchEvent(new PkAfterHideEvent());
         this.dispatchEvent(new CustomEvent('pk-open-change', {

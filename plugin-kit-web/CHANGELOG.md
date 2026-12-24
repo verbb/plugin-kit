@@ -11,6 +11,7 @@
 ### Fixed
 - Fixed `pk-input`, `pk-textarea` and `pk-lightswitch` not passing an `aria-label` to the control inside, which left every one of these fields in a `pk-editable-table` row without a name for screen readers.
 - Fixed `pk-lightswitch` being read by screen readers as two controls, a switch and an unnamed checkbox.
+- Fixed keyboard focus being lost, or moving to the wrong field, when closing a `pk-dialog` opened from a menu item or from inside another component. It now returns to the menu's trigger or the control that opened it.
 
 ## 2.5.0 - 2026-12-22
 
