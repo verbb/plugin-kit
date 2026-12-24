@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Editable table focus</title></head>
+<body>
+    <pk-editable-table id="table" add-row-label="Add choice" style="display:block;width:720px"></pk-editable-table>
+    <script type="module">
+        import '@verbb/plugin-kit-web/components/editable-table/pk-editable-table.js';
+
+        const table = document.querySelector('#table');
+        window.resetFixture = async ({ names = ['Alpha', 'Beta', 'Gamma'], columns, ...props } = {}) => {
+            Object.assign(table, { allowAdd: true, maxRows: null, ...props });
+            table.columns = columns ?? [{ name: 'title', label: 'Choice', type: 'text' }];
+            table.rows = names.map((title, index) => ({ _id: `row${index}`, title }));
+            await table.updateComplete;
+        };
+        window.titles = () => table.rows.map((row) => row.title).join('|');
+
+        // The accessible name or text of the focused control, following it into each component.
+        window.focusedName = () => {
+            let active = document.activeElement;
+            let name = active?.localName;
+            while (active) {
+                name = active.getAttribute('aria-label') || (active.localName === 'pk-button' && active.textContent.trim()) || name;
+                active = active.shadowRoot?.activeElement;
+            }
+            return name;
+        };
+        // Where focus is in the table: the row and column of the cell holding it.
+        window.focusedCell = () => {
+            const active = table.shadowRoot.activeElement;
+            const cell = active?.closest('td');
+            const row = cell?.closest('tr');
+            return cell ? [[...row.parentElement.children].indexOf(row), [...row.children].indexOf(cell)].join(',') : null;
+        };
+        await window.resetFixture();
+        document.body.dataset.ready = 'true';
+    </script>
+</body>
+</html>

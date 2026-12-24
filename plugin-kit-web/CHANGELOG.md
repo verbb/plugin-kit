@@ -7,11 +7,13 @@
 
 ### Changed
 - `pk-connect` no longer shows the browser's JavaScript stack trace in its error details by default. Craft's own file and line trace is still shown when the response has one.
+- Adding a row to `pk-editable-table` now moves focus to the row's first built-in field, so you can type straight away. Custom cells are skipped.
 
 ### Fixed
 - Fixed `pk-input`, `pk-textarea` and `pk-lightswitch` not passing an `aria-label` to the control inside, which left every one of these fields in a `pk-editable-table` row without a name for screen readers.
 - Fixed `pk-lightswitch` being read by screen readers as two controls, a switch and an unnamed checkbox.
 - Fixed keyboard focus being lost, or moving to the wrong field, when closing a `pk-dialog` opened from a menu item or from inside another component. It now returns to the menu's trigger or the control that opened it.
+- Fixed keyboard focus being lost after deleting a `pk-editable-table` row. It now moves to the next row's delete button, or to the add button after the last row.
 
 ## 2.5.0 - 2026-12-22
 

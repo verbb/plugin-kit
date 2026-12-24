@@ -30,6 +30,10 @@ Use `thin` checkbox columns or radio-style exclusivity when the table is modelin
 
 Each row's controls are named after the row, so a screen reader can tell rows apart. A row's name is the `title` from `modifyRow` when one is set, otherwise the first text, heading, label, handle or value cell that has a value, otherwise its position. The delete button reads "Delete Phone", the row menu "Actions for Phone" and a cell's control "Status, Phone".
 
+## Keyboard Focus
+
+Adding a row moves focus to its first built-in field. Custom cells are skipped, so focus stays on the add button when every column is custom. Deleting a row moves focus to the next row's delete button, or to the add button after the last row.
+
 <!-- pk-api:begin -->
 
 ## API

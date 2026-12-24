@@ -601,6 +601,24 @@ export class PkEditableTable extends PkFormAssociatedElement {
         this.internalRows = [...this.internalRows, row];
         this.syncGeneratedModesFromRows();
         this.emitChange();
+        void this.focusRowField(String(row._id));
+    }
+
+    private findRow(rowId: string): HTMLTableRowElement | null {
+        return this.renderRoot.querySelector<HTMLTableRowElement>(`tr[data-row-id="${CSS.escape(rowId)}"]`);
+    }
+
+    /**
+     * Focus a new row's first field, so typing goes into the row instead of pressing the add button again.
+     * Custom cells are skipped. Their content is the host's, may only be a button, and can arrive after the row.
+     */
+    private async focusRowField(rowId: string): Promise<void> {
+        await this.updateComplete;
+        const field = this.findRow(rowId)?.querySelector<PkFormAssociatedElement>('.cell-pk-control, .cell-check > *');
+
+        // The field renders after the table does, and has nothing to focus until then.
+        await field?.updateComplete;
+        field?.focus();
     }
 
     /** Insert a blank row at `index` (0 = above first row). No-ops when add is disallowed. */
@@ -623,9 +641,35 @@ export class PkEditableTable extends PkFormAssociatedElement {
             return;
         }
 
+        const rowId = String(this.internalRows[rowIndex]?._id);
         this.internalRows = this.internalRows.filter((_, index) => index !== rowIndex);
         this.syncGeneratedModesFromRows();
         this.emitChange();
+        void this.focusAfterRemoval(rowId, rowIndex);
+    }
+
+    /** The focused Delete button goes with its row, so focus the next row's, or the add button after the last row. */
+    private async focusAfterRemoval(rowId: string, rowIndex: number): Promise<void> {
+        await this.updateComplete;
+
+        // A host that controls `rows` can put the row back, and its button still has focus.
+        if (this.findRow(rowId)) {
+            return;
+        }
+
+        const deleteButtons = this.renderRoot.querySelectorAll<HTMLElement>('.action-delete');
+        const target = deleteButtons[rowIndex]
+            ?? this.renderRoot.querySelector<HTMLElement>('.add-row')
+            ?? deleteButtons[deleteButtons.length - 1];
+
+        target?.focus();
+    }
+
+    /** Focus moves to the next Delete button, so holding Enter would otherwise delete row after row. */
+    private ignoreRepeatedEnter(event: KeyboardEvent): void {
+        if (event.repeat && event.key === 'Enter') {
+            event.preventDefault();
+        }
     }
 
     /**
@@ -1328,6 +1372,7 @@ export class PkEditableTable extends PkFormAssociatedElement {
                                 size="xs"
                                 aria-label=${`Delete ${rowName}`}
                                 ?disabled=${this.disabled}
+                                @keydown=${this.ignoreRepeatedEnter}
                                 @click=${() => { this.removeRow(rowIndex); }}
                             >${unsafeHTML(START_XMARK_ICON)}</pk-button>`
                             : nothing}
