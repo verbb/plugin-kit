@@ -10,6 +10,7 @@
 
 ### Fixed
 - Fixed `pk-input`, `pk-textarea` and `pk-lightswitch` not passing an `aria-label` to the control inside, which left every one of these fields in a `pk-editable-table` row without a name for screen readers.
+- Fixed `pk-lightswitch` being read by screen readers as two controls, a switch and an unnamed checkbox.
 
 ## 2.5.0 - 2026-12-22
 

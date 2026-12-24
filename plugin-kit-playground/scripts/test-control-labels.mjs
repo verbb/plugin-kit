@@ -69,6 +69,9 @@ async function run(engine) {
                 assert.equal(await named(page.locator('#table'), cell), 1);
             });
         }
+        await check('the lightswitch exposes only its switch', async () => {
+            assert.equal(await page.locator('#lightswitch').getByRole('checkbox').count(), 0);
+        });
         for (const { id, role } of controls) {
             await check(`${id} follows a changed and a removed aria-label`, async () => {
                 const host = page.locator(`#${id}`);

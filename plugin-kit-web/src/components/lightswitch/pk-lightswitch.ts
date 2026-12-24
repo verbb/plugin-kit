@@ -204,6 +204,7 @@ export class PkLightswitch extends PkFormAssociatedElement {
         );
         const hasLabel = this.hasLabelContent();
 
+        // The checkbox only backs validation, so it's hidden from screen readers, which would read a second, unnamed control.
         return html`
             <div part="base" class="base">
                 <button
@@ -227,6 +228,7 @@ export class PkLightswitch extends PkFormAssociatedElement {
                     class="input"
                     type="checkbox"
                     tabindex="-1"
+                    aria-hidden="true"
                     .checked=${this.checked}
                     ?disabled=${this.disabled}
                     ?required=${this.required}
