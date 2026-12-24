@@ -89,6 +89,10 @@ export class PkInput extends PkFormAssociatedElement {
     @property()
     label = '';
 
+    /** Accessible name when no visible label is present. */
+    @property({ attribute: 'aria-label' })
+    ariaLabel: string | null = null;
+
     @property()
     instructions = '';
 
@@ -338,6 +342,7 @@ export class PkInput extends PkFormAssociatedElement {
                         ?data-custom-clear=${this.withClear}
                         id=${hasLabel ? `${this.inputId}-control` : nothing}
                         type=${this.type}
+                        aria-label=${this.ariaLabel ?? nothing}
                         .value=${live(this.value)}
                         placeholder=${this.placeholder || nothing}
                         pattern=${ifDefined(this.pattern)}

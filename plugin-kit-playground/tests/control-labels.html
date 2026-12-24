@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Control accessible names</title></head>
+<body>
+    <pk-input id="input" aria-label="Choice, Alpha"></pk-input>
+    <pk-textarea id="textarea" aria-label="Description, Alpha"></pk-textarea>
+    <pk-lightswitch id="lightswitch" aria-label="Visible, Alpha"></pk-lightswitch>
+
+    <pk-input id="labelled-input" label="Email" aria-label="Ignored"></pk-input>
+    <pk-textarea id="labelled-textarea" label="Notes" aria-label="Ignored"></pk-textarea>
+    <pk-lightswitch id="labelled-lightswitch" label="Enabled" aria-label="Ignored"></pk-lightswitch>
+
+    <pk-editable-table id="table" style="display:block;width:720px"></pk-editable-table>
+    <script type="module">
+        import '@verbb/plugin-kit-web/components/editable-table/pk-editable-table.js';
+
+        const table = document.querySelector('#table');
+        table.columns = [
+            { name: 'title', label: 'Choice', type: 'text' },
+            { name: 'votes', label: 'Votes', type: 'number' },
+            { name: 'description', label: 'Description', type: 'textarea' },
+            { name: 'visible', label: 'Visible', type: 'lightswitch' },
+        ];
+        table.rows = [{ _id: 'row0', title: 'Beta', votes: 1, description: '', visible: true }];
+        await table.updateComplete;
+        document.body.dataset.ready = 'true';
+    </script>
+</body>
+</html>

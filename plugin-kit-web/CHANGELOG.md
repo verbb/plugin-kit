@@ -8,6 +8,9 @@
 ### Changed
 - `pk-connect` no longer shows the browser's JavaScript stack trace in its error details by default. Craft's own file and line trace is still shown when the response has one.
 
+### Fixed
+- Fixed `pk-input`, `pk-textarea` and `pk-lightswitch` not passing an `aria-label` to the control inside, which left every one of these fields in a `pk-editable-table` row without a name for screen readers.
+
 ## 2.5.0 - 2026-12-22
 
 ### Added

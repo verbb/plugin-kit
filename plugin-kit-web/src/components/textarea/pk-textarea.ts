@@ -78,6 +78,10 @@ export class PkTextarea extends PkFormAssociatedElement {
     @property()
     label = '';
 
+    /** Accessible name when no visible label is present. */
+    @property({ attribute: 'aria-label' })
+    ariaLabel: string | null = null;
+
     @property()
     instructions = '';
 
@@ -234,6 +238,7 @@ export class PkTextarea extends PkFormAssociatedElement {
                     part="textarea"
                     class="textarea"
                     id=${hasLabel ? `${this.controlId}-control` : nothing}
+                    aria-label=${this.ariaLabel ?? nothing}
                     rows=${ifDefined(this.fitCell ? (this.rows ?? 1) : this.rows)}
                     .value=${live(this.value)}
                     placeholder=${this.placeholder || nothing}

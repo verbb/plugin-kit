@@ -66,6 +66,10 @@ export class PkLightswitch extends PkFormAssociatedElement {
     @property()
     label = '';
 
+    /** Accessible name when no visible label is present. */
+    @property({ attribute: 'aria-label' })
+    ariaLabel: string | null = null;
+
     @property()
     instructions = '';
 
@@ -212,6 +216,7 @@ export class PkLightswitch extends PkFormAssociatedElement {
                     aria-invalid=${this.invalid ? 'true' : nothing}
                     aria-describedby=${hasInstructions ? 'instructions' : nothing}
                     aria-labelledby=${hasLabel ? 'label' : nothing}
+                    aria-label=${!hasLabel ? (this.ariaLabel ?? nothing) : nothing}
                     @click=${this.toggle}
                     @keydown=${this.handleKeyDown}
                 >
