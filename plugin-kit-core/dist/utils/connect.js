@@ -69,7 +69,7 @@ var buildConnectPayload = (values, options = {}) => {
 /**
 * Normalize Craft AJAX / logical failures into dialog-friendly error content.
 */
-var resolveConnectError = (sourceError, labels) => {
+var resolveConnectError = (sourceError, labels, options = {}) => {
 	if (sourceError == null || sourceError === "") return {
 		heading: labels.errorHeading,
 		text: labels.genericError,
@@ -89,7 +89,7 @@ var resolveConnectError = (sourceError, labels) => {
 		data: sourceError.data,
 		statusText: labels.errorHeading
 	} };
-	const parsed = getErrorMessage(normalized);
+	const parsed = getErrorMessage(normalized, void 0, options);
 	if (parsed.text) return parsed;
 	return {
 		heading: labels.errorHeading,

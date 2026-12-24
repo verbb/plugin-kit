@@ -10,6 +10,8 @@ export type AppErrorBoundaryProps = {
     copiedLabel?: string;
     copyErrorLabel?: string;
     reloadLabel?: string;
+    /** Include the browser's JavaScript stack trace in the details. Set only when Craft is in Dev Mode. */
+    showStack?: boolean;
     size?: PkStatePanelSize;
     className?: string;
 };

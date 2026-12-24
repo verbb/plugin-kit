@@ -7,8 +7,8 @@ import { getErrorMessage } from "@verbb/plugin-kit-core";
 * React error adapter over the shared StatePanel component, with optional stack details.
 * Pass translated `heading` / `message` / labels from the host plugin.
 */
-function ErrorState({ error = null, heading = null, message = null, detailsLabel = null, copyLabel = null, copiedLabel = null, copyErrorLabel = null, actionLabel = null, onAction = null, showDetails = true, size = "default", className, children = null }) {
-	const resolvedError = error ? getErrorMessage(error) : null;
+function ErrorState({ error = null, heading = null, message = null, detailsLabel = null, copyLabel = null, copiedLabel = null, copyErrorLabel = null, actionLabel = null, onAction = null, showDetails = true, showStack = false, size = "default", className, children = null }) {
+	const resolvedError = error ? getErrorMessage(error, void 0, { showStack }) : null;
 	const resolvedHeading = heading || resolvedError?.heading || "Something went wrong";
 	const resolvedMessage = message || resolvedError?.text || "An error has occurred.";
 	const resolvedDetailsLabel = detailsLabel || "Show error details";

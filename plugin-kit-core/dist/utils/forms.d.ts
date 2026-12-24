@@ -5,6 +5,13 @@ export interface ErrorContent {
     traceAsString: string;
     traceAsArray: string[];
 }
+export type ErrorMessageOptions = {
+    /**
+     * Include the browser's JavaScript stack trace when the server sent no trace.
+     * Hidden by default. Hosts should only turn this on when Craft is in Dev Mode.
+     */
+    showStack?: boolean;
+};
 interface ServerError {
     response?: {
         statusText?: string;
@@ -22,6 +29,6 @@ interface ServerError {
     message?: string;
     stack?: string;
 }
-export declare const getErrorMessage: (error: ServerError | null | undefined, maxTraceLines?: number) => ErrorContent;
+export declare const getErrorMessage: (error: ServerError | null | undefined, maxTraceLines?: number, { showStack }?: ErrorMessageOptions) => ErrorContent;
 export {};
 //# sourceMappingURL=forms.d.ts.map

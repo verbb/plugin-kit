@@ -24783,6 +24783,16 @@
             },
             {
               "kind": "field",
+              "name": "showStack",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Show the browser's JavaScript stack trace in error details. Set only when Craft is in Dev Mode.",
+              "attribute": "show-stack"
+            },
+            {
+              "kind": "field",
               "name": "labelConnected",
               "type": {
                 "text": "string"
@@ -25112,6 +25122,15 @@
               },
               "default": "''",
               "fieldName": "type"
+            },
+            {
+              "name": "show-stack",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Show the browser's JavaScript stack trace in error details. Set only when Craft is in Dev Mode.",
+              "fieldName": "showStack"
             },
             {
               "name": "label-connected",
@@ -29526,10 +29545,11 @@
               "kind": "field",
               "name": "previouslyFocused",
               "type": {
-                "text": "HTMLElement | null"
+                "text": "(HTMLElement | null)[]"
               },
               "privacy": "private",
-              "default": "null"
+              "default": "[]",
+              "description": "Focus targets for when this closes, best first. The page's own active element stands in for an opener that's gone."
             },
             {
               "kind": "field",
@@ -31994,6 +32014,43 @@
             },
             {
               "kind": "method",
+              "name": "findRow",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLTableRowElement | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "rowId",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "focusRowField",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "rowId",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Focus a new row's first field, so typing goes into the row instead of pressing the add button again.\nCustom cells are skipped. Their content is the host's, may only be a button, and can arrive after the row."
+            },
+            {
+              "kind": "method",
               "name": "insertRowAt",
               "privacy": "private",
               "return": {
@@ -32028,6 +32085,50 @@
                   }
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "focusAfterRemoval",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "rowId",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "rowIndex",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "The focused Delete button goes with its row, so focus the next row's, or the add button after the last row."
+            },
+            {
+              "kind": "method",
+              "name": "ignoreRepeatedEnter",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ],
+              "description": "Focus moves to the next Delete button, so holding Enter would otherwise delete row after row."
             },
             {
               "kind": "method",
@@ -37374,6 +37475,16 @@
             },
             {
               "kind": "field",
+              "name": "ariaLabel",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "description": "Accessible name when no visible label is present.",
+              "attribute": "aria-label"
+            },
+            {
+              "kind": "field",
               "name": "instructions",
               "type": {
                 "text": "string"
@@ -38397,6 +38508,15 @@
               "fieldName": "label"
             },
             {
+              "name": "aria-label",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "description": "Accessible name when no visible label is present.",
+              "fieldName": "ariaLabel"
+            },
+            {
               "name": "instructions",
               "type": {
                 "text": "string"
@@ -38826,6 +38946,16 @@
               },
               "default": "''",
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "ariaLabel",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "description": "Accessible name when no visible label is present.",
+              "attribute": "aria-label"
             },
             {
               "kind": "field",
@@ -39669,6 +39799,15 @@
               },
               "default": "''",
               "fieldName": "label"
+            },
+            {
+              "name": "aria-label",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "description": "Accessible name when no visible label is present.",
+              "fieldName": "ariaLabel"
             },
             {
               "name": "instructions",
@@ -49025,6 +49164,16 @@
             },
             {
               "kind": "field",
+              "name": "ariaLabel",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "description": "Accessible name when no visible label is present.",
+              "attribute": "aria-label"
+            },
+            {
+              "kind": "field",
               "name": "instructions",
               "type": {
                 "text": "string"
@@ -49887,6 +50036,15 @@
               },
               "default": "''",
               "fieldName": "label"
+            },
+            {
+              "name": "aria-label",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "description": "Accessible name when no visible label is present.",
+              "fieldName": "ariaLabel"
             },
             {
               "name": "instructions",

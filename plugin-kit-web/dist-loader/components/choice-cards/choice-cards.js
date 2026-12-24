@@ -2,7 +2,7 @@ import { _ as i, a as o, c as r, g as b, l as n, m as A, o as e, s as e$1, u as 
 import { c as __decorate, i as PkFormAssociatedElement, n as formControlStyles } from "../../chunks/pk-base-DljpYl24.js";
 import { t as HasSlotController } from "../../chunks/has-slot-DJv86HKx.js";
 import { n as readLegacyInstructions, t as hasInstructionContent } from "../../chunks/field-labels-pY-gQDwQ.js";
-import "../../chunks/pk-choice-card-D1kVDYDk.js";
+import "../../chunks/pk-choice-card-SV6sblt_.js";
 //#region src/components/choice-cards/pk-choice-cards.styles.ts
 var pkChoiceCardsStyles = i`
     @layer pk-component {

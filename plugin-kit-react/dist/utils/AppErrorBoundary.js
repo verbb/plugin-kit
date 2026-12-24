@@ -21,7 +21,7 @@ var AppErrorBoundary = class extends Component {
 	}
 	render() {
 		if (!this.state.hasError) return this.props.children;
-		const { heading, message, detailsLabel, copyLabel, copiedLabel, copyErrorLabel, reloadLabel, size, className } = this.props;
+		const { heading, message, detailsLabel, copyLabel, copiedLabel, copyErrorLabel, reloadLabel, showStack, size, className } = this.props;
 		return /* @__PURE__ */ jsx(ErrorState, {
 			error: this.state.error,
 			heading,
@@ -31,6 +31,7 @@ var AppErrorBoundary = class extends Component {
 			copiedLabel,
 			copyErrorLabel,
 			actionLabel: reloadLabel,
+			showStack,
 			size,
 			onAction: () => {
 				window.location.reload();

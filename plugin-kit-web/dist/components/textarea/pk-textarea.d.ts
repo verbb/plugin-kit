@@ -27,6 +27,8 @@ export declare class PkTextarea extends PkFormAssociatedElement {
     defaultValue: string | null;
     size: PkTextareaSize;
     label: string;
+    /** Accessible name when no visible label is present. */
+    ariaLabel: string | null;
     instructions: string;
     readonly: boolean;
     invalid: boolean;

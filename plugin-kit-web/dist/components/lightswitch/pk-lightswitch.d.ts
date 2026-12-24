@@ -27,6 +27,8 @@ export declare class PkLightswitch extends PkFormAssociatedElement {
     size: PkLightswitchSize;
     value: string;
     label: string;
+    /** Accessible name when no visible label is present. */
+    ariaLabel: string | null;
     instructions: string;
     input: HTMLInputElement;
     private switchElement;

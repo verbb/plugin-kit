@@ -35,6 +35,8 @@ export declare class PkInput extends PkFormAssociatedElement {
     defaultValue: string | null;
     size: PkInputSize;
     label: string;
+    /** Accessible name when no visible label is present. */
+    ariaLabel: string | null;
     instructions: string;
     withClear: boolean;
     /** Accessible name for the optional clear button. */

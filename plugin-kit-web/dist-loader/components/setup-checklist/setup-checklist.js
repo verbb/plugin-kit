@@ -1,4 +1,4 @@
-import { n as uniqueId } from "../../chunks/pk-a11y-BvsOWgJb.js";
+import { n as uniqueId } from "../../chunks/pk-a11y-BC8wszdJ.js";
 import { c as r, g as b, l as n, m as A, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
 import { c as __decorate, l as PkElement } from "../../chunks/pk-base-DljpYl24.js";
 import { t as HasSlotController } from "../../chunks/has-slot-DJv86HKx.js";

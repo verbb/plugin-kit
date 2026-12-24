@@ -41,6 +41,7 @@ export declare class PkDialog extends PkElement {
     size: 'default' | 'wide';
     private dialogElement;
     private triggerElement;
+    /** Focus targets for when this closes, best first. The page's own active element stands in for an opener that's gone. */
     private previouslyFocused;
     /** True while demoted from `showModal` so a Craft Garnish modal can stack above. */
     private yieldingToHostModal;

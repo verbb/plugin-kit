@@ -108,9 +108,19 @@ export declare class PkEditableTable extends PkFormAssociatedElement {
     private canAddRow;
     private createEmptyRow;
     private addRow;
+    private findRow;
+    /**
+     * Focus a new row's first field, so typing goes into the row instead of pressing the add button again.
+     * Custom cells are skipped. Their content is the host's, may only be a button, and can arrive after the row.
+     */
+    private focusRowField;
     /** Insert a blank row at `index` (0 = above first row). No-ops when add is disallowed. */
     private insertRowAt;
     private removeRow;
+    /** The focused Delete button goes with its row, so focus the next row's, or the add button after the last row. */
+    private focusAfterRemoval;
+    /** Focus moves to the next Delete button, so holding Enter would otherwise delete row after row. */
+    private ignoreRepeatedEnter;
     /**
      * Craft EditableTable paste: intercept only when the clipboard has tabs/newlines.
      * Listens on the scroll wrapper so events compose out of cell control shadows.

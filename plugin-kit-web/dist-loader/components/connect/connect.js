@@ -4,8 +4,8 @@ import "../../chunks/pk-button-8lpC9GIi.js";
 import "../../chunks/pk-icon-BIU4iDcu.js";
 import "../../chunks/pk-state-panel-BYD5Pa9T.js";
 import "../../chunks/pk-status-s2Fcy8Qf.js";
-import "../../chunks/pk-dialog-BB-_k1Ry.js";
-import { a as sendCpConnectRequest, c as watchCpFormDirty, i as resolveConnectError, n as buildConnectPayload, o as serializeCpForm, r as escapeCpHtml, t as pkConnectStyles } from "../../chunks/pk-connect.styles-CBIwxtGj.js";
+import "../../chunks/pk-dialog-BEmkinbt.js";
+import { a as sendCpConnectRequest, c as watchCpFormDirty, i as resolveConnectError, n as buildConnectPayload, o as serializeCpForm, r as escapeCpHtml, t as pkConnectStyles } from "../../chunks/pk-connect.styles-PODcoUIK.js";
 //#region src/components/connect/pk-connect.ts
 var pkStatusForState = (status) => {
 	if (status === "connected") return "on";
@@ -21,6 +21,7 @@ var PkConnect = class PkConnect extends i {
 		this.sourceId = null;
 		this.idParam = "sourceId";
 		this.type = "";
+		this.showStack = false;
 		this.labelConnected = "Connected";
 		this.labelNotConnected = "Not Connected";
 		this.labelConnecting = "Connecting…";
@@ -174,7 +175,7 @@ var PkConnect = class PkConnect extends i {
 		} catch (error) {
 			this.loading = false;
 			this.setConnectStatus("error");
-			this.showErrorModal(resolveConnectError(error, this.labels));
+			this.showErrorModal(resolveConnectError(error, this.labels, { showStack: this.showStack }));
 		}
 	}
 	render() {
@@ -214,6 +215,10 @@ __decorate([n({ attribute: "form-selector" })], PkConnect.prototype, "formSelect
 __decorate([n({ attribute: "source-id" })], PkConnect.prototype, "sourceId", void 0);
 __decorate([n({ attribute: "id-param" })], PkConnect.prototype, "idParam", void 0);
 __decorate([n()], PkConnect.prototype, "type", void 0);
+__decorate([n({
+	type: Boolean,
+	attribute: "show-stack"
+})], PkConnect.prototype, "showStack", void 0);
 __decorate([n({ attribute: "label-connected" })], PkConnect.prototype, "labelConnected", void 0);
 __decorate([n({ attribute: "label-not-connected" })], PkConnect.prototype, "labelNotConnected", void 0);
 __decorate([n({ attribute: "label-connecting" })], PkConnect.prototype, "labelConnecting", void 0);

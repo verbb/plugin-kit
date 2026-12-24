@@ -16,7 +16,7 @@ var getErrorText = (error) => {
 	if (error.message) return error.message;
 	return String(error);
 };
-var getErrorTrace = (error, maxTraceLines = 5) => {
+var getErrorTrace = (error, maxTraceLines, showStack) => {
 	const traces = [];
 	if (!error) return {
 		traces,
@@ -30,13 +30,13 @@ var getErrorTrace = (error, maxTraceLines = 5) => {
 		const traceItem = traceArray[i];
 		if (traceItem?.file && traceItem?.line) traces.push(`${traceItem.file}:${traceItem.line}`);
 	}
-	if (error.stack && traces.length === 0) traces.push(error.stack);
+	if (showStack && error.stack && traces.length === 0) traces.push(error.stack);
 	return {
 		traces,
 		traceAsString: traces.map(nl2br).join("<br>")
 	};
 };
-var getErrorMessage = function(error, maxTraceLines = 5) {
+var getErrorMessage = function(error, maxTraceLines = 5, { showStack = false } = {}) {
 	if (error == null) return {
 		heading: "An error has occurred",
 		text: "",
@@ -44,7 +44,7 @@ var getErrorMessage = function(error, maxTraceLines = 5) {
 		traceAsString: "",
 		traceAsArray: []
 	};
-	const { traces, traceAsString } = getErrorTrace(error, maxTraceLines);
+	const { traces, traceAsString } = getErrorTrace(error, maxTraceLines, showStack);
 	return {
 		heading: getErrorHeading(error),
 		text: getErrorText(error),

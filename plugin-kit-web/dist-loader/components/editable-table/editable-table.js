@@ -7,16 +7,16 @@ import "../../chunks/pk-button-8lpC9GIi.js";
 import { t as RequiredValidator } from "../../chunks/required-validator-I58oJGZ3.js";
 import "../../chunks/pk-checkbox-DDOON0X7.js";
 import "../../chunks/pk-color-input-CBlOnymj.js";
-import "../../chunks/pk-input-PW5kOI-2.js";
-import "../../chunks/pk-textarea-PgxqgWNJ.js";
+import "../../chunks/pk-input-CFJ_Aomp.js";
+import "../../chunks/pk-textarea-BRmx4tG0.js";
 import "../../chunks/pk-dropdown-item-NWD1JA-4.js";
-import "../../chunks/pk-dropdown-menu-D1BuREzF.js";
-import "../../chunks/pk-lightswitch-CSToXh2d.js";
+import "../../chunks/pk-dropdown-menu-Da5FWQAd.js";
+import "../../chunks/pk-lightswitch-CVEz3fiH.js";
 import "../../chunks/pk-option-DIWGJIf7.js";
-import "../../chunks/pk-select-zLqGknQW.js";
-import "../../chunks/pk-date-picker-wI1p5WQi.js";
-import "../../chunks/pk-combobox-DI98PAQy.js";
-import "../../chunks/pk-time-picker-BKrjA15X.js";
+import "../../chunks/pk-select-DxfMQ5OF.js";
+import "../../chunks/pk-date-picker-tgtpbVFN.js";
+import "../../chunks/pk-combobox-DVbjNISa.js";
+import "../../chunks/pk-time-picker-KsmNIzBD.js";
 //#region src/components/editable-table/editable-table-dnd.ts
 /**
 * Table-native pointer drag for `<pk-editable-table>` rows.
@@ -1175,6 +1175,20 @@ var PkEditableTable = class PkEditableTable extends PkFormAssociatedElement {
 		this.internalRows = [...this.internalRows, row];
 		this.syncGeneratedModesFromRows();
 		this.emitChange();
+		this.focusRowField(String(row._id));
+	}
+	findRow(rowId) {
+		return this.renderRoot.querySelector(`tr[data-row-id="${CSS.escape(rowId)}"]`);
+	}
+	/**
+	* Focus a new row's first field, so typing goes into the row instead of pressing the add button again.
+	* Custom cells are skipped. Their content is the host's, may only be a button, and can arrive after the row.
+	*/
+	async focusRowField(rowId) {
+		await this.updateComplete;
+		const field = this.findRow(rowId)?.querySelector(".cell-pk-control, .cell-check > *");
+		await field?.updateComplete;
+		field?.focus();
 	}
 	/** Insert a blank row at `index` (0 = above first row). No-ops when add is disallowed. */
 	insertRowAt(index) {
@@ -1189,9 +1203,22 @@ var PkEditableTable = class PkEditableTable extends PkFormAssociatedElement {
 	}
 	removeRow(rowIndex) {
 		if (this.disabled || !this.allowDelete) return;
+		const rowId = String(this.internalRows[rowIndex]?._id);
 		this.internalRows = this.internalRows.filter((_, index) => index !== rowIndex);
 		this.syncGeneratedModesFromRows();
 		this.emitChange();
+		this.focusAfterRemoval(rowId, rowIndex);
+	}
+	/** The focused Delete button goes with its row, so focus the next row's, or the add button after the last row. */
+	async focusAfterRemoval(rowId, rowIndex) {
+		await this.updateComplete;
+		if (this.findRow(rowId)) return;
+		const deleteButtons = this.renderRoot.querySelectorAll(".action-delete");
+		(deleteButtons[rowIndex] ?? this.renderRoot.querySelector(".add-row") ?? deleteButtons[deleteButtons.length - 1])?.focus();
+	}
+	/** Focus moves to the next Delete button, so holding Enter would otherwise delete row after row. */
+	ignoreRepeatedEnter(event) {
+		if (event.repeat && event.key === "Enter") event.preventDefault();
 	}
 	/**
 	* Craft EditableTable paste: intercept only when the clipboard has tabs/newlines.
@@ -1663,6 +1690,7 @@ var PkEditableTable = class PkEditableTable extends PkFormAssociatedElement {
                                 size="xs"
                                 aria-label=${`Delete ${rowName}`}
                                 ?disabled=${this.disabled}
+                                @keydown=${this.ignoreRepeatedEnter}
                                 @click=${() => {
 			this.removeRow(rowIndex);
 		}}

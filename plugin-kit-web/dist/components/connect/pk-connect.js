@@ -4,7 +4,7 @@ import "../../chunks/pk-button-Dzt2a5Nc.js";
 import "../../chunks/pk-status-CdiRBRyh.js";
 import "../icon/pk-icon.js";
 import "../../chunks/pk-state-panel-DE2B4F3O.js";
-import "../../chunks/pk-dialog-CwDbc9sJ.js";
+import "../../chunks/pk-dialog-C0C1hA2t.js";
 import { t as pkConnectStyles } from "../../chunks/pk-connect.styles-oKhxa_m2.js";
 import { LitElement, html, nothing } from "lit";
 import { buildConnectPayload, escapeCpHtml, resolveConnectError, sendCpConnectRequest, serializeCpForm, watchCpFormDirty } from "@verbb/plugin-kit-core";
@@ -23,6 +23,7 @@ var PkConnect = class PkConnect extends LitElement {
 		this.sourceId = null;
 		this.idParam = "sourceId";
 		this.type = "";
+		this.showStack = false;
 		this.labelConnected = "Connected";
 		this.labelNotConnected = "Not Connected";
 		this.labelConnecting = "Connecting…";
@@ -176,7 +177,7 @@ var PkConnect = class PkConnect extends LitElement {
 		} catch (error) {
 			this.loading = false;
 			this.setConnectStatus("error");
-			this.showErrorModal(resolveConnectError(error, this.labels));
+			this.showErrorModal(resolveConnectError(error, this.labels, { showStack: this.showStack }));
 		}
 	}
 	render() {
@@ -216,6 +217,10 @@ __decorate([property({ attribute: "form-selector" })], PkConnect.prototype, "for
 __decorate([property({ attribute: "source-id" })], PkConnect.prototype, "sourceId", void 0);
 __decorate([property({ attribute: "id-param" })], PkConnect.prototype, "idParam", void 0);
 __decorate([property()], PkConnect.prototype, "type", void 0);
+__decorate([property({
+	type: Boolean,
+	attribute: "show-stack"
+})], PkConnect.prototype, "showStack", void 0);
 __decorate([property({ attribute: "label-connected" })], PkConnect.prototype, "labelConnected", void 0);
 __decorate([property({ attribute: "label-not-connected" })], PkConnect.prototype, "labelNotConnected", void 0);
 __decorate([property({ attribute: "label-connecting" })], PkConnect.prototype, "labelConnecting", void 0);

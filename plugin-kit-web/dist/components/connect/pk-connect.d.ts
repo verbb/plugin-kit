@@ -18,6 +18,8 @@ export declare class PkConnect extends LitElement {
     /** POST key for the record id (`sourceId` default; Formie uses `id`). */
     idParam: string;
     type: string;
+    /** Show the browser's JavaScript stack trace in error details. Set only when Craft is in Dev Mode. */
+    showStack: boolean;
     labelConnected: string;
     labelNotConnected: string;
     labelConnecting: string;

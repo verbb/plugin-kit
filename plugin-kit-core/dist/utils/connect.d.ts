@@ -1,4 +1,4 @@
-import { ErrorContent } from './forms.js';
+import { ErrorContent, ErrorMessageOptions } from './forms.js';
 export type ConnectStatus = 'connected' | 'disconnected' | 'connecting' | 'error';
 export type ConnectLabels = {
     connected: string;
@@ -44,7 +44,7 @@ export declare const buildConnectPayload: (values: Record<string, string>, optio
 /**
  * Normalize Craft AJAX / logical failures into dialog-friendly error content.
  */
-export declare const resolveConnectError: (sourceError: unknown, labels: Pick<ConnectLabels, "errorHeading" | "genericError">) => ErrorContent;
+export declare const resolveConnectError: (sourceError: unknown, labels: Pick<ConnectLabels, "errorHeading" | "genericError">, options?: ErrorMessageOptions) => ErrorContent;
 export type WatchCpFormDirtyOptions = {
     formSelector?: string;
     /** Nearest ancestor `<form>` when the explicit selector misses. */
