@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.6.0 - 2026-12-25
+
 ### Added
 - Added `ElementSelect`, a facade over the new `pk-element-select`, and `createElementSelectorModal()`.
 

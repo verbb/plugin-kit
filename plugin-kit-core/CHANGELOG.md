@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.6.0 - 2026-12-25
+
 ### Added
 - Added a `showStack` option to `getErrorMessage()`, as its third argument, and to `resolveConnectError()`, to include the browser's JavaScript stack trace. Pass it only when Craft is in Dev Mode.
 

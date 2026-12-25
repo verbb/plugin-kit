@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.6.0 - 2026-12-25
+
 ### Added
 - Added `pk-element-select`, Craft's element select for elements of several types. Its button opens Craft's own element picker with a menu for the element type, and keeps what's picked while moving between sources and types.
 - Added `createElementSelectorModal()`, which opens the same picker from your own button.
