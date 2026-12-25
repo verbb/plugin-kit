@@ -446,6 +446,16 @@
             "import": "./dist/components/editable-table/pk-editable-table.js",
             "default": "./dist/components/editable-table/pk-editable-table.js"
         },
+        "./components/element-select/pk-element-select.js": {
+            "types": "./dist/components/element-select/pk-element-select.d.ts",
+            "import": "./dist/components/element-select/pk-element-select.js",
+            "default": "./dist/components/element-select/pk-element-select.js"
+        },
+        "./components/element-select/pk-element-select": {
+            "types": "./dist/components/element-select/pk-element-select.d.ts",
+            "import": "./dist/components/element-select/pk-element-select.js",
+            "default": "./dist/components/element-select/pk-element-select.js"
+        },
         "./components/field/pk-field.js": {
             "types": "./dist/components/field/pk-field.d.ts",
             "import": "./dist/components/field/pk-field.js",
@@ -1075,6 +1085,16 @@
             "types": "./dist/components/editable-table.d.ts",
             "import": "./dist/components/editable-table.js",
             "default": "./dist/components/editable-table.js"
+        },
+        "./components/element-select.js": {
+            "types": "./dist/components/element-select.d.ts",
+            "import": "./dist/components/element-select.js",
+            "default": "./dist/components/element-select.js"
+        },
+        "./components/element-select": {
+            "types": "./dist/components/element-select.d.ts",
+            "import": "./dist/components/element-select.js",
+            "default": "./dist/components/element-select.js"
         },
         "./components/field.js": {
             "types": "./dist/components/field.d.ts",

@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { dataTableLabels } from '../src/components/data-table/labels.ts';
+import { elementSelectLabels } from '../src/components/element-select/labels.ts';
 import { hostDateLabels } from '../src/utils/host-date-labels.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -12,6 +13,7 @@ const outputPath = path.resolve(__dirname, '../translations/plugin-kit.json');
 // component starts translating its built-in strings, so hosts can vendor the complete list.
 const labelSets: Record<string, Record<string, string>> = {
     dataTable: dataTableLabels,
+    elementSelect: elementSelectLabels,
     hostDate: hostDateLabels,
 };
 

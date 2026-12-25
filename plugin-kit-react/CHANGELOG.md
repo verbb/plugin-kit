@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- Added `ElementSelect`, a facade over the new `pk-element-select`, and `createElementSelectorModal()`.
 - Added a `showStack` prop to `ErrorState` and `AppErrorBoundary`, to include the browser's JavaScript stack trace in the error details. Set it only when Craft is in Dev Mode.
 
 ### Changed

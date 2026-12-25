@@ -23,6 +23,7 @@
         "test:data-table": "node scripts/test-data-table.mjs",
         "test:data-table-translations": "node scripts/test-data-table-translations.mjs",
         "test:host-date": "node scripts/test-host-date.mjs",
+        "test:element-select": "node scripts/test-element-select.mjs",
         "test:avatar": "node scripts/test-avatar.mjs",
         "test:charts": "node scripts/test-charts.mjs"
     },

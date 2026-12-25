@@ -33,6 +33,7 @@ import { PkDropdownMenu } from './components/dropdown-menu/pk-dropdown-menu.js';
 import { PkDropdownItem } from './components/dropdown-menu/pk-dropdown-item.js';
 import { PkDropdownSeparator } from './components/dropdown-menu/pk-dropdown-separator.js';
 import { PkEditableTable } from './components/editable-table/pk-editable-table.js';
+import { PkElementSelect } from './components/element-select/pk-element-select.js';
 import { PkField } from './components/field/pk-field.js';
 import { PkIcon } from './components/icon/pk-icon.js';
 import { PkInput } from './components/input/pk-input.js';
@@ -136,6 +137,7 @@ export {
     PkDropdownItem,
     PkDropdownSeparator,
     PkEditableTable,
+    PkElementSelect,
     PkField,
     PkIcon,
     PkInput,
@@ -217,6 +219,7 @@ const COMPONENTS: [string, CustomElementConstructor][] = [
     ['pk-dropdown-separator', PkDropdownSeparator],
     ['pk-dropdown-menu', PkDropdownMenu],
     ['pk-editable-table', PkEditableTable],
+    ['pk-element-select', PkElementSelect],
     ['pk-popover', PkPopover],
     ['pk-tooltip', PkTooltip],
     ['pk-radio', PkRadio],

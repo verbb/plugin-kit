@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- Added `pk-element-select`, Craft's element select for elements of several types. Its button opens Craft's own element picker with a menu for the element type, and keeps what's picked while moving between sources and types.
+- Added `createElementSelectorModal()`, which opens the same picker from your own button.
 - Added a `show-stack` attribute to `pk-connect`, to include the browser's JavaScript stack trace in its error details. Set it only when Craft is in Dev Mode.
 
 ### Changed

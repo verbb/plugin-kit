@@ -160,6 +160,11 @@ export async function registerPkEditableTable(): Promise<void> {
     await import('./components/editable-table/pk-editable-table.js');
 }
 
+/** Register `pk-element-select` only (async side-effect import). */
+export async function registerPkElementSelect(): Promise<void> {
+    await import('./components/element-select/pk-element-select.js');
+}
+
 /** Register `pk-field` only (async side-effect import). */
 export async function registerPkField(): Promise<void> {
     await import('./components/field/pk-field.js');
