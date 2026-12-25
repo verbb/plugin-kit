@@ -801,6 +801,9 @@ export class PkImageBrowser extends PkFormAssociatedElement {
     };
 
     private handleSearchInput = (event: Event): void => {
+        // Typing a search isn't a change of value, so keep the native event from reaching the host's listeners.
+        event.stopPropagation();
+
         if (this.loading) {
             return;
         }

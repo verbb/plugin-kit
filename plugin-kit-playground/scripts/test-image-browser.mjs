@@ -95,6 +95,15 @@ async function run(engine) {
             await event('hidden');
             assert.equal((await state()).open, false);
         });
+        await check('searching is not reported as a change, but choosing is', async () => {
+            await open();
+            await page.keyboard.type('star 12');
+            assert.deepEqual(await page.evaluate(() => window.inputs), [], 'input events while searching');
+            await page.keyboard.press('ArrowDown');
+            await page.keyboard.press('Enter');
+            await event('hidden');
+            assert.deepEqual(await page.evaluate(() => window.inputs), ['star-12'], 'input events after choosing');
+        });
         assert.deepEqual(errors, [], 'no browser exceptions');
     } finally {
         await browser.close();
