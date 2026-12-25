@@ -165,20 +165,20 @@ try {
                 .click();
             const filterDialog = table.locator('.filter-dialog');
             await filterDialog
-                .getByRole('button', { name: 'Add a filter', exact: true })
+                .getByRole('combobox', { name: 'Add a filter', exact: true })
                 .click();
             await filterDialog
                 .locator('.add-filter')
                 .getByRole('option', { name: 'Status', exact: true })
                 .click();
             await filterDialog
-                .getByRole('button', { name: 'Status', exact: true })
+                .getByRole('combobox', { name: 'Status', exact: true })
                 .click();
             await filterDialog
                 .getByRole('option', { name: 'Pending', exact: true })
                 .click();
             await filterDialog
-                .getByRole('button', { name: 'Add a filter', exact: true })
+                .getByRole('combobox', { name: 'Add a filter', exact: true })
                 .click();
             await filterDialog
                 .locator('.add-filter')
@@ -332,7 +332,7 @@ try {
                     .isVisible(),
             );
             await table
-                .getByRole('button', { name: 'Sort by', exact: true })
+                .getByRole('combobox', { name: 'Sort by', exact: true })
                 .click();
             await table
                 .getByRole('option', { name: 'Participant', exact: true })
@@ -444,7 +444,7 @@ try {
                 { id: 'subscribers', direction: 'desc' },
             ]);
             await plain
-                .getByRole('button', { name: 'Sort by', exact: true })
+                .getByRole('combobox', { name: 'Sort by', exact: true })
                 .click();
             assert.equal(
                 await plain

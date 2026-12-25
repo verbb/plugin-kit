@@ -63,7 +63,7 @@ try {
                 </pk-select>`;
                 await document.querySelector('pk-select').updateComplete;
             });
-            const trigger = page.getByRole('button', { name: 'Direction', exact: true });
+            const trigger = page.getByRole('combobox', { name: 'Direction', exact: true });
             assert.equal((await trigger.innerText()).replace(/\s/g, ''), '↘Downright', 'initial trigger shows the decoration once');
             await trigger.click();
             await page.getByRole('option', { name: 'Up', exact: true }).click();

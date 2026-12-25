@@ -6,6 +6,9 @@
     <pk-textarea id="textarea" aria-label="Description, Alpha"></pk-textarea>
     <pk-lightswitch id="lightswitch" aria-label="Visible, Alpha"></pk-lightswitch>
 
+    <pk-select id="select" aria-label="Colour, Alpha" value="green"><pk-option value="red">Red</pk-option><pk-option value="green">Green</pk-option></pk-select>
+    <pk-select id="unlabelled-select" value="green"><pk-option value="red">Red</pk-option><pk-option value="green">Green</pk-option></pk-select>
+
     <pk-input id="labelled-input" label="Email" aria-label="Ignored"></pk-input>
     <pk-textarea id="labelled-textarea" label="Notes" aria-label="Ignored"></pk-textarea>
     <pk-lightswitch id="labelled-lightswitch" label="Enabled" aria-label="Ignored"></pk-lightswitch>
@@ -13,6 +16,8 @@
     <pk-editable-table id="table" style="display:block;width:720px"></pk-editable-table>
     <script type="module">
         import '@verbb/plugin-kit-web/components/editable-table/pk-editable-table.js';
+        import '@verbb/plugin-kit-web/components/select/pk-select.js';
+        import '@verbb/plugin-kit-web/components/select/pk-option.js';
 
         const table = document.querySelector('#table');
         table.columns = [

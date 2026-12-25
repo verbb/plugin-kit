@@ -56,7 +56,7 @@ try {
 
             for (const size of ['xxs', 'xs', 'sm', 'default', 'lg', 'xl']) {
                 await page.evaluate((size) => window.mountSelect(size), size);
-                await page.getByRole('button', { name: 'Test choice', exact: true }).click();
+                await page.getByRole('combobox', { name: 'Test choice', exact: true }).click();
                 await settle(page);
                 const initial = await geometry(page);
                 const visible = initial.rows.filter((row) => row.bottom > 0.5 && row.top < initial.height - 0.5);
@@ -87,12 +87,12 @@ try {
                 assert.ok(Math.abs((await geometry(page)).rows[0].top) < 1, `${size}: keyboard reveals first option`);
                 await page.keyboard.press('Escape');
                 await page.getByRole('listbox').waitFor({ state: 'hidden' });
-                assert.equal(await page.getByRole('button', { name: 'Test choice', exact: true }).evaluate((button) => button.matches(':focus')), true);
+                assert.equal(await page.getByRole('combobox', { name: 'Test choice', exact: true }).evaluate((button) => button.matches(':focus')), true);
                 await page.mouse.move(900, 700);
             }
 
             await page.evaluate(() => window.mountSelect('xs', true));
-            await page.getByRole('button', { name: 'Test choice', exact: true }).click();
+            await page.getByRole('combobox', { name: 'Test choice', exact: true }).click();
             await settle(page);
             const mixed = await geometry(page);
             const mixedVisible = mixed.rows.filter((row) => row.bottom > 0.5 && row.top < mixed.height - 0.5);
@@ -114,7 +114,7 @@ try {
                 select.value = '0';
                 select.querySelector('pk-option').innerHTML = '<div style="height: 400px">Oversized option</div>';
             });
-            await page.getByRole('button', { name: 'Test choice', exact: true }).click();
+            await page.getByRole('combobox', { name: 'Test choice', exact: true }).click();
             await settle(page);
             const oversized = await geometry(page);
             assert.ok(oversized.height > 0 && oversized.height <= 192, 'oversized row remains bounded and scrollable');

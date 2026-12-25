@@ -279,7 +279,7 @@ try {
                 <pk-option value="m">Medium</pk-option>
                 <pk-option value="l">Large</pk-option>
             </pk-select>`);
-            await page.getByRole('button', { name: 'Size' }).click();
+            await page.getByRole('combobox', { name: 'Size' }).click();
             await page.getByRole('listbox').waitFor({ state: 'visible' });
             await settle(page);
             await page.getByRole('option', { name: 'Medium', selected: true }).waitFor({ state: 'visible' });

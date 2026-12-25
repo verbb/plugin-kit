@@ -1111,6 +1111,7 @@ export class PkSelect extends PkFormAssociatedElement {
                                     class="trigger"
                                     id=${this.triggerId}
                                     ?disabled=${this.disabled}
+                                    role=${this.ariaLabel ? 'combobox' : nothing}
                                     aria-label=${this.ariaLabel ?? nothing}
                                     aria-haspopup="listbox"
                                     aria-expanded=${this.open ? 'true' : 'false'}
@@ -1143,6 +1144,7 @@ export class PkSelect extends PkFormAssociatedElement {
                         })}
                         id=${this.triggerId}
                         ?disabled=${this.disabled}
+                        role=${this.ariaLabel ? 'combobox' : nothing}
                         aria-label=${this.ariaLabel ?? nothing}
                         aria-haspopup="listbox"
                         aria-expanded=${this.open ? 'true' : 'false'}

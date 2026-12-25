@@ -1,4 +1,4 @@
-/** An aria-label on pk-input, pk-textarea or pk-lightswitch must name the control inside, not only the host. */
+/** An aria-label on pk-input, pk-textarea, pk-lightswitch or pk-select must name the control inside, not only the host. */
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -71,6 +71,16 @@ async function run(engine) {
         }
         await check('the lightswitch exposes only its switch', async () => {
             assert.equal(await page.locator('#lightswitch').getByRole('checkbox').count(), 0);
+        });
+        await check('a select gives its name and its choice', async () => {
+            const select = page.locator('#select');
+            await select.getByRole('combobox', { name: 'Colour, Alpha', exact: true }).waitFor();
+            assert.match(await select.ariaSnapshot(), /combobox "Colour, Alpha".*Green/);
+            await select.evaluate(async (el) => { el.value = 'red'; await el.updateComplete; });
+            assert.match(await select.ariaSnapshot(), /combobox "Colour, Alpha".*Red/);
+        });
+        await check('a select without an aria-label is still named by its text', async () => {
+            assert.equal(await page.locator('#unlabelled-select').getByRole('button', { name: 'Green', exact: true }).count(), 1);
         });
         for (const { id, role } of controls) {
             await check(`${id} follows a changed and a removed aria-label`, async () => {

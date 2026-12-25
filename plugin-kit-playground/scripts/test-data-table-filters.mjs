@@ -27,7 +27,7 @@ export async function testDataTableFilters(page) {
     };
     const add = async (name) => {
         await dialog
-            .getByRole('button', { name: 'Add a filter', exact: true })
+            .getByRole('combobox', { name: 'Add a filter', exact: true })
             .click();
         await dialog
             .locator('.add-filter')
@@ -44,15 +44,15 @@ export async function testDataTableFilters(page) {
     const choose = async (name, value) => {
         const select = dialog
             .locator('pk-select.filter-value')
-            .filter({ has: page.getByRole('button', { name, exact: true }) });
-        await select.getByRole('button', { name, exact: true }).click();
+            .filter({ has: page.getByRole('combobox', { name, exact: true }) });
+        await select.getByRole('combobox', { name, exact: true }).click();
         await select.getByRole('option', { name: value, exact: true }).click();
     };
     const chooseControl = async (name, option) => {
         const select = dialog
             .locator('pk-select')
-            .filter({ has: page.getByRole('button', { name, exact: true }) });
-        await select.getByRole('button', { name, exact: true }).click();
+            .filter({ has: page.getByRole('combobox', { name, exact: true }) });
+        await select.getByRole('combobox', { name, exact: true }).click();
         await select.getByRole('option', { name: option, exact: true }).click();
         await page.waitForFunction(
             () =>

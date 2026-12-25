@@ -131,9 +131,9 @@ try {
 
             await table.getByRole('button', { name: 'Filters', exact: true }).click();
             const dialog = table.locator('.filter-dialog');
-            await dialog.getByRole('button', { name: 'Add a filter', exact: true }).click();
+            await dialog.getByRole('combobox', { name: 'Add a filter', exact: true }).click();
             await dialog.locator('.add-filter').getByRole('option', { name: 'Status', exact: true }).click();
-            await dialog.getByRole('button', { name: 'Status', exact: true }).click();
+            await dialog.getByRole('combobox', { name: 'Status', exact: true }).click();
             await dialog.getByRole('option', { name: 'Pending', exact: true }).click();
             await dialog.getByRole('button', { name: 'Apply', exact: true }).click();
             await busy(); await idle();
