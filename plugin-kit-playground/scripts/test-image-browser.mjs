@@ -125,6 +125,20 @@ async function run(engine) {
             await page.keyboard.press('Backspace');
             assert.equal(await height(), full);
         });
+        await check('outline icons are not filled in', async () => {
+            const fills = (part) => browserEl.evaluate((element, name) => [...element.shadowRoot.querySelectorAll(`.${name} svg`)].slice(0, 2).map((svg) => getComputedStyle(svg).fill), part);
+            await browserEl.evaluate(async (element) => {
+                const [group] = element.groups;
+                element.groups = [{ ...group, items: [{ value: 'outline', label: 'Outline', preview: window.outline }, ...group.items] }];
+                element.value = 'outline';
+                await element.updateComplete;
+            });
+            assert.deepEqual(await fills('trigger-preview'), ['none']);
+            await open();
+            const [outline, solid] = await fills('option-preview');
+            assert.equal(outline, 'none');
+            assert.notEqual(solid, 'none');
+        });
         assert.deepEqual(errors, [], 'no browser exceptions');
     } finally {
         await browser.close();

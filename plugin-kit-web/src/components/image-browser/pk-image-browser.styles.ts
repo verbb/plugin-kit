@@ -235,7 +235,7 @@ export const pkImageBrowserStyles = [
             object-fit: contain;
         }
 
-        .trigger-preview svg {
+        .trigger-preview svg:not([fill='none']) {
             fill: currentColor;
         }
 
@@ -518,7 +518,7 @@ export const pkImageBrowserStyles = [
             object-fit: cover;
         }
 
-        .option-preview svg {
+        .option-preview svg:not([fill='none']) {
             fill: currentColor;
         }
 

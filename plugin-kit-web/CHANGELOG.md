@@ -12,6 +12,7 @@
 - Fixed `pk-image-browser` running off the top of short windows.
 - Fixed `pk-select` choosing the wrong option when someone types a label that has a space in it, such as “Dark green”. A space still selects when no label continues with one.
 - Fixed `pk-tooltip` taking clicks meant for the controls it covers.
+- Fixed `pk-image-browser` filling in outline icons that have `fill="none"` on their `<svg>` tag.
 
 ## 2.6.0 - 2026-12-25
 

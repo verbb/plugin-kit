@@ -13,6 +13,7 @@
         const browser = document.querySelector('#browser');
         const preview = '<svg viewBox="0 0 16 16"><path d="M8 1l2 5h5l-4 3 2 6-5-4-5 4 2-6-4-3h5z"/></svg>';
         browser.groups = [{ name: 'Icons', items: Array.from({ length: 200 }, (_, index) => ({ value: `star-${index + 1}`, label: `Star ${index + 1}`, preview })) }];
+        window.outline = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><circle cx="8" cy="8" r="6"/></svg>';
         await browser.updateComplete;
 
         window.inputs = [];
