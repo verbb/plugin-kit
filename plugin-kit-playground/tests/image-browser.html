@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Image browser</title></head>
+<body style="margin:0">
+    <div id="row" style="position:absolute;top:40px;left:40px;display:flex;gap:8px">
+        <input id="before" aria-label="Before">
+        <pk-image-browser id="browser" value="star-1" aria-label="Icon"></pk-image-browser>
+        <input id="after" aria-label="After">
+    </div>
+    <script type="module">
+        import '@verbb/plugin-kit-web/components/image-browser/pk-image-browser.js';
+
+        const browser = document.querySelector('#browser');
+        const preview = '<svg viewBox="0 0 16 16"><path d="M8 1l2 5h5l-4 3 2 6-5-4-5 4 2-6-4-3h5z"/></svg>';
+        browser.groups = [{ name: 'Icons', items: Array.from({ length: 200 }, (_, index) => ({ value: `star-${index + 1}`, label: `Star ${index + 1}`, preview })) }];
+        await browser.updateComplete;
+
+        window.inputs = [];
+        browser.addEventListener('input', () => window.inputs.push(browser.value));
+        window.moveTo = (top) => { document.querySelector('#row').style.top = `${top}px`; };
+        document.body.dataset.ready = 'true';
+    </script>
+</body>
+</html>

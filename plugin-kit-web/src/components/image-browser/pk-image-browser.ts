@@ -246,13 +246,16 @@ export class PkImageBrowser extends PkFormAssociatedElement {
     private closeTimer: number | null = null;
     private tooltipOpenTimer: number | null = null;
     private liveRegion: LiveRegion | null = null;
+    private tabbing = false;
 
     override connectedCallback(): void {
         super.connectedCallback();
+        this.addEventListener('focusout', this.onFocusOut);
         this.limit = this.normalizedPageSize();
     }
 
     override disconnectedCallback(): void {
+        this.removeEventListener('focusout', this.onFocusOut);
         this.teardownDismissListeners();
         this.clearCloseTimer();
         this.clearTooltipOpenTimer();
@@ -689,7 +692,7 @@ export class PkImageBrowser extends PkFormAssociatedElement {
         this.scrollHighlightedIntoView();
     }
 
-    private async closePanel(source: PkOverlaySource): Promise<void> {
+    private async closePanel(source: PkOverlaySource, restoreFocus = true): Promise<void> {
         if (!this.open || this.closing) {
             return;
         }
@@ -705,7 +708,9 @@ export class PkImageBrowser extends PkFormAssociatedElement {
         this.highlightedIndex = -1;
         this.clearOptionTooltip();
         this.teardownDismissListeners();
-        this.triggerElement?.focus({ preventScroll: true });
+        if (restoreFocus) {
+            this.triggerElement?.focus({ preventScroll: true });
+        }
 
         this.clearCloseTimer();
         this.closeTimer = window.setTimeout(() => {
@@ -766,6 +771,14 @@ export class PkImageBrowser extends PkFormAssociatedElement {
     };
 
     private onDocumentKeyDown = (event: KeyboardEvent): void => {
+        if (event.key === 'Tab') {
+            // The browser moves focus straight after this event.
+            this.tabbing = true;
+            window.setTimeout(() => {
+                this.tabbing = false;
+            });
+        }
+
         if (!this.open || this.closing || !isTopDismissible(this)) {
             return;
         }
@@ -774,6 +787,16 @@ export class PkImageBrowser extends PkFormAssociatedElement {
             event.preventDefault();
             event.stopPropagation();
             void this.closePanel('escape');
+        }
+    };
+
+    /**
+     * Only reached when focus leaves the whole picker. Limited to Tab, because Safari
+     * also drops focus when a button is clicked, and the trigger would then reopen the panel.
+     */
+    private onFocusOut = (): void => {
+        if (this.tabbing) {
+            void this.closePanel('light-dismiss', false);
         }
     };
 
@@ -848,7 +871,7 @@ export class PkImageBrowser extends PkFormAssociatedElement {
             const input = this.searchInput;
             if (input && getComputedStyle(input).visibility !== 'hidden') {
                 input.focus({ preventScroll: true });
-                if (document.activeElement === input) {
+                if (this.shadowRoot?.activeElement === input) {
                     return;
                 }
             }
