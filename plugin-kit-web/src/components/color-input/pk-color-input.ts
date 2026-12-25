@@ -140,13 +140,31 @@ export class PkColorInput extends PkFormAssociatedElement {
         this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
     }
 
+    /** Stops typing at six digits. A `maxlength` would also cut a pasted `#rrggbb` before its `#` is removed. */
+    private handleHexBeforeInput(event: InputEvent): void {
+        const input = event.target as HTMLInputElement;
+
+        if (event.inputType === 'insertText' && input.value.length >= 6 && input.selectionStart === input.selectionEnd) {
+            event.preventDefault();
+        }
+    }
+
     private handleHexInput(event: Event): void {
         // Readonly must not mutate the value even if a stray input event slips through.
         if (this.disabled || this.readonly) {
             return;
         }
 
-        const nextHex = sanitizeHex((event.target as HTMLInputElement).value);
+        const input = event.target as HTMLInputElement;
+        const nextHex = sanitizeHex(input.value);
+
+        // When the digits haven't changed, rendering leaves what was pasted in the box.
+        if (input.value !== nextHex) {
+            const caret = sanitizeHex(input.value.slice(0, input.selectionStart ?? undefined)).length;
+            input.value = nextHex;
+            input.setSelectionRange(caret, caret);
+        }
+
         this.hexValue = nextHex;
         this.emitChange();
     }
@@ -192,13 +210,13 @@ export class PkColorInput extends PkFormAssociatedElement {
                     type="text"
                     inputmode="text"
                     autocomplete="off"
-                    maxlength="6"
                     .value=${this.hexValue}
                     ?disabled=${this.disabled}
                     ?readonly=${this.readonly}
                     ?required=${this.required}
                     aria-label=${this.ariaLabel ?? nothing}
                     aria-invalid=${this.invalid ? 'true' : nothing}
+                    @beforeinput=${this.handleHexBeforeInput}
                     @input=${this.handleHexInput}
                 />
             </div>

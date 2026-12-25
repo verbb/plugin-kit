@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Color input</title></head>
+<body>
+    <pk-color-input id="color" aria-label="Colour"></pk-color-input>
+    <script type="module">
+        import '@verbb/plugin-kit-web/components/color-input/pk-color-input.js';
+
+        const color = document.querySelector('#color');
+        await color.updateComplete;
+        window.setColor = async (value) => { color.value = value; await color.updateComplete; };
+        document.body.dataset.ready = 'true';
+    </script>
+</body>
+</html>
