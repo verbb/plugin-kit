@@ -1,4 +1,4 @@
-import "../../chunks/pk-popup-D4tk6yC-.js";
+import "../../chunks/pk-popup-6drhq_3Y.js";
 import { f as isTopDismissible, m as unregisterDismissible, n as uniqueId, p as registerDismissible, s as scrollIntoView, t as LiveRegion } from "../../chunks/pk-a11y-BC8wszdJ.js";
 import { _ as i, c as r, d as o, g as b, l as n, m as A, o as e, s as e$1, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
 import { c as __decorate, i as PkFormAssociatedElement, s as iconStyles } from "../../chunks/pk-base-DljpYl24.js";
@@ -9,7 +9,7 @@ import { t as MirrorValidator } from "../../chunks/mirror-validator-BkZlEv1Z.js"
 import { t as RequiredValidator } from "../../chunks/required-validator-I58oJGZ3.js";
 import { i as PkShowEvent, n as PkAfterShowEvent, r as PkHideEvent, t as PkAfterHideEvent } from "../../chunks/overlay-lifecycle-C582MGBJ.js";
 import { i as waitForPopupReposition, r as syncPopupPlacementAnimation } from "../../chunks/popup-placement-animation-ClUYI79z.js";
-import "../../chunks/pk-tooltip-CH8BZRAr.js";
+import "../../chunks/pk-tooltip-BP484jXa.js";
 import { t as PkClearEvent } from "../../chunks/pk-clear-DHxP_2cm.js";
 import { t as popupContentAnimationStyles } from "../../chunks/popup-content-animation.styles-ou_NOacH.js";
 import { n as isPointerInsideOverlay } from "../../chunks/popup-pointer-Bh_d205v.js";
@@ -317,7 +317,7 @@ var pkImageBrowserStyles = [popupContentAnimationStyles, i`
             flex-direction: column;
             width: var(--pk-image-browser-panel-width);
             max-width: min(100vw - 1.5rem, var(--pk-image-browser-panel-width));
-            max-height: min(28.75rem, 60vh);
+            max-height: min(28.75rem, 60vh, var(--pk-popup-available-height, 60vh));
             border-radius: var(--pk-radius-lg);
             background: var(--pk-color-white);
             box-shadow:
@@ -647,6 +647,7 @@ var PkImageBrowser = class PkImageBrowser extends PkFormAssociatedElement {
 		this.closeTimer = null;
 		this.tooltipOpenTimer = null;
 		this.liveRegion = null;
+		this.tabbing = false;
 		this.handleClear = (event) => {
 			event.preventDefault();
 			event.stopPropagation();
@@ -679,6 +680,12 @@ var PkImageBrowser = class PkImageBrowser extends PkFormAssociatedElement {
 			this.closePanel("pointer-dismiss");
 		};
 		this.onDocumentKeyDown = (event) => {
+			if (event.key === "Tab") {
+				this.tabbing = true;
+				window.setTimeout(() => {
+					this.tabbing = false;
+				});
+			}
 			if (!this.open || this.closing || !isTopDismissible(this)) return;
 			if (event.key === "Escape") {
 				event.preventDefault();
@@ -686,7 +693,11 @@ var PkImageBrowser = class PkImageBrowser extends PkFormAssociatedElement {
 				this.closePanel("escape");
 			}
 		};
+		this.onFocusOut = () => {
+			if (this.tabbing) this.closePanel("light-dismiss", false);
+		};
 		this.handleSearchInput = (event) => {
+			event.stopPropagation();
 			if (this.loading) return;
 			this.query = event.target.value;
 			this.limit = this.normalizedPageSize();
@@ -745,9 +756,11 @@ var PkImageBrowser = class PkImageBrowser extends PkFormAssociatedElement {
 	}
 	connectedCallback() {
 		super.connectedCallback();
+		this.addEventListener("focusout", this.onFocusOut);
 		this.limit = this.normalizedPageSize();
 	}
 	disconnectedCallback() {
+		this.removeEventListener("focusout", this.onFocusOut);
 		this.teardownDismissListeners();
 		this.clearCloseTimer();
 		this.clearTooltipOpenTimer();
@@ -997,7 +1010,7 @@ var PkImageBrowser = class PkImageBrowser extends PkFormAssociatedElement {
 		await this.focusSearchWhenReady();
 		this.scrollHighlightedIntoView();
 	}
-	async closePanel(source) {
+	async closePanel(source, restoreFocus = true) {
 		if (!this.open || this.closing) return;
 		const hideEvent = new PkHideEvent(source);
 		this.dispatchEvent(hideEvent);
@@ -1007,7 +1020,7 @@ var PkImageBrowser = class PkImageBrowser extends PkFormAssociatedElement {
 		this.highlightedIndex = -1;
 		this.clearOptionTooltip();
 		this.teardownDismissListeners();
-		this.triggerElement?.focus({ preventScroll: true });
+		if (restoreFocus) this.triggerElement?.focus({ preventScroll: true });
 		this.clearCloseTimer();
 		this.closeTimer = window.setTimeout(() => {
 			this.closing = false;
@@ -1046,7 +1059,7 @@ var PkImageBrowser = class PkImageBrowser extends PkFormAssociatedElement {
 			const input = this.searchInput;
 			if (input && getComputedStyle(input).visibility !== "hidden") {
 				input.focus({ preventScroll: true });
-				if (document.activeElement === input) return;
+				if (this.shadowRoot?.activeElement === input) return;
 			}
 			await new Promise((resolve) => requestAnimationFrame(() => resolve()));
 		}
@@ -1273,6 +1286,7 @@ var PkImageBrowser = class PkImageBrowser extends PkFormAssociatedElement {
                 .distance=${this.sideOffset}
                 flip
                 shift
+                auto-size="vertical"
             >
                 <div
                     part="panel"

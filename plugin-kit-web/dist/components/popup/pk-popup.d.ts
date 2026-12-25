@@ -61,6 +61,7 @@ export declare class PkPopup extends PkElement {
     /** True while waiting for layout-stable coords before first paint. */
     private settlingInitialPosition;
     private settleGeneration;
+    private positionedHeight;
     disconnectedCallback(): void;
     updated(changed: PropertyValues): void;
     /** Forces the popup to recalculate and reposition itself. */

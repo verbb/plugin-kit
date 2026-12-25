@@ -5,7 +5,7 @@ export type EditableTableSortableRow = {
 };
 export type EditableTableDndCallbacks = {
     /**
-     * Commit reorder from the seated DOM order (stable `data-row-id`s).
+     * Commit the dropped order (stable `data-row-id`s).
      * Prefer this over from/to indices — the floated source row stays in the
      * tbody during drag, so index math is easy to get wrong after cancels.
      */
@@ -18,7 +18,7 @@ export type EditableTableDndCallbacks = {
  * instances — no clone reflow / “shift”). A hidden placeholder clone stays in
  * the tbody as the gap. Overlay motion is vertical-axis + tbody constrained.
  * Gap steps when the probe enters ~30% of a neighbor (direction-aware).
- * Drop commits by reading `data-row-id` order after seating — not index arithmetic.
+ * Drop commits by reading `data-row-id` order around the gap — not index arithmetic.
  */
 export declare class EditableTableDndController {
     private readonly callbacks;
@@ -44,7 +44,6 @@ export declare class EditableTableDndController {
     private updateGap;
     private commitDrag;
     private cancelDrag;
-    private restorePlaceholderToOrigin;
     private cleanupDrag;
     private freezeTableColumns;
     private createPlaceholder;

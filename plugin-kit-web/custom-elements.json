@@ -21009,6 +21009,25 @@
             },
             {
               "kind": "method",
+              "name": "handleHexBeforeInput",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "InputEvent"
+                  }
+                }
+              ],
+              "description": "Stops typing at six digits. A `maxlength` would also cut a pasted `#rrggbb` before its `#` is removed."
+            },
+            {
+              "kind": "method",
               "name": "handleHexInput",
               "privacy": "private",
               "return": {
@@ -34998,6 +35017,15 @@
             },
             {
               "kind": "field",
+              "name": "tabbing",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
               "name": "validationTarget",
               "type": {
                 "text": "HTMLElement | undefined"
@@ -35392,6 +35420,10 @@
                   "type": {
                     "text": "PkOverlaySource"
                   }
+                },
+                {
+                  "name": "restoreFocus",
+                  "default": "true"
                 }
               ]
             },
@@ -35444,6 +35476,12 @@
               "kind": "field",
               "name": "onDocumentKeyDown",
               "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onFocusOut",
+              "privacy": "private",
+              "description": "Only reached when focus leaves the whole picker. Limited to Tab, because Safari\nalso drops focus when a button is clicked, and the trigger would then reopen the panel."
             },
             {
               "kind": "field",
@@ -41206,6 +41244,15 @@
               "default": "0"
             },
             {
+              "kind": "field",
+              "name": "positionedHeight",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
               "kind": "method",
               "name": "reposition",
               "return": {
@@ -44825,6 +44872,10 @@
                   "type": {
                     "text": "PkOverlaySource"
                   }
+                },
+                {
+                  "name": "moveFocus",
+                  "default": "true"
                 }
               ]
             },
@@ -51734,6 +51785,10 @@
                   "type": {
                     "text": "PkOverlaySource"
                   }
+                },
+                {
+                  "name": "moveFocus",
+                  "default": "true"
                 }
               ],
               "inheritedFrom": {

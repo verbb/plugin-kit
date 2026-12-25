@@ -121,6 +121,7 @@ export declare class PkImageBrowser extends PkFormAssociatedElement {
     private closeTimer;
     private tooltipOpenTimer;
     private liveRegion;
+    private tabbing;
     connectedCallback(): void;
     disconnectedCallback(): void;
     protected willUpdate(changed: PropertyValues): void;
@@ -164,6 +165,11 @@ export declare class PkImageBrowser extends PkFormAssociatedElement {
     private teardownDismissListeners;
     private onDocumentPointerDown;
     private onDocumentKeyDown;
+    /**
+     * Only reached when focus leaves the whole picker. Limited to Tab, because Safari
+     * also drops focus when a button is clicked, and the trigger would then reopen the panel.
+     */
+    private onFocusOut;
     private handleSearchInput;
     private handleSearchKeyDown;
     private handleResultsScroll;

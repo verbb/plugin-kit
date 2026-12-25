@@ -30,6 +30,8 @@ export declare class PkColorInput extends PkFormAssociatedElement {
     protected resetToDefaultValue(): void;
     protected restoreFormState(state: string | File | FormData | null): void;
     private emitChange;
+    /** Stops typing at six digits. A `maxlength` would also cut a pasted `#rrggbb` before its `#` is removed. */
+    private handleHexBeforeInput;
     private handleHexInput;
     private handlePickerChange;
     render(): import('lit-html').TemplateResult<1>;

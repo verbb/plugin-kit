@@ -6,17 +6,17 @@ import { n as renderIconHtml } from "../../chunks/render-C-pfUipf.js";
 import "../../chunks/pk-button-8lpC9GIi.js";
 import { t as RequiredValidator } from "../../chunks/required-validator-I58oJGZ3.js";
 import "../../chunks/pk-checkbox-DDOON0X7.js";
-import "../../chunks/pk-color-input-CBlOnymj.js";
+import "../../chunks/pk-color-input-odYUdTV7.js";
 import "../../chunks/pk-input-CFJ_Aomp.js";
 import "../../chunks/pk-textarea-BRmx4tG0.js";
 import "../../chunks/pk-dropdown-item-NWD1JA-4.js";
-import "../../chunks/pk-dropdown-menu-Da5FWQAd.js";
+import "../../chunks/pk-dropdown-menu-CPGINSOe.js";
 import "../../chunks/pk-lightswitch-CVEz3fiH.js";
 import "../../chunks/pk-option-DIWGJIf7.js";
-import "../../chunks/pk-select-DxfMQ5OF.js";
-import "../../chunks/pk-date-picker-tgtpbVFN.js";
-import "../../chunks/pk-combobox-DVbjNISa.js";
-import "../../chunks/pk-time-picker-KsmNIzBD.js";
+import "../../chunks/pk-select-Krddeiyf.js";
+import "../../chunks/pk-date-picker-Cz4FAXRK.js";
+import "../../chunks/pk-combobox-DL-v1po6.js";
+import "../../chunks/pk-time-picker-Nj62SQnN.js";
 //#region src/components/editable-table/editable-table-dnd.ts
 /**
 * Table-native pointer drag for `<pk-editable-table>` rows.
@@ -25,7 +25,7 @@ import "../../chunks/pk-time-picker-KsmNIzBD.js";
 * instances — no clone reflow / “shift”). A hidden placeholder clone stays in
 * the tbody as the gap. Overlay motion is vertical-axis + tbody constrained.
 * Gap steps when the probe enters ~30% of a neighbor (direction-aware).
-* Drop commits by reading `data-row-id` order after seating — not index arithmetic.
+* Drop commits by reading `data-row-id` order around the gap — not index arithmetic.
 */
 var EditableTableDndController = class EditableTableDndController {
 	static {
@@ -86,7 +86,6 @@ var EditableTableDndController = class EditableTableDndController {
 		const fixedOrigin = this.liftRow(row.element, sourceRect, cellWidths);
 		const session = {
 			row,
-			fromIndex,
 			table,
 			tbody,
 			placeholder,
@@ -172,32 +171,23 @@ var EditableTableDndController = class EditableTableDndController {
 	commitDrag(session) {
 		if (session.committed || this.dragSession !== session) return;
 		session.committed = true;
+		const source = session.row.element;
+		const orderedIds = [...session.tbody.querySelectorAll("tr[data-row-id], tr[data-pk-dnd-placeholder]")].filter((row) => row !== source).map((row) => row === session.placeholder ? session.row.id : row.dataset.rowId ?? "").filter((id) => id !== "");
 		this.cleanupDrag(session);
 		this.dragSession = null;
-		const orderedIds = [...session.tbody.querySelectorAll("tr[data-row-id]")].map((row) => row.dataset.rowId ?? "").filter((id) => id !== "");
 		this.callbacks.onReorderTo(orderedIds);
 	}
 	cancelDrag() {
 		const session = this.dragSession;
 		if (!session || session.committed) return;
 		session.committed = true;
-		this.restorePlaceholderToOrigin(session);
 		this.cleanupDrag(session);
 		this.dragSession = null;
-	}
-	restorePlaceholderToOrigin(session) {
-		const others = [...session.tbody.querySelectorAll("tr[data-row-id]")].filter((row) => row !== session.row.element && !row.hasAttribute("data-pk-dnd-placeholder"));
-		if (session.fromIndex >= others.length) {
-			if (session.tbody.lastElementChild !== session.placeholder) session.tbody.append(session.placeholder);
-			return;
-		}
-		const before = others[session.fromIndex];
-		if (before && session.placeholder.nextElementSibling !== before) session.tbody.insertBefore(session.placeholder, before);
 	}
 	cleanupDrag(session) {
 		for (const cleanup of session.cleanup) cleanup();
 		const row = session.row.element;
-		session.placeholder.replaceWith(row);
+		session.placeholder.remove();
 		this.unliftRow(row);
 		session.unfreezeColumns();
 	}

@@ -7,7 +7,7 @@ import "../../chunks/pk-field-BicU-MEB.js";
 import "../../chunks/pk-button-8lpC9GIi.js";
 import { t as MirrorValidator } from "../../chunks/mirror-validator-BkZlEv1Z.js";
 import "../../chunks/pk-checkbox-DDOON0X7.js";
-import "../../chunks/pk-tooltip-CH8BZRAr.js";
+import "../../chunks/pk-tooltip-BP484jXa.js";
 import "../../chunks/pk-input-CFJ_Aomp.js";
 import { A as Editor, N as getMarkRange, P as posToDOMRect } from "../../chunks/tiptap-DYSRDaas.js";
 import { a as refreshVariableTagPresentation, i as createVariableTagDomNodeView, l as getRegisteredTiptapToolbarControl, o as resolveTiptapTextStyleToolbarConfig, r as tiptapProseMirrorStyles, s as createTiptapExtensions, u as isRegisteredTiptapToolbarControl } from "../../chunks/tiptap.styles-CxFPYVle.js";
@@ -15,7 +15,7 @@ import { n as normalizeContentArray, r as valueToContent, t as getFatalTiptapCon
 import "../../chunks/pk-dialog-BEmkinbt.js";
 import "../../chunks/pk-dropdown-item-NWD1JA-4.js";
 import "../../chunks/pk-dropdown-label-DaucfgoL.js";
-import "../../chunks/pk-dropdown-menu-Da5FWQAd.js";
+import "../../chunks/pk-dropdown-menu-CPGINSOe.js";
 import "../dropdown-menu/dropdown-separator.js";
 //#region ../plugin-kit-tiptap-core/dist/links/craft-element.js
 function isLinkOptionsArray(value) {
