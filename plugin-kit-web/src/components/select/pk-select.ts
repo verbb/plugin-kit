@@ -995,6 +995,16 @@ export class PkSelect extends PkFormAssociatedElement {
     };
 
     private onListboxKeyDown(event: KeyboardEvent): void {
+        if (event.key === ' ' && isListboxTypeToSelectKey(event) && this.typeToSelect.continuesMatch(event.key)) {
+            this.typeToSelect.handleKey(event);
+            return;
+        }
+
+        // Moving to another option ends the label being typed, so a space then selects that option.
+        if (event.key !== ' ' && LISTBOX_NAVIGATION_KEYS.has(event.key)) {
+            this.typeToSelect.reset();
+        }
+
         const enabled = this.getEnabledVisibleOptions();
 
         this.highlightedIndex = handleListboxKeyDown(event, {

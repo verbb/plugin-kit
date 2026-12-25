@@ -10,6 +10,7 @@
 - Fixed `pk-image-browser` staying open after focus was moved out of it with Tab, and ignoring Tab for two seconds after opening.
 - Fixed `pk-image-browser` sending an `input` event when someone types in its search box.
 - Fixed `pk-image-browser` running off the top of short windows.
+- Fixed `pk-select` choosing the wrong option when someone types a label that has a space in it, such as “Dark green”. A space still selects when no label continues with one.
 
 ## 2.6.0 - 2026-12-25
 

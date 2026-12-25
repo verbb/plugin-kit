@@ -141,13 +141,22 @@ export function handleListboxKeyDown(event: KeyboardEvent, options: ListboxKeybo
 export function createTypeToSelectHandler(
     items: HTMLElement[],
     onMatch: (index: number) => void,
-): { handleKey: (event: KeyboardEvent) => void; reset: () => void } {
+): { handleKey: (event: KeyboardEvent) => void; continuesMatch: (key: string) => boolean; reset: () => void } {
     let typeToSelectString = '';
     let typeToSelectTimeout = 0;
 
     const reset = (): void => {
         typeToSelectString = '';
         window.clearTimeout(typeToSelectTimeout);
+    };
+
+    const findMatch = (search: string): number => getEnabledListboxItems(items).findIndex((item) => {
+        return (item.textContent ?? '').replace(/\s+/g, ' ').trim().toLowerCase().startsWith(search);
+    });
+
+    /** Whether a key adds to a label that's being typed, so a space in "Dark green" isn't taken as a selection. */
+    const continuesMatch = (key: string): boolean => {
+        return typeToSelectString !== '' && findMatch(typeToSelectString + key.toLowerCase()) !== -1;
     };
 
     const handleKey = (event: KeyboardEvent): void => {
@@ -159,18 +168,13 @@ export function createTypeToSelectHandler(
         window.clearTimeout(typeToSelectTimeout);
         typeToSelectTimeout = window.setTimeout(reset, 750);
 
-        const enabled = getEnabledListboxItems(items);
+        const index = findMatch(typeToSelectString);
 
-        for (let index = 0; index < enabled.length; index += 1) {
-            const label = (enabled[index]?.textContent ?? '').trim().toLowerCase();
-
-            if (label.startsWith(typeToSelectString)) {
-                onMatch(index);
-                event.preventDefault();
-                return;
-            }
+        if (index !== -1) {
+            onMatch(index);
+            event.preventDefault();
         }
     };
 
-    return { handleKey, reset };
+    return { handleKey, continuesMatch, reset };
 }

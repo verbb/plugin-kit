@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Typing in a select</title></head>
+<body>
+    <pk-select id="select" aria-label="Colour">
+        <pk-option value="dark-blue">Dark blue</pk-option>
+        <pk-option value="dark-green">Dark green</pk-option>
+        <pk-option value="light">Light</pk-option>
+    </pk-select>
+    <script type="module">
+        import '@verbb/plugin-kit-web/components/select/pk-select.js';
+        import '@verbb/plugin-kit-web/components/select/pk-option.js';
+
+        await document.querySelector('#select').updateComplete;
+        document.body.dataset.ready = 'true';
+    </script>
+</body>
+</html>
