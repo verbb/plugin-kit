@@ -20,6 +20,7 @@ export declare function handleListboxKeyDown(event: KeyboardEvent, options: List
 /** Type-to-select string matching . */
 export declare function createTypeToSelectHandler(items: HTMLElement[], onMatch: (index: number) => void): {
     handleKey: (event: KeyboardEvent) => void;
+    continuesMatch: (key: string) => boolean;
     reset: () => void;
 };
 //# sourceMappingURL=listbox-keyboard.d.ts.map

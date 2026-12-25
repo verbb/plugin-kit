@@ -9,7 +9,7 @@ import { t as MirrorValidator } from "../../chunks/mirror-validator-BkZlEv1Z.js"
 import { t as RequiredValidator } from "../../chunks/required-validator-I58oJGZ3.js";
 import { i as PkShowEvent, n as PkAfterShowEvent, r as PkHideEvent, t as PkAfterHideEvent } from "../../chunks/overlay-lifecycle-C582MGBJ.js";
 import { i as waitForPopupReposition, r as syncPopupPlacementAnimation } from "../../chunks/popup-placement-animation-ClUYI79z.js";
-import "../../chunks/pk-tooltip-BP484jXa.js";
+import "../../chunks/pk-tooltip-BqjrpfN1.js";
 import { t as PkClearEvent } from "../../chunks/pk-clear-DHxP_2cm.js";
 import { t as popupContentAnimationStyles } from "../../chunks/popup-content-animation.styles-ou_NOacH.js";
 import { n as isPointerInsideOverlay } from "../../chunks/popup-pointer-Bh_d205v.js";
@@ -244,7 +244,7 @@ var pkImageBrowserStyles = [popupContentAnimationStyles, i`
             object-fit: contain;
         }
 
-        .trigger-preview svg {
+        .trigger-preview svg:not([fill='none']) {
             fill: currentColor;
         }
 
@@ -527,7 +527,7 @@ var pkImageBrowserStyles = [popupContentAnimationStyles, i`
             object-fit: cover;
         }
 
-        .option-preview svg {
+        .option-preview svg:not([fill='none']) {
             fill: currentColor;
         }
 

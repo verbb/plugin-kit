@@ -7,7 +7,7 @@ import "../../chunks/pk-field-BicU-MEB.js";
 import "../../chunks/pk-button-8lpC9GIi.js";
 import { t as MirrorValidator } from "../../chunks/mirror-validator-BkZlEv1Z.js";
 import "../../chunks/pk-checkbox-DDOON0X7.js";
-import "../../chunks/pk-tooltip-BP484jXa.js";
+import "../../chunks/pk-tooltip-BqjrpfN1.js";
 import "../../chunks/pk-input-CFJ_Aomp.js";
 import { A as Editor, N as getMarkRange, P as posToDOMRect } from "../../chunks/tiptap-DYSRDaas.js";
 import { a as refreshVariableTagPresentation, i as createVariableTagDomNodeView, l as getRegisteredTiptapToolbarControl, o as resolveTiptapTextStyleToolbarConfig, r as tiptapProseMirrorStyles, s as createTiptapExtensions, u as isRegisteredTiptapToolbarControl } from "../../chunks/tiptap.styles-CxFPYVle.js";

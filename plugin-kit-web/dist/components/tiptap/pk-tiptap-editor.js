@@ -1,2 +1,2 @@
-import { t as PkTiptapEditor } from "../../chunks/pk-tiptap-editor-UuhCnPgY.js";
+import { t as PkTiptapEditor } from "../../chunks/pk-tiptap-editor-MzOXwwJ3.js";
 export { PkTiptapEditor };

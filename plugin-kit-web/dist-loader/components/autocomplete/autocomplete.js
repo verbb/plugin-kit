@@ -11,8 +11,8 @@ import { i as waitForPopupReposition, r as syncPopupPlacementAnimation } from ".
 import { t as PkClearEvent } from "../../chunks/pk-clear-DHxP_2cm.js";
 import { t as popupContentAnimationStyles } from "../../chunks/popup-content-animation.styles-ou_NOacH.js";
 import { n as isPointerInsideOverlay, t as isEventInsideOverlay } from "../../chunks/popup-pointer-Bh_d205v.js";
-import { a as isListboxTypeToSelectKey, i as handleListboxKeyDown, n as LISTBOX_NAVIGATION_KEYS } from "../../chunks/sync-listbox-separators-vHqPAH8c.js";
-import { a as waitForPopupContentExitAnimation, i as syncFilteredOptions, n as AsyncOptionFetcher, r as setActiveDescendant, t as matchesOptionFilter } from "../../chunks/option-filter-B40TT59o.js";
+import { a as isListboxTypeToSelectKey, i as handleListboxKeyDown, n as LISTBOX_NAVIGATION_KEYS } from "../../chunks/sync-listbox-separators-oNpvjjB9.js";
+import { a as waitForPopupContentExitAnimation, i as syncFilteredOptions, n as AsyncOptionFetcher, r as setActiveDescendant, t as matchesOptionFilter } from "../../chunks/option-filter-DNpqxfAw.js";
 //#region src/components/autocomplete/pk-autocomplete.styles.ts
 /**
 * Autocomplete chrome matches `pk-input` (text field), not Combobox’s slate
