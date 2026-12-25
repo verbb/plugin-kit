@@ -418,7 +418,6 @@ export class PkTooltip extends PkElement {
                 .anchor=${anchor ?? ''}
                 .placement=${this.placement}
                 .distance=${4}
-                hover-bridge
                 flip
                 shift
             >

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Tooltip and pointer</title></head>
+<body style="margin:80px">
+    <div style="display:grid;gap:4px;width:200px">
+        <button id="above" type="button">Above</button>
+        <button id="below" type="button">Below</button>
+    </div>
+    <pk-tooltip id="tip" for="below" content="A tooltip for the button below" placement="top" open-delay="0"></pk-tooltip>
+    <p><pk-tooltip content="A tooltip around its button"><button id="wrapped" slot="trigger" type="button">Wrapped</button></pk-tooltip></p>
+    <script type="module">
+        import '@verbb/plugin-kit-web/components/tooltip/pk-tooltip.js';
+
+        window.clicks = 0;
+        window.wrappedClicks = 0;
+        document.querySelector('#above').addEventListener('click', () => window.clicks++);
+        document.querySelector('#wrapped').addEventListener('click', () => window.wrappedClicks++);
+        const tip = document.querySelector('#tip');
+        tip.addEventListener('pk-after-show', () => { document.body.dataset.shown = 'true'; });
+        await tip.updateComplete;
+        document.body.dataset.ready = 'true';
+    </script>
+</body>
+</html>

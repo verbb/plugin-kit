@@ -122,6 +122,11 @@ export const pkTooltipStyles = [
             --pk-tooltip-arrow-inset: 1px;
         }
 
+        /* Tooltips close once the pointer leaves their trigger, so they must not take clicks meant for what's under them. */
+        pk-popup {
+            pointer-events: none;
+        }
+
         .content:not([data-open]):not(.closing) {
             opacity: 0;
             pointer-events: none;
