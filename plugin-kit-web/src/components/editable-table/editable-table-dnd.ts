@@ -6,7 +6,7 @@ export type EditableTableSortableRow = {
 
 export type EditableTableDndCallbacks = {
     /**
-     * Commit reorder from the seated DOM order (stable `data-row-id`s).
+     * Commit the dropped order (stable `data-row-id`s).
      * Prefer this over from/to indices — the floated source row stays in the
      * tbody during drag, so index math is easy to get wrong after cancels.
      */
@@ -20,7 +20,7 @@ export type EditableTableDndCallbacks = {
  * instances — no clone reflow / “shift”). A hidden placeholder clone stays in
  * the tbody as the gap. Overlay motion is vertical-axis + tbody constrained.
  * Gap steps when the probe enters ~30% of a neighbor (direction-aware).
- * Drop commits by reading `data-row-id` order after seating — not index arithmetic.
+ * Drop commits by reading `data-row-id` order around the gap — not index arithmetic.
  */
 export class EditableTableDndController {
     /** Fraction of each row height for the direction-aware swap band. */
@@ -113,7 +113,6 @@ export class EditableTableDndController {
 
         const session: DragSession = {
             row,
-            fromIndex,
             table,
             tbody,
             placeholder,
@@ -237,13 +236,15 @@ export class EditableTableDndController {
         }
         session.committed = true;
 
-        // Seat the live row where the placeholder is — DOM order is source of truth.
+        // The placeholder marks the drop, so read the order with the live row in its place.
+        const source = session.row.element;
+        const orderedIds = [...session.tbody.querySelectorAll<HTMLTableRowElement>('tr[data-row-id], tr[data-pk-dnd-placeholder]')]
+            .filter((row) => row !== source)
+            .map((row) => (row === session.placeholder ? session.row.id : row.dataset.rowId ?? ''))
+            .filter((id) => id !== '');
+
         this.cleanupDrag(session);
         this.dragSession = null;
-
-        const orderedIds = [...session.tbody.querySelectorAll<HTMLTableRowElement>('tr[data-row-id]')]
-            .map((row) => row.dataset.rowId ?? '')
-            .filter((id) => id !== '');
 
         this.callbacks.onReorderTo(orderedIds);
     }
@@ -255,30 +256,8 @@ export class EditableTableDndController {
         }
         session.committed = true;
 
-        // Restore the gap to the pre-drag slot before seating, so we don't leave
-        // a visually moved DOM that Lit later snaps back (or compounds on next drop).
-        this.restorePlaceholderToOrigin(session);
         this.cleanupDrag(session);
         this.dragSession = null;
-    }
-
-    private restorePlaceholderToOrigin(session: DragSession): void {
-        const others = [...session.tbody.querySelectorAll<HTMLTableRowElement>('tr[data-row-id]')].filter(
-            (row) => row !== session.row.element && !row.hasAttribute('data-pk-dnd-placeholder'),
-        );
-
-        // among others+placeholder, origin slot is fromIndex (source removed from the count).
-        if (session.fromIndex >= others.length) {
-            if (session.tbody.lastElementChild !== session.placeholder) {
-                session.tbody.append(session.placeholder);
-            }
-            return;
-        }
-
-        const before = others[session.fromIndex];
-        if (before && session.placeholder.nextElementSibling !== before) {
-            session.tbody.insertBefore(session.placeholder, before);
-        }
     }
 
     private cleanupDrag(session: DragSession): void {
@@ -287,8 +266,9 @@ export class EditableTableDndController {
         }
 
         const row = session.row.element;
-        // Seat the live row where the placeholder was, then drop float styles.
-        session.placeholder.replaceWith(row);
+        // Only the placeholder moved. The live row is still between Lit's markers, and the
+        // committed order has to move them together.
+        session.placeholder.remove();
         this.unliftRow(row);
         session.unfreezeColumns();
     }
@@ -417,7 +397,6 @@ export class EditableTableDndController {
 
 type DragSession = {
     row: EditableTableSortableRow;
-    fromIndex: number;
     table: HTMLTableElement;
     tbody: HTMLTableSectionElement;
     placeholder: HTMLTableRowElement;

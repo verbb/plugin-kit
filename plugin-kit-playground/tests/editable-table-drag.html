@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Editable table drag</title></head>
+<body>
+    <pk-editable-table id="table" add-row-label="Add choice" style="display:block;width:720px"></pk-editable-table>
+    <script type="module">
+        import '@verbb/plugin-kit-web/components/editable-table/pk-editable-table.js';
+
+        const table = document.querySelector('#table');
+        table.columns = [{ name: 'title', label: 'Choice', type: 'text' }];
+        table.rows = ['Alpha', 'Beta', 'Gamma', 'Delta', 'Epsilon'].map((title, index) => ({ _id: `row${index}`, title }));
+        await table.updateComplete;
+
+        window.saved = () => table.rows.map((row) => row.title || '(new)').join('|');
+        window.shown = () => [...table.shadowRoot.querySelectorAll('tbody tr')]
+            .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)
+            .map((row) => row.querySelector('pk-input').value || '(new)').join('|');
+        document.body.dataset.ready = 'true';
+    </script>
+</body>
+</html>
