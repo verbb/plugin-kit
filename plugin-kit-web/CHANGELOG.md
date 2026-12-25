@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.6.1 - 2026-12-25
+
 ### Fixed
 - Fixed `pk-editable-table` showing rows in the wrong order, or removing the wrong row, when the table was changed again after a row was dragged.
 - Fixed `pk-select` keeping its menu open after focus was moved out of it with Tab. Its value stays as it was.
