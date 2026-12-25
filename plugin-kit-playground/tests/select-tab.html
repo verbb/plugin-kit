@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Select and Tab</title></head>
+<body>
+    <input id="before" aria-label="Before">
+    <pk-select id="select" value="green" aria-label="Colour">
+        <pk-option value="red">Red</pk-option>
+        <pk-option value="green">Green</pk-option>
+        <pk-option value="blue">Blue</pk-option>
+    </pk-select>
+    <input id="after" aria-label="After">
+    <script type="module">
+        import '@verbb/plugin-kit-web/components/select/pk-select.js';
+        import '@verbb/plugin-kit-web/components/select/pk-option.js';
+
+        await document.querySelector('#select').updateComplete;
+        document.body.dataset.ready = 'true';
+    </script>
+</body>
+</html>

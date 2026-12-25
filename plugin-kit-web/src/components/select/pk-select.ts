@@ -749,7 +749,7 @@ export class PkSelect extends PkFormAssociatedElement {
         });
     }
 
-    private async closePanel(source: PkOverlaySource = 'unknown'): Promise<void> {
+    private async closePanel(source: PkOverlaySource = 'unknown', moveFocus = true): Promise<void> {
         if (!this.open || this.closing) {
             return;
         }
@@ -788,6 +788,10 @@ export class PkSelect extends PkFormAssociatedElement {
             bubbles: true,
             composed: true,
         }));
+
+        if (!moveFocus) {
+            return;
+        }
 
         if (this.shouldReturnFocusToTrigger(source)) {
             this.triggerButton?.focus({ preventScroll: true });
@@ -885,7 +889,7 @@ export class PkSelect extends PkFormAssociatedElement {
 
         const isListboxKey = LISTBOX_NAVIGATION_KEYS.has(event.key) || isListboxTypeToSelectKey(event);
 
-        if (!isListboxKey) {
+        if (!isListboxKey && event.key !== 'Tab') {
             return;
         }
 
@@ -893,6 +897,12 @@ export class PkSelect extends PkFormAssociatedElement {
             anchor: this.getPopupAnchor(),
             panel: this.panelElement,
         })) {
+            return;
+        }
+
+        if (event.key === 'Tab') {
+            // The browser moves focus after this event, so close without choosing an option and leave focus where it lands.
+            void this.closePanel('light-dismiss', false);
             return;
         }
 
