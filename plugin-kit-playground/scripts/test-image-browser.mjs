@@ -104,6 +104,27 @@ async function run(engine) {
             await event('hidden');
             assert.deepEqual(await page.evaluate(() => window.inputs), ['star-12'], 'input events after choosing');
         });
+        await check('the search box stays in a short window', async () => {
+            for (const top of [40, 200, 280, 330, 380, 450, 560]) {
+                await page.evaluate((value) => window.moveTo(value), top);
+                await open();
+                const box = await browserEl.locator('[part="panel-input"]').boundingBox();
+                assert.ok(box.y >= 0 && box.y + box.height <= 640, `button at ${top}px: search box at ${box.y}px`);
+                await page.keyboard.press('Escape');
+                await event('hidden');
+            }
+        });
+        await check('the gallery returns to full size after a search is cleared', async () => {
+            await open();
+            const panel = browserEl.locator('[part="panel"]');
+            const height = async () => { await page.waitForTimeout(250); return Math.round((await panel.boundingBox()).height); };
+            const full = await height();
+            await page.keyboard.type('star 12');
+            assert.ok(await height() < full, 'a search should shorten the gallery');
+            await page.keyboard.press('ControlOrMeta+A');
+            await page.keyboard.press('Backspace');
+            assert.equal(await height(), full);
+        });
         assert.deepEqual(errors, [], 'no browser exceptions');
     } finally {
         await browser.close();

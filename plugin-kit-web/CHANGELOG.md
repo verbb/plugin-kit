@@ -9,6 +9,7 @@
 - Fixed `pk-select` not giving its selected option to screen readers when it has an `aria-label`. Its button is now a `combobox` in that case, so tests that look for it by role need updating.
 - Fixed `pk-image-browser` staying open after focus was moved out of it with Tab, and ignoring Tab for two seconds after opening.
 - Fixed `pk-image-browser` sending an `input` event when someone types in its search box.
+- Fixed `pk-image-browser` running off the top of short windows.
 
 ## 2.6.0 - 2026-12-25
 

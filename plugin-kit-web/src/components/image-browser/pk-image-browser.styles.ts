@@ -308,7 +308,7 @@ export const pkImageBrowserStyles = [
             flex-direction: column;
             width: var(--pk-image-browser-panel-width);
             max-width: min(100vw - 1.5rem, var(--pk-image-browser-panel-width));
-            max-height: min(28.75rem, 60vh);
+            max-height: min(28.75rem, 60vh, var(--pk-popup-available-height, 60vh));
             border-radius: var(--pk-radius-lg);
             background: var(--pk-color-white);
             box-shadow:

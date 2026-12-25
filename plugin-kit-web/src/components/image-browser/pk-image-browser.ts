@@ -1168,6 +1168,7 @@ export class PkImageBrowser extends PkFormAssociatedElement {
                 .distance=${this.sideOffset}
                 flip
                 shift
+                auto-size="vertical"
             >
                 <div
                     part="panel"

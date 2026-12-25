@@ -164,6 +164,7 @@ export class PkPopup extends PkElement {
     /** True while waiting for layout-stable coords before first paint. */
     private settlingInitialPosition = false;
     private settleGeneration = 0;
+    private positionedHeight = 0;
 
     override disconnectedCallback(): void {
         void this.stop();
@@ -210,6 +211,11 @@ export class PkPopup extends PkElement {
 
         if (!this.active || !this.anchorElement || !floatingElement) {
             return false;
+        }
+
+        // Measure changed content without its last limit, or it stays on a side that only suited its old size.
+        if (floatingElement.offsetHeight !== this.positionedHeight) {
+            floatingElement.style.removeProperty('--pk-popup-available-height');
         }
 
         const scrollBoundary = resolveScrollBoundary(this.anchorElement, this.boundary);
@@ -333,6 +339,8 @@ export class PkPopup extends PkElement {
             top: `${y}px`,
             ...(useFixedFallback ? { position: 'fixed' } : { position: '' }),
         });
+
+        this.positionedHeight = floatingElement.offsetHeight;
 
         if (this.anchorElement) {
             // Use viewport rects for both sides — computePosition x/y can be offset-parent
@@ -498,6 +506,7 @@ export class PkPopup extends PkElement {
             this.trackingFrame = undefined;
             this.settleGeneration += 1;
             this.settlingInitialPosition = false;
+            this.positionedHeight = 0;
             popup?.classList.remove('positioned');
 
             if (this.usesPopoverTopLayer()) {
