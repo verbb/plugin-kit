@@ -27,6 +27,7 @@ export * from './components/copy-button/index.js';
 export * from './components/dialog/index.js';
 export * from './components/dropdown-menu/index.js';
 export * from './components/editable-table/index.js';
+export * from './components/element-select/index.js';
 export * from './components/field/index.js';
 export * from './components/icon/index.js';
 export * from './components/popover/index.js';

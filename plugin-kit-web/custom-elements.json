@@ -33455,6 +33455,438 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/element-select/pk-element-select.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Craft's element select, for elements of one or several types. The chosen elements are Craft's own chips, with\ntheir edit, replace and remove actions, and the button opens Craft's element selector with a menu for switching\ntype.\n\nIt needs Craft's control panel scripts, and renders into the page rather than a shadow root so that Craft's\nstyles reach it.",
+          "name": "PkElementSelect",
+          "members": [
+            {
+              "kind": "field",
+              "name": "elementTypes",
+              "type": {
+                "text": "PkElementSelectType[]"
+              },
+              "default": "[]",
+              "description": "The element types to pick from, in menu order. As an attribute, a JSON array.",
+              "attribute": "element-types"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "PkElementSelectItem[]"
+              },
+              "default": "[]",
+              "description": "The chosen elements, in order. As an attribute, a JSON array.",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Submits the chosen element IDs with the surrounding form, as `name[]`.",
+              "attribute": "name"
+            },
+            {
+              "kind": "field",
+              "name": "limit",
+              "type": {
+                "text": "number | null"
+              },
+              "default": "null",
+              "description": "The most elements that can be chosen.",
+              "attribute": "limit"
+            },
+            {
+              "kind": "field",
+              "name": "selectionLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The button's text. Craft's “Choose” is used without one.",
+              "attribute": "selection-label"
+            },
+            {
+              "kind": "field",
+              "name": "sortable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Let the chosen elements be dragged into order.",
+              "attribute": "sortable"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Show the chosen elements without letting them be changed.",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabledElementIds",
+              "type": {
+                "text": "number[]"
+              },
+              "default": "[]",
+              "description": "Elements that can't be picked, besides the ones already chosen.",
+              "attribute": "disabled-element-ids"
+            },
+            {
+              "kind": "field",
+              "name": "storageKey",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Remembers the last element type and source in the browser, under this name.",
+              "attribute": "storage-key"
+            },
+            {
+              "kind": "field",
+              "name": "modalSettings",
+              "type": {
+                "text": "Record<string, unknown>"
+              },
+              "default": "{}",
+              "description": "Further settings for Craft's element selector modal."
+            },
+            {
+              "kind": "field",
+              "name": "input",
+              "type": {
+                "text": "Native"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "shown",
+              "type": {
+                "text": "PkElementSelectItem[] | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "The value on screen, or being loaded onto it."
+            },
+            {
+              "kind": "field",
+              "name": "missing",
+              "type": {
+                "text": "PkElementSelectItem[]"
+              },
+              "privacy": "private",
+              "default": "[]",
+              "description": "Chosen elements Craft has no chip for. They stay in the value, so that showing it can't lose them."
+            },
+            {
+              "kind": "field",
+              "name": "loads",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "content",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "createInput",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "$container",
+                  "type": {
+                    "text": "Native"
+                  }
+                },
+                {
+                  "name": "chips",
+                  "type": {
+                    "text": "Native[]"
+                  }
+                },
+                {
+                  "name": "Craft",
+                  "type": {
+                    "text": "Native"
+                  }
+                },
+                {
+                  "name": "$",
+                  "type": {
+                    "text": "Native"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "handleInputChange",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "clear",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ mode: 'open', delegatesFocus: true, }",
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "pkRenderFailed",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false",
+              "description": "When set, subclasses should skip normal render — base shows a minimal error shell.",
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "handleRenderFailure",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "error",
+                  "type": {
+                    "text": "unknown"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "pk-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "The chosen elements changed. `{ value: PkElementSelectItem[] }`"
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "pk-error",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "inheritedFrom": {
+                "name": "PkElement",
+                "module": "src/base/pk-element.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "element-types",
+              "type": {
+                "text": "PkElementSelectType[]"
+              },
+              "default": "[]",
+              "description": "The element types to pick from, in menu order. As an attribute, a JSON array.",
+              "fieldName": "elementTypes"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "PkElementSelectItem[]"
+              },
+              "default": "[]",
+              "description": "The chosen elements, in order. As an attribute, a JSON array.",
+              "fieldName": "value"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Submits the chosen element IDs with the surrounding form, as `name[]`.",
+              "fieldName": "name"
+            },
+            {
+              "name": "limit",
+              "type": {
+                "text": "number | null"
+              },
+              "default": "null",
+              "description": "The most elements that can be chosen.",
+              "fieldName": "limit"
+            },
+            {
+              "name": "selection-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The button's text. Craft's “Choose” is used without one.",
+              "fieldName": "selectionLabel"
+            },
+            {
+              "name": "sortable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Let the chosen elements be dragged into order.",
+              "fieldName": "sortable"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Show the chosen elements without letting them be changed.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "disabled-element-ids",
+              "type": {
+                "text": "number[]"
+              },
+              "default": "[]",
+              "description": "Elements that can't be picked, besides the ones already chosen.",
+              "fieldName": "disabledElementIds"
+            },
+            {
+              "name": "storage-key",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Remembers the last element type and source in the browser, under this name.",
+              "fieldName": "storageKey"
+            }
+          ],
+          "superclass": {
+            "name": "PkElement",
+            "module": "/src/base/pk-element.js"
+          },
+          "tagName": "pk-element-select",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PkElementSelectItem",
+          "declaration": {
+            "name": "PkElementSelectItem",
+            "module": "src/components/element-select/pk-element-select.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PkElementSelectType",
+          "declaration": {
+            "name": "PkElementSelectType",
+            "module": "src/components/element-select/pk-element-select.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PkElementSelect",
+          "declaration": {
+            "name": "PkElementSelect",
+            "module": "src/components/element-select/pk-element-select.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "pk-element-select",
+          "declaration": {
+            "name": "PkElementSelect",
+            "module": "src/components/element-select/pk-element-select.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/field/pk-field.ts",
       "declarations": [
         {

@@ -29,6 +29,7 @@ import { PkDropdownMenu } from './components/dropdown-menu/pk-dropdown-menu.js';
 import { PkDropdownItem } from './components/dropdown-menu/pk-dropdown-item.js';
 import { PkDropdownSeparator } from './components/dropdown-menu/pk-dropdown-separator.js';
 import { PkEditableTable } from './components/editable-table/pk-editable-table.js';
+import { PkElementSelect } from './components/element-select/pk-element-select.js';
 import { PkField } from './components/field/pk-field.js';
 import { PkIcon } from './components/icon/pk-icon.js';
 import { PkInput } from './components/input/pk-input.js';
@@ -101,7 +102,7 @@ export * from './components/select/index.js';
 export * from './components/spinner/index.js';
 export * from './components/time-picker/index.js';
 export * from './components/tiptap/index.js';
-export { PkAlert, PkAvatar, PkBadge, PkBrowserFrame, PkStatePanel, PkButton, PkButtonGroup, PkButtonGroupSeparator, PkButtonGroupText, PkCheckbox, PkCheckboxSelect, PkChoiceCard, PkChoiceCards, PkColorInput, PkCodeBlock, PkCodeEditor, PkCalendar, PkDatePicker, PkCombobox, PkConnect, PkConnectOauth, PkCopyButton, PkDialog, PkDropdownMenu, PkDropdownItem, PkDropdownSeparator, PkEditableTable, PkField, PkIcon, PkInput, PkInputGroup, PkInputGroupAddon, PkInputGroupButton, PkInputGroupInput, PkInputGroupText, PkInputGroupTextarea, PkLightswitch, PkOption, PkOptionGroup, PkPopover, PkPopup, PkRadio, PkRadioGroup, PkScrollArea, PkSelect, PkSeparator, PkSpinner, PkStatus, PkTab, PkTabPanel, PkTabs, PkTextarea, PkTimePicker, PkTiptapContent, PkTiptapEditor, PkTiptapInput, PkToggle, PkToggleGroup, PkTooltip, PkWizard, PkWizardStep, PkSetupChecklist, PkSetupStep, };
+export { PkAlert, PkAvatar, PkBadge, PkBrowserFrame, PkStatePanel, PkButton, PkButtonGroup, PkButtonGroupSeparator, PkButtonGroupText, PkCheckbox, PkCheckboxSelect, PkChoiceCard, PkChoiceCards, PkColorInput, PkCodeBlock, PkCodeEditor, PkCalendar, PkDatePicker, PkCombobox, PkConnect, PkConnectOauth, PkCopyButton, PkDialog, PkDropdownMenu, PkDropdownItem, PkDropdownSeparator, PkEditableTable, PkElementSelect, PkField, PkIcon, PkInput, PkInputGroup, PkInputGroupAddon, PkInputGroupButton, PkInputGroupInput, PkInputGroupText, PkInputGroupTextarea, PkLightswitch, PkOption, PkOptionGroup, PkPopover, PkPopup, PkRadio, PkRadioGroup, PkScrollArea, PkSelect, PkSeparator, PkSpinner, PkStatus, PkTab, PkTabPanel, PkTabs, PkTextarea, PkTimePicker, PkTiptapContent, PkTiptapEditor, PkTiptapInput, PkToggle, PkToggleGroup, PkTooltip, PkWizard, PkWizardStep, PkSetupChecklist, PkSetupStep, };
 /** Side-effect registration for all Plugin Kit web components. */
 export declare function registerAll(): void;
 export { createRegisterComponents, type PkComponentTag, } from './register-components.js';

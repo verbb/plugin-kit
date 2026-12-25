@@ -1,8 +1,8 @@
 import { t as getDismissibleStackSnapshot } from "./chunks/dismissible-stack-DcuhsS3j.js";
 import { n as getScrollLockDepth, t as forceClearScrollLock } from "./chunks/scroll-lock-DE1pElMQ.js";
 import { n as translatePluginKit, t as pluginKitTranslationCategory } from "./chunks/translate-DrB3jtbL.js";
-import { _ as setPortalClassName, a as startLoader, c as setBasePath, i as preventTurboFouce, l as allDefined, n as FOUCE_TIMEOUT_MS, o as stopLoader, r as discover, s as getBasePath, t as DISCOVERY_COMPLETE_EVENT, u as configurePluginKitWeb, v as setPortalContainer } from "./chunks/autoloader-BZNRxYcu.js";
-import { t as BUNDLER_TAG_IMPORT_PATHS } from "./chunks/component-registry-3GULUaew.js";
+import { _ as setPortalClassName, a as startLoader, c as setBasePath, i as preventTurboFouce, l as allDefined, n as FOUCE_TIMEOUT_MS, o as stopLoader, r as discover, s as getBasePath, t as DISCOVERY_COMPLETE_EVENT, u as configurePluginKitWeb, v as setPortalContainer } from "./chunks/autoloader-0DsSct4D.js";
+import { t as BUNDLER_TAG_IMPORT_PATHS } from "./chunks/component-registry-BPtegvHT.js";
 //#region src/utils/overlay-recovery.ts
 /**
 * Production overlay recovery — detects and clears stuck pk-dialog / popup /

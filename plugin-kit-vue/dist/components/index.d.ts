@@ -43,6 +43,7 @@ export * from './Tiptap.js';
 export * from './Combobox.js';
 export * from './Dialog.js';
 export * from './EditableTable.js';
+export * from './ElementSelect.js';
 export * from './DropdownMenu.js';
 export * from './Select.js';
 export * from './Tabs.js';

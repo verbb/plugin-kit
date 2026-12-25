@@ -74,6 +74,7 @@ var COMPONENT_MODULE_PATHS = {
 	"pk-data-table": "components/data-table/data-table.js",
 	"pk-data-table-toolbar": "components/data-table/data-table-toolbar.js",
 	"pk-editable-table": "components/editable-table/editable-table.js",
+	"pk-element-select": "components/element-select/element-select.js",
 	"pk-line-chart": "components/chart/line-chart.js",
 	"pk-bar-chart": "components/chart/bar-chart.js",
 	"pk-donut-chart": "components/chart/donut-chart.js",
@@ -154,6 +155,7 @@ var LOADER_COMPONENT_ENTRIES = {
 	"components/data-table/data-table": "src/components/data-table/pk-data-table.ts",
 	"components/data-table/data-table-toolbar": "src/components/data-table/pk-data-table-toolbar.ts",
 	"components/editable-table/editable-table": "src/components/editable-table/pk-editable-table.ts",
+	"components/element-select/element-select": "src/components/element-select/pk-element-select.ts",
 	"components/chart/line-chart": "src/components/chart/pk-line-chart.ts",
 	"components/chart/bar-chart": "src/components/chart/pk-bar-chart.ts",
 	"components/chart/donut-chart": "src/components/chart/pk-donut-chart.ts",
@@ -178,4 +180,4 @@ var BUNDLER_TAG_IMPORT_PATHS = Object.fromEntries(Object.keys(BUNDLER_COMPONENT_
 //#endregion
 export { COMPONENT_MODULE_PATHS as n, BUNDLER_TAG_IMPORT_PATHS as t };
 
-//# sourceMappingURL=component-registry-3GULUaew.js.map
+//# sourceMappingURL=component-registry-BPtegvHT.js.map

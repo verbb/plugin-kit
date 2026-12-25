@@ -45,6 +45,7 @@ export * from './Connect.js';
 export * from './ConnectOauth.js';
 export * from './Dialog.js';
 export * from './EditableTable.js';
+export * from './ElementSelect.js';
 export * from './DropdownMenu.js';
 export * from './Select.js';
 export * from './Tabs.js';

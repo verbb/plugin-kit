@@ -62,6 +62,8 @@ export declare function registerPkDropdownMenu(): Promise<void>;
 export declare function registerPkDropdownSeparator(): Promise<void>;
 /** Register `pk-editable-table` only (async side-effect import). */
 export declare function registerPkEditableTable(): Promise<void>;
+/** Register `pk-element-select` only (async side-effect import). */
+export declare function registerPkElementSelect(): Promise<void>;
 /** Register `pk-field` only (async side-effect import). */
 export declare function registerPkField(): Promise<void>;
 /** Register `pk-funnel-chart` only (async side-effect import). */
