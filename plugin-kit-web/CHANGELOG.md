@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Fixed
+- Fixed keyboard focus moving to a `pk-dialog`'s close button when a Craft modal opens or closes over it, so that the next Space or Enter closed the dialog. It now stays where it was.
+- Fixed `pk-editable-table` moving focus to its first field when a Craft modal or notification closes. It now returns to the field that was in use.
 - Fixed pressing a button, link or checkbox in a `pk-editable-table` custom cell scrolling to the table's first field in Safari instead of clicking it.
 - Fixed pressing a heading, or an empty part of a `pk-editable-table`, moving focus to the table's first field, so that typing changed it. Pressing beside a cell's field now focuses that field.
 - Fixed `focus()` on `pk-select`, `pk-combobox` and `pk-time-picker` reaching a hidden field instead of the control, and on `pk-color-input` reaching the colour picker instead of the text field.

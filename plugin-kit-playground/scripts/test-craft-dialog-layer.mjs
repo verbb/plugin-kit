@@ -112,6 +112,55 @@ try {
     await page.getByRole('textbox', { name: 'URL' }).press('Escape');
     await page.waitForFunction(() => !document.querySelector('#insert-link').shadowRoot.querySelector('dialog').open);
 
+    // Leaving and re-entering the top layer must not move focus to the close button, where Space closes the dialog.
+    const url = page.getByRole('textbox', { name: 'URL' });
+    const linkOpen = () => page.locator('#insert-link').evaluate(dialog => dialog.open);
+    const linkIsModal = expected => page.waitForFunction(value => document.querySelector('#insert-link').shadowRoot.querySelector('dialog').matches(':modal') === value, expected, { timeout: 3000 });
+    await page.evaluate(() => document.querySelector('#insert-link').show());
+    await linkIsModal(true);
+    await url.fill('one three');
+    await url.evaluate(input => input.setSelectionRange(4, 4));
+    await page.evaluate(() => document.querySelector('#choose').click());
+    await linkIsModal(false);
+    await page.keyboard.type('two ');
+    await page.getByRole('button', { name: 'Cancel picker', exact: true }).click();
+    await linkIsModal(true);
+    await page.keyboard.type('and ');
+    assert.equal(await url.inputValue(), 'one two and three', 'typing must continue at the caret when a Craft modal opens and closes');
+
+    await url.evaluate(input => input.blur());
+    await page.evaluate(() => document.querySelector('#choose').click());
+    await linkIsModal(false);
+    await page.getByRole('button', { name: 'Cancel picker', exact: true }).click();
+    await linkIsModal(true);
+    await page.keyboard.press('Space');
+    await page.waitForTimeout(400);
+    assert.equal(await linkOpen(), true, 'Space must not close the dialog when no control had focus');
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => !document.querySelector('#insert-link').shadowRoot.querySelector('dialog').open);
+
+    // With two dialogs open, the lower one returns first. It must not take what Craft focused in the upper one.
+    await page.evaluate(() => document.querySelector('pk-dialog').show());
+    await page.evaluate(() => document.querySelector('#insert-link').show());
+    await linkIsModal(true);
+    await url.fill('one ');
+    await page.getByRole('button', { name: 'Close link', exact: true }).focus();
+    await page.evaluate(() => document.querySelector('#choose').click());
+    await linkIsModal(false);
+    await page.evaluate(() => {
+        const input = document.querySelector('#insert-link input');
+        input.focus();
+        input.setSelectionRange(4, 4);
+        document.querySelector('.modal button').click();
+    });
+    await linkIsModal(true);
+    await page.keyboard.type('two');
+    assert.equal(await url.inputValue(), 'one two', 'a dialog over another must keep the control that Craft focused');
+    await page.evaluate(async () => {
+        await document.querySelector('#insert-link').hide();
+        await document.querySelector('pk-dialog').hide();
+    });
+
     await page.evaluate(async () => {
         const dialog = document.querySelector('pk-dialog');
         await dialog.show();
@@ -149,7 +198,7 @@ try {
         'the page must scroll again after a dialog that was reopened while closing');
 
     assert.deepEqual(errors, []);
-    console.log('PASS: Craft picker layering and scrolling, input method Escape, repeated dismissal, and interrupted dialog transitions');
+    console.log('PASS: Craft picker layering and scrolling, input method Escape, focus kept under a Craft modal, repeated dismissal, and interrupted dialog transitions');
 } finally {
     await browser?.close();
     await server.close();

@@ -24,19 +24,10 @@ import {
 import { animateWithClass } from '../../utils/animate-with-class.js';
 import type { PkDropdownMenu } from '../dropdown-menu/pk-dropdown-menu.js';
 import { observeCraftHostModal, type CraftHostModalObserver } from '../../utils/craft-host-modal.js';
+import { deepActiveElement, rememberFocus, type FocusMemory } from '../../utils/focus-memory.js';
 import { pkDialogStyles } from './pk-dialog.styles.js';
 
 const CLOSE_ICON = renderIconHtml(xmark);
-
-const deepActiveElement = (): HTMLElement | null => {
-    let active = document.activeElement;
-
-    while (active?.shadowRoot?.activeElement) {
-        active = active.shadowRoot.activeElement;
-    }
-
-    return active instanceof HTMLElement ? active : null;
-};
 
 /** `contains()` that also crosses shadow roots between `node` and `container`. */
 const composedContains = (container: Node, node: Node): boolean => {
@@ -154,6 +145,9 @@ export class PkDialog extends PkElement {
     /** True while demoted from `showModal` so a Craft Garnish modal can stack above. */
     private yieldingToHostModal = false;
 
+    /** The control that had focus in this dialog when it yielded. */
+    private yieldedFocus: FocusMemory | null = null;
+
     private hostModalObserver: CraftHostModalObserver | null = null;
 
     /** Inline box captured before yield — cleared on restore. */
@@ -232,6 +226,8 @@ export class PkDialog extends PkElement {
             height: rect.height,
         };
         this.yieldingToHostModal = true;
+        const active = deepActiveElement();
+        const focus = active && rememberFocus(active);
 
         try {
             this.dialogElement.close();
@@ -240,10 +236,46 @@ export class PkDialog extends PkElement {
 
             // The lock only lets this dialog scroll, and Craft's modal is outside it.
             yieldBodyScrolling(this);
+            this.keepFocus(focus);
+            this.rememberYieldedFocus(focus);
         } catch {
             this.yieldingToHostModal = false;
             this.clearYieldPosition();
         }
+    }
+
+    /**
+     * `show()` and `showModal()` focus the first control, usually the close button, where the next Space or Enter
+     * would close the dialog. The panel does nothing with those keys, so it takes focus when nothing else can.
+     */
+    private keepFocus(...memories: (FocusMemory | null)[]): void {
+        if (!memories.some((memory) => memory?.restore())) {
+            this.dialogElement.focus({ preventScroll: true });
+        }
+    }
+
+    private rememberYieldedFocus(focus: FocusMemory | null): void {
+        this.yieldedFocus = focus && composedContains(this, focus.control) ? focus : null;
+
+        // Typing can continue until Craft's modal takes focus, so remember the caret again as that happens.
+        this.yieldedFocus?.control.addEventListener('blur', () => {
+            if (focus && this.yieldedFocus === focus) {
+                this.yieldedFocus = rememberFocus(focus.control);
+            }
+        }, { once: true });
+    }
+
+    /** What to focus when Craft's modal closes. Focus that's already back in the dialog comes first. */
+    private returningFocus(): FocusMemory | null {
+        const active = deepActiveElement();
+        const yielded = this.yieldedFocus;
+
+        if (!active || active === this.dialogElement || !composedContains(this, active)) {
+            return yielded;
+        }
+
+        // Craft focuses the same control again without its caret, unless something was added to it meanwhile.
+        return yielded?.control === active && yielded.isCurrent() ? yielded : rememberFocus(active);
     }
 
     /** Restore top-layer modal after Craft Garnish closes. */
@@ -268,6 +300,14 @@ export class PkDialog extends PkElement {
         // `showModal()`, so those dialogs re-enter after this one to stay above it.
         const dialogsAbove = getDismissiblesAbove(this).filter((overlay): overlay is PkDialog => overlay instanceof PkDialog);
         const focused = dialogsAbove.length ? deepActiveElement() : null;
+        const returning = this.returningFocus();
+        const yielded = this.yieldedFocus;
+        this.yieldedFocus = null;
+
+        // A dialog above that hasn't returned yet loses its focus to this one, so note what Craft focused in it.
+        dialogsAbove.filter((dialog) => dialog.yieldingToHostModal).forEach((dialog) => {
+            dialog.yieldedFocus = dialog.returningFocus();
+        });
 
         try {
             if (this.dialogElement.open) {
@@ -283,6 +323,8 @@ export class PkDialog extends PkElement {
         // `showModal()` moves focus, so return it to the dialog the user was working in.
         if (focused?.isConnected && dialogsAbove.some((dialog) => composedContains(dialog, focused))) {
             focused.focus({ preventScroll: true });
+        } else {
+            this.keepFocus(returning, yielded);
         }
     }
 
@@ -532,6 +574,7 @@ export class PkDialog extends PkElement {
         this.hostModalObserver?.disconnect();
         this.hostModalObserver = null;
         this.yieldingToHostModal = false;
+        this.yieldedFocus = null;
         this.clearYieldPosition();
     }
 

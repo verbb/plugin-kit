@@ -620,6 +620,31 @@ export class PkEditableTable extends PkFormAssociatedElement {
         void this.focusRowField(String(row._id));
     }
 
+    /** The control that last had focus in the table. */
+    private lastFocused: HTMLElement | null = null;
+
+    private rememberFocus(event: FocusEvent): void {
+        // A pressed cell only holds focus, so there's nothing in it to return to.
+        if (event.target instanceof HTMLElement && !event.target.matches(CELL_SELECTOR)) {
+            this.lastFocused = event.target;
+        }
+    }
+
+    /**
+     * Craft only sees the table as the focused element, and focuses it again when a modal or notification closes.
+     * Return to the control that was in use, instead of the first one.
+     */
+    override focus(options?: FocusOptions): void {
+        // `:focus-within` also covers custom cells, whose controls are outside the shadow root.
+        if (!this.matches(':focus-within')) {
+            this.lastFocused?.focus(options);
+        }
+
+        if (!this.matches(':focus-within')) {
+            super.focus(options);
+        }
+    }
+
     private findRow(rowId: string): HTMLTableRowElement | null {
         return this.renderRoot.querySelector<HTMLTableRowElement>(`tr[data-row-id="${CSS.escape(rowId)}"]`);
     }
@@ -1468,6 +1493,7 @@ export class PkEditableTable extends PkFormAssociatedElement {
                 @change=${this.stopInnerControlEvent}
                 @paste=${this.handleTablePaste}
                 @mousedown=${this.handleMouseDown}
+                @focusin=${this.rememberFocus}
                 @focusout=${this.releasePressedCell}
             >
                 <table class="et">

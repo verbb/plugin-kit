@@ -138,6 +138,51 @@ async function run(engine) {
             await settle();
             assert.equal(await focusedName(), 'Add choice');
         });
+        // Craft only sees the table as the focused element, and focuses it again when its modals close.
+        const handBack = async () => {
+            await page.evaluate(() => {
+                const active = document.activeElement;
+                active.blur();
+                active.focus();
+            });
+            await settle();
+        };
+        await check('focus handed back to the table returns to the cell in use', {}, async () => {
+            const cell = table.getByRole('textbox', { name: 'Choice, Beta', exact: true });
+            await cell.click();
+            await page.keyboard.press('End');
+            await page.keyboard.type(' one');
+            await handBack();
+            await page.keyboard.type(' two');
+            assert.equal(await titles(), 'Alpha|Beta one two|Gamma');
+        });
+        await check('focus handed back to a table whose custom cell is in use', { columns: [text, { name: 'notes', label: 'Notes', type: 'custom' }] }, async () => {
+            const focused = await page.evaluate(() => {
+                const table = document.querySelector('#table');
+                const button = document.createElement('button');
+                button.slot = 'cell:row1:notes';
+                button.textContent = 'Edit notes';
+                table.append(button);
+                button.focus();
+                table.focus();
+                const kept = document.activeElement.localName;
+                button.blur();
+                table.focus();
+                return [kept, document.activeElement.localName].join();
+            });
+            assert.equal(focused, 'button,button');
+        });
+        await check('focus handed back after the cell in use has gone', {}, async () => {
+            await table.getByRole('textbox', { name: 'Choice, Gamma', exact: true }).click();
+            await page.evaluate(async () => {
+                const table = document.querySelector('#table');
+                table.shadowRoot.activeElement.blur();
+                table.rows = table.rows.slice(0, 2);
+                await table.updateComplete;
+                table.focus();
+            });
+            assert.equal(await page.evaluate(() => window.focusedCell()), '0,0');
+        });
         assert.deepEqual(errors, [], 'no browser exceptions');
     } finally {
         await browser.close();
