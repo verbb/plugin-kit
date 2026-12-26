@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Editable table pointer</title>
+<style>body { margin: 0; overflow-x: hidden; } .field { position: relative; } pk-editable-table { display: block; } .note { display: block; width: 100%; }</style></head>
+<body>
+    <div class="field"><pk-editable-table id="table"></pk-editable-table></div>
+    <p><label>Copy from <input id="source"></label></p>
+    <script type="module">
+        import '@verbb/plugin-kit-web/components/editable-table/pk-editable-table.js';
+
+        const table = document.querySelector('#table');
+        window.clicks = 0;
+        window.resetFixture = async ({ columns, count = 40 }) => {
+            table.columns = columns;
+            table.rows = Array.from({ length: count }, (_, index) => ({ _id: `row${index}`, title: `Row ${index}`, color: '', other: '' }));
+            await table.updateComplete;
+            for (const row of table.rows) {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'note';
+                button.slot = `cell:${row._id}:note`;
+                button.textContent = 'Edit note';
+                button.addEventListener('click', () => { window.clicks += 1; });
+                const extras = document.createElement('div');
+                extras.slot = `cell:${row._id}:extras`;
+                extras.innerHTML = '<a href="#">Link</a> <label><input type="checkbox"> <span>Label</span></label>';
+                extras.querySelector('a').addEventListener('click', (event) => { event.preventDefault(); window.clicks += 1; });
+                table.append(button, extras);
+            }
+        };
+        document.body.dataset.ready = 'true';
+    </script>
+</body>
+</html>

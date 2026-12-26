@@ -3,6 +3,11 @@
 ## Unreleased
 
 ### Fixed
+- Fixed pressing a button, link or checkbox in a `pk-editable-table` custom cell scrolling to the table's first field in Safari instead of clicking it.
+- Fixed pressing a heading, or an empty part of a `pk-editable-table`, moving focus to the table's first field, so that typing changed it. Pressing beside a cell's field now focuses that field.
+- Fixed `focus()` on `pk-select`, `pk-combobox` and `pk-time-picker` reaching a hidden field instead of the control, and on `pk-color-input` reaching the colour picker instead of the text field.
+- Fixed `pk-lightswitch` widening the page when it's scrolled out of view inside a table, and ignoring the first click on it in Safari.
+- Fixed Space not working on a `pk-lightswitch` after clicking it in Safari.
 - Fixed `pk-time-picker` showing nothing for a time that isn't on the hour or half hour, or isn't one of its options.
 - Fixed `pk-time-picker` always using 12-hour English times in Craft. It now follows the user's time format.
 - Fixed `pk-editable-table` date and time cells having no button to clear their value.

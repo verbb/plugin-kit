@@ -85,6 +85,11 @@ export class PkColorInput extends PkFormAssociatedElement {
     @query('.hex-input')
     override input!: HTMLInputElement;
 
+    /** The color picker comes first, so the browser would focus that, and typing would be lost. */
+    override focus(options?: FocusOptions): void {
+        this.input?.focus(options);
+    }
+
     @state()
     private hexValue = '';
 

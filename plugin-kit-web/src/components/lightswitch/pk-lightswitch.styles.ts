@@ -24,6 +24,8 @@ export const pkLightswitchStyles = css`
         }
 
         .base {
+            /* Keeps the hidden checkbox beside the switch, so it scrolls and clips with it. */
+            position: relative;
             display: inline-flex;
             align-items: flex-start;
             gap: 0.5rem;

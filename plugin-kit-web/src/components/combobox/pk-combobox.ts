@@ -267,6 +267,11 @@ export class PkCombobox extends PkFormAssociatedElement {
         return this.popupMode && !this.multiple;
     }
 
+    /** The hidden value input comes first, so the browser would focus that. */
+    override focus(options?: FocusOptions): void {
+        (this.usesPopupMode ? this.popupTrigger : this.controlInput)?.focus(options);
+    }
+
     private get activeInput(): HTMLInputElement | undefined {
         return this.usesPopupMode ? this.panelInput : this.controlInput;
     }

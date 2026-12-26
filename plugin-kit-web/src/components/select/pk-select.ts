@@ -208,6 +208,11 @@ export class PkSelect extends PkFormAssociatedElement {
     @query('.value-input')
     override input!: HTMLInputElement;
 
+    /** The hidden value input comes first, so the browser would focus that. */
+    override focus(options?: FocusOptions): void {
+        this.triggerButton?.focus(options);
+    }
+
     private get panelElement(): HTMLDivElement | null {
         return this.popupElement?.getContentElement() as HTMLDivElement | null ?? null;
     }

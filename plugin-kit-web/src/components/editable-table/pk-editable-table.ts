@@ -92,6 +92,22 @@ export type {
     PkEditableTableRowModifier,
 } from './editable-table-model.js';
 
+/** Anything in a cell that takes focus when it's pressed, including Plugin Kit controls. */
+const FOCUSABLE_SELECTOR = 'a[href], button, iframe, input, select, summary, textarea, [data-pk], [tabindex]';
+
+/** What takes focus when nothing in it can. */
+const CELL_SELECTOR = 'td, th';
+
+/** Focusing a component selects its text in Chrome, and leaves the caret at the start in Firefox. */
+const moveCaretToEnd = (field: HTMLElement): void => {
+    const input = field.shadowRoot?.activeElement;
+
+    // Number inputs don't have a caret position.
+    if ((input instanceof HTMLInputElement || input instanceof HTMLTextAreaElement) && input.selectionStart !== null) {
+        input.setSelectionRange(input.value.length, input.value.length);
+    }
+};
+
 export {
     getCustomCellSlotName,
     isCustomColumn,
@@ -669,6 +685,62 @@ export class PkEditableTable extends PkFormAssociatedElement {
     private ignoreRepeatedEnter(event: KeyboardEvent): void {
         if (event.repeat && event.key === 'Enter') {
             event.preventDefault();
+        }
+    }
+
+    /**
+     * The table delegates focus, so pressing something that can't take it focuses the first field instead, and typing
+     * then changes that field. It can also scroll the page before the click lands. Safari treats buttons, links and
+     * checkboxes this way too, unless they have a `tabindex`.
+     */
+    private handleMouseDown(event: MouseEvent): void {
+        if (event.defaultPrevented) {
+            return;
+        }
+
+        const path = event.composedPath();
+        const inside = path.slice(0, path.indexOf(this)).filter((node): node is HTMLElement => node instanceof HTMLElement);
+        const cellIndex = inside.findIndex((element) => element.getRootNode() === this.renderRoot && element.matches(CELL_SELECTOR));
+
+        // Outside the cells there's only the scrollbar, which leaves focus where it is.
+        if (cellIndex === -1) {
+            event.preventDefault();
+            return;
+        }
+
+        const cell = inside[cellIndex];
+        const content = inside.slice(0, cellIndex);
+        const control = content.find((element) => element.matches(FOCUSABLE_SELECTOR));
+
+        // Editable content belongs to its editor, which may treat a new attribute as a change.
+        if (control && !control.matches('[data-pk], [tabindex]') && !content.some((element) => element.isContentEditable)) {
+            control.tabIndex = 0;
+        }
+
+        // The space around a cell's field is part of the cell.
+        const field = !control && event.button === 0 ? cell.querySelector<HTMLElement>('.cell-pk-control') : null;
+
+        if (field) {
+            event.preventDefault();
+            field.focus();
+            moveCaretToEnd(field);
+            return;
+        }
+
+        // The browser focuses the nearest thing that can take it, so this only matters when nothing in the cell can. Text can
+        // still be selected.
+        this.pressedCell?.removeAttribute('tabindex');
+        this.pressedCell = cell;
+        cell.tabIndex = -1;
+    }
+
+    /** The cell that can hold focus after a press, until focus moves on. */
+    private pressedCell: HTMLElement | null = null;
+
+    private releasePressedCell(event: FocusEvent): void {
+        if (event.relatedTarget !== this.pressedCell) {
+            this.pressedCell?.removeAttribute('tabindex');
+            this.pressedCell = null;
         }
     }
 
@@ -1395,6 +1467,8 @@ export class PkEditableTable extends PkFormAssociatedElement {
                 @input=${this.stopInnerControlEvent}
                 @change=${this.stopInnerControlEvent}
                 @paste=${this.handleTablePaste}
+                @mousedown=${this.handleMouseDown}
+                @focusout=${this.releasePressedCell}
             >
                 <table class="et">
                     <thead>

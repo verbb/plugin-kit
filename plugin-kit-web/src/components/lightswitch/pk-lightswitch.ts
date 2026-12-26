@@ -205,6 +205,7 @@ export class PkLightswitch extends PkFormAssociatedElement {
         const hasLabel = this.hasLabelContent();
 
         // The checkbox only backs validation, so it's hidden from screen readers, which would read a second, unnamed control.
+        // Safari only focuses a pressed button that has a tabindex, and would focus the checkbox instead.
         return html`
             <div part="base" class="base">
                 <button
@@ -212,6 +213,7 @@ export class PkLightswitch extends PkFormAssociatedElement {
                     class="switch"
                     type="button"
                     role="switch"
+                    tabindex="0"
                     ?disabled=${this.disabled}
                     aria-checked=${this.checked ? 'true' : 'false'}
                     aria-invalid=${this.invalid ? 'true' : nothing}
