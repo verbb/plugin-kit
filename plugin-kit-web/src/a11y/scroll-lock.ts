@@ -23,6 +23,9 @@ import { getOffset } from './offset.js';
 
 const locks = new Set<HTMLElement>();
 
+/** Locks that keep the page still, but let a Craft modal outside their overlay scroll. */
+const yieldedLocks = new Set<HTMLElement>();
+
 /** Undo for the currently applied lock (only while locks.size > 0). */
 let restoreLock: (() => void) | null = null;
 
@@ -38,7 +41,11 @@ const SCROLL_KEYS = new Set([
     'End',
 ]);
 
-function eventPathContainsLock(event: Event): boolean {
+function allowsScrolling(event: Event): boolean {
+    if ([...locks].every((lock) => yieldedLocks.has(lock))) {
+        return true;
+    }
+
     for (const node of event.composedPath()) {
         if (node instanceof HTMLElement && locks.has(node)) {
             return true;
@@ -70,14 +77,14 @@ function applyScrollLock(): () => void {
     body.style.setProperty('overflow', 'hidden', 'important');
 
     const onWheel = (event: WheelEvent) => {
-        if (eventPathContainsLock(event)) {
+        if (allowsScrolling(event)) {
             return;
         }
         event.preventDefault();
     };
 
     const onTouchMove = (event: TouchEvent) => {
-        if (eventPathContainsLock(event)) {
+        if (allowsScrolling(event)) {
             return;
         }
         event.preventDefault();
@@ -87,7 +94,7 @@ function applyScrollLock(): () => void {
         if (!SCROLL_KEYS.has(event.key)) {
             return;
         }
-        if (eventPathContainsLock(event) || isEditableTarget(event.target)) {
+        if (allowsScrolling(event) || isEditableTarget(event.target)) {
             return;
         }
         event.preventDefault();
@@ -111,6 +118,13 @@ function applyScrollLock(): () => void {
 }
 
 export function lockBodyScrolling(lockingEl: HTMLElement): void {
+    yieldedLocks.delete(lockingEl);
+
+    // Locking twice would apply the lock again and lose the first one's restore function.
+    if (locks.has(lockingEl)) {
+        return;
+    }
+
     locks.add(lockingEl);
 
     if (locks.size === 1) {
@@ -121,8 +135,16 @@ export function lockBodyScrolling(lockingEl: HTMLElement): void {
     }
 }
 
+/** Let a Craft modal above this overlay scroll. The page stays locked, and `lockBodyScrolling()` ends it. */
+export function yieldBodyScrolling(lockingEl: HTMLElement): void {
+    if (locks.has(lockingEl)) {
+        yieldedLocks.add(lockingEl);
+    }
+}
+
 export function unlockBodyScrolling(lockingEl: HTMLElement): void {
     locks.delete(lockingEl);
+    yieldedLocks.delete(lockingEl);
 
     if (locks.size === 0) {
         restoreLock?.();
@@ -141,6 +163,7 @@ export function getScrollLockDepth(): number {
 /** Emergency clear when lock ref-count and html class drift out of sync. */
 export function forceClearScrollLock(): void {
     locks.clear();
+    yieldedLocks.clear();
     restoreLock?.();
     restoreLock = null;
     document.documentElement.classList.remove('pk-scroll-lock');

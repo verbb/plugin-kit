@@ -8,6 +8,10 @@
 - Fixed `focus()` on `pk-select`, `pk-combobox` and `pk-time-picker` reaching a hidden field instead of the control, and on `pk-color-input` reaching the colour picker instead of the text field.
 - Fixed `pk-lightswitch` widening the page when it's scrolled out of view inside a table, and ignoring the first click on it in Safari.
 - Fixed Space not working on a `pk-lightswitch` after clicking it in Safari.
+- Fixed Craft element selectors opened from a `pk-dialog` not scrolling with the mouse wheel, touch or keyboard.
+- Fixed spaces and arrow keys not working in Plugin Kit text boxes in a slideout opened from a Craft element selector over a `pk-dialog`.
+- Fixed `pk-dialog` closing when Escape is pressed to cancel a Japanese, Chinese or Korean conversion on a Mac.
+- Fixed the page no longer scrolling after a `pk-dialog` is reopened while it's still closing.
 - Fixed `pk-time-picker` showing nothing for a time that isn't on the hour or half hour, or isn't one of its options.
 - Fixed `pk-time-picker` always using 12-hour English times in Craft. It now follows the user's time format.
 - Fixed `pk-editable-table` date and time cells having no button to clear their value.

@@ -11,7 +11,7 @@ import {
     registerDismissible,
     unregisterDismissible,
 } from '../../a11y/dismissible-stack.js';
-import { lockBodyScrolling, unlockBodyScrolling } from '../../a11y/scroll-lock.js';
+import { lockBodyScrolling, unlockBodyScrolling, yieldBodyScrolling } from '../../a11y/scroll-lock.js';
 import { PkElement } from '../../base/pk-element.js';
 import { xmark, renderIconHtml } from '../../icons/index.js';
 import {
@@ -170,6 +170,12 @@ export class PkDialog extends PkElement {
             return;
         }
 
+        // Escape cancels a conversion while an input method is composing. Safari has already ended the composition by
+        // now, so only the key code shows it there.
+        if (event.isComposing || event.keyCode === 229) {
+            return;
+        }
+
         if (event.key === 'Escape' && this.open && isTopDismissible(this)) {
             event.preventDefault();
             event.stopPropagation();
@@ -231,6 +237,9 @@ export class PkDialog extends PkElement {
             this.dialogElement.close();
             this.dialogElement.show();
             this.applyYieldPosition(this.yieldBox);
+
+            // The lock only lets this dialog scroll, and Craft's modal is outside it.
+            yieldBodyScrolling(this);
         } catch {
             this.yieldingToHostModal = false;
             this.clearYieldPosition();
@@ -248,6 +257,10 @@ export class PkDialog extends PkElement {
 
         if (!this.open || !this.dialogElement) {
             return;
+        }
+
+        if (!this.disableScrollLock) {
+            lockBodyScrolling(this);
         }
 
         // Craft runs a picker's selection callback before its modal fades out, so a dialog opened

@@ -51,8 +51,27 @@ try {
             await page.waitForFunction(() => document.querySelector('pk-dialog').shadowRoot.querySelector('dialog').matches(':modal'));
             await page.getByRole('button', { name: 'Choose asset', exact: true }).click();
             await page.waitForFunction(() => !document.querySelector('pk-dialog').shadowRoot.querySelector('dialog').matches(':modal'), null, { timeout: 3000 });
+            // The picker is outside the dialog, so the dialog's scroll lock must not stop it scrolling.
+            await page.locator('#list').hover();
+            await page.mouse.wheel(0, 200);
+            await page.waitForFunction(() => document.querySelector('#list').scrollTop > 0, null, { timeout: 3000 });
+            // Craft removes its own lock as soon as any of its modals or slideouts closes, so the page can't rely on it.
+            const pageTop = await page.evaluate(() => scrollY);
+            await page.mouse.move(5, 5);
+            await page.mouse.wheel(0, 200);
+            await page.waitForTimeout(200);
+            assert.equal(await page.evaluate(() => scrollY), pageTop, 'the page must stay still while the picker is open');
+            // An entry can be created from the picker. Its Plugin Kit text boxes are in shadow roots, so the page only sees their hosts.
+            const title = page.locator('#new-entry-title input');
+            await title.click();
+            await page.keyboard.type('Open nine to five');
+            await page.keyboard.press('ArrowLeft');
+            assert.deepEqual(await title.evaluate(input => [input.value, input.selectionStart]), ['Open nine to five', 16],
+                'spaces and arrow keys must work in a text box above the dialog');
             await page.getByRole('button', { name: 'Cancel picker', exact: true }).click();
             await page.waitForFunction(() => document.querySelector('pk-dialog').shadowRoot.querySelector('dialog').matches(':modal'));
+            assert.equal(await page.evaluate(() => document.documentElement.classList.contains('pk-scroll-lock')), true,
+                'the page must be locked again once the picker closes');
             await page.getByRole('button', { name: 'Close Bulk', exact: true }).click();
             await page.waitForFunction(() => !document.querySelector('pk-dialog').open);
         }
@@ -80,6 +99,18 @@ try {
     await page.waitForFunction(() => !document.querySelector('#insert-link').open);
     await page.getByRole('button', { name: 'Close Bulk', exact: true }).click();
     await page.waitForFunction(() => !document.querySelector('pk-dialog').open);
+
+    // Escape cancels an input method's conversion before it can close the dialog. Safari sends only the key code.
+    await page.evaluate(() => document.querySelector('#insert-link').show());
+    for (const composing of [{ isComposing: true, keyCode: 229 }, { keyCode: 229 }]) {
+        await page.getByRole('textbox', { name: 'URL' }).evaluate((input, init) => {
+            input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, composed: true, cancelable: true, ...init }));
+        }, composing);
+        assert.equal(await page.locator('#insert-link').evaluate(dialog => dialog.open), true,
+            'cancelling a conversion must not close the dialog');
+    }
+    await page.getByRole('textbox', { name: 'URL' }).press('Escape');
+    await page.waitForFunction(() => !document.querySelector('#insert-link').shadowRoot.querySelector('dialog').open);
 
     await page.evaluate(async () => {
         const dialog = document.querySelector('pk-dialog');
@@ -114,9 +145,11 @@ try {
     });
     assert.equal(await page.locator('pk-dialog').first().evaluate(dialog => dialog.open || dialog.shadowRoot.querySelector('dialog').open), false,
         'closing during entry must not emit a late open state');
+    assert.equal(await page.evaluate(() => document.body.style.overflow), '',
+        'the page must scroll again after a dialog that was reopened while closing');
 
     assert.deepEqual(errors, []);
-    console.log('PASS: Craft picker layering, repeated dismissal, and interrupted dialog transitions');
+    console.log('PASS: Craft picker layering and scrolling, input method Escape, repeated dismissal, and interrupted dialog transitions');
 } finally {
     await browser?.close();
     await server.close();
