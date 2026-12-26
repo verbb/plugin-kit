@@ -20,6 +20,8 @@
 - Fixed the clear button in `pk-date-picker` opening the calendar when it's pressed with Enter or Space.
 - Fixed `pk-calendar` and `pk-date-picker` naming months and days in the Persian or Thai Buddhist calendar for people using those languages. Dates are always Gregorian.
 - Fixed `pk-calendar` giving every day the same heading in Arabic, and all but one in Hebrew.
+- Fixed keyboard focus not being visible on the colour swatch in `pk-color-input`.
+- Fixed keyboard focus not being visible on most components in Windows contrast themes and other forced colors modes.
 
 ## 2.6.1 - 2026-12-25
 

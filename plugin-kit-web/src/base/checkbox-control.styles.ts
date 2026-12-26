@@ -24,6 +24,9 @@ export const checkboxControlStyles = css`
         }
 
         .input:focus-visible + .control {
+            /* The transparent outline remains visible in forced-colors mode. */
+            outline: 2px solid transparent;
+            outline-offset: 1px;
             border-color: var(--pk-color-sky-600);
             box-shadow: 0 0 0 1px var(--pk-color-sky-600), 0 0 4px 0 hsl(from var(--pk-color-sky-600) h s l / 0.7);
         }

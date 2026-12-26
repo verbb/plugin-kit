@@ -467,6 +467,7 @@ export const pkButtonStyles = [
             }
 
             :host([variant='link']) .button:focus-visible {
+                --_focus-outline-offset: 1px;
                 box-shadow: none;
                 text-decoration: underline;
             }

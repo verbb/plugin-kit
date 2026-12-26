@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Focus rings</title>
+<style>body { margin: 20px; } pk-editable-table { display: block; }</style></head>
+<body>
+    <pk-editable-table id="table" reorderable></pk-editable-table>
+    <script type="module">
+        import '@verbb/plugin-kit-web/tokens.css';
+        import '@verbb/plugin-kit-web/components/editable-table/pk-editable-table.js';
+
+        const table = document.querySelector('#table');
+        table.columns = ['text', 'date', 'time', 'select', 'checkbox', 'lightswitch', 'color'].map((type) => ({ name: type, label: type, type, options: [{ label: 'One', value: 'one' }] }));
+        table.rows = [{ _id: 'a', text: 'Item', date: '2026-12-05', time: '09:00', select: 'one', checkbox: false, lightswitch: false, color: '#ff5733' }];
+        await table.updateComplete;
+        document.body.dataset.ready = 'true';
+    </script>
+</body>
+</html>

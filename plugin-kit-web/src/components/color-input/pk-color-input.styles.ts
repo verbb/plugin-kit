@@ -131,6 +131,14 @@ export const pkColorInputStyles = css`
             appearance: none;
         }
 
+        /* The color picker itself is invisible, so the swatch shows its focus. */
+        .swatch:has(.swatch-picker:focus-visible) {
+            /* The transparent outline remains visible in forced-colors mode. */
+            outline: 2px solid transparent;
+            outline-offset: 1px;
+            box-shadow: var(--pk-shadow-focus-inset);
+        }
+
         .swatch-picker:disabled {
             cursor: not-allowed;
         }

@@ -177,6 +177,14 @@ export const pkInputStyles = css`
             min-width: 0;
         }
 
+        /* The focus outline is drawn inside the input, so make room for it beside the text without moving the text. */
+        @media (forced-colors: active) {
+            .input:focus-visible {
+                margin-inline: -4px;
+                padding-inline: 4px;
+            }
+        }
+
         /* Keep the browser from adding a second clear control. */
         .input[data-custom-clear]::-webkit-search-cancel-button {
             -webkit-appearance: none;

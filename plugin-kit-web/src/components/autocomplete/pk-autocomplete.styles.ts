@@ -101,6 +101,7 @@ export const pkAutocompleteStyles = [
         }
 
         .autocomplete-input {
+            --_focus-outline-offset: 1px;
             flex: 1 1 auto;
             width: 100%;
             min-width: 0;
