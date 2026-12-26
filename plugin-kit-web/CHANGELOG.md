@@ -28,6 +28,8 @@
 - Fixed `pk-date-picker` keeping its calendar open after focus was moved out of it with Tab.
 - Fixed `pk-calendar` arrow keys, and the arrows on its Next and Previous buttons, going the wrong way in right-to-left languages.
 - Fixed `pk-calendar` giving every day the same heading in Arabic, and all but one in Hebrew.
+- Fixed `pk-editable-table` number cells with a decimal being reported as invalid to screen readers, and by the browser's tooltip.
+- Fixed arrow keys and step buttons in `pk-editable-table` number cells dropping the decimals in Chrome and Safari.
 - Fixed keyboard focus not being visible on the colour swatch in `pk-color-input`.
 - Fixed keyboard focus not being visible on most components in Windows contrast themes and other forced colors modes.
 

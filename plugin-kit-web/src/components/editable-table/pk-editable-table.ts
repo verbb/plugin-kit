@@ -1217,6 +1217,7 @@ export class PkEditableTable extends PkFormAssociatedElement {
                 fit-cell
                 size="xs"
                 type=${type}
+                step=${type === 'number' ? 'any' : nothing}
                 .value=${String(value ?? '')}
                 placeholder=${column.placeholder ?? nothing}
                 ?disabled=${this.disabled}

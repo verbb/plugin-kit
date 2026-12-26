@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Number cells</title>
+</head>
+<body>
+    <pk-editable-table></pk-editable-table>
+    <script type="module">
+        import '@verbb/plugin-kit-web/components/editable-table/pk-editable-table.js';
+
+        const table = document.querySelector('pk-editable-table');
+        table.columns = [{ name: 'price', label: 'Price', type: 'number' }];
+        table.rows = ['49.95', '-3.5', '0.00001', '1e-5', '50', ''].map((price, index) => ({ _id: `row${index}`, price }));
+        await table.updateComplete;
+        document.body.dataset.ready = 'true';
+    </script>
+</body>
+</html>
