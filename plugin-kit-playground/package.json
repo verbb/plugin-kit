@@ -27,6 +27,8 @@
         "test:form-associated-toggles": "node scripts/test-form-associated-toggles.mjs",
         "test:editable-table-number": "node scripts/test-editable-table-number.mjs",
         "test:choice-cards": "node scripts/test-choice-cards.mjs",
+        "test:dialog-menu-copies": "node scripts/test-dialog-menu-copies.mjs",
+        "test:dialog-outside-press": "node scripts/test-dialog-outside-press.mjs",
         "test:code-block": "node scripts/test-code-block.mjs",
         "test:combobox-active-option": "node scripts/test-combobox-active-option.mjs",
         "test:popover-focus": "node scripts/test-popover-focus.mjs",

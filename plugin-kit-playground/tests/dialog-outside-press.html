@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Pressing outside a dialog</title></head>
+<body style="height: 2000px">
+    <pk-dialog id="dialog" label="Edit columns">
+        <input id="field" aria-label="Heading">
+        <pk-select id="select" aria-label="Type"><pk-option value="a">A</pk-option><pk-option value="b">B</pk-option></pk-select>
+        <pk-dropdown-menu id="menu"><pk-button slot="trigger" id="menu-trigger">Actions</pk-button><pk-dropdown-item>Insert</pk-dropdown-item></pk-dropdown-menu>
+        <pk-combobox id="combobox" aria-label="Entry"><pk-option value="a">A</pk-option><pk-option value="b">B</pk-option></pk-combobox>
+        <pk-date-picker id="date" aria-label="Date"></pk-date-picker>
+        <pk-popover id="popover"><pk-button slot="trigger" id="popover-trigger">Info</pk-button><p>Details</p></pk-popover>
+    </pk-dialog>
+    <pk-dialog id="nested" label="Options">
+        <pk-select id="nested-select" aria-label="Nested"><pk-option value="a">A</pk-option></pk-select>
+    </pk-dialog>
+    <script type="module">
+        import '@verbb/plugin-kit-web/components/button/pk-button.js';
+        import '@verbb/plugin-kit-web/components/combobox/pk-combobox.js';
+        import '@verbb/plugin-kit-web/components/date-picker/pk-date-picker.js';
+        import '@verbb/plugin-kit-web/components/dialog/pk-dialog.js';
+        import '@verbb/plugin-kit-web/components/dropdown-menu/pk-dropdown-item.js';
+        import '@verbb/plugin-kit-web/components/dropdown-menu/pk-dropdown-menu.js';
+        import '@verbb/plugin-kit-web/components/popover/pk-popover.js';
+        import '@verbb/plugin-kit-web/components/select/pk-option.js';
+        import '@verbb/plugin-kit-web/components/select/pk-select.js';
+
+        document.body.dataset.ready = 'true';
+    </script>
+</body>
+</html>

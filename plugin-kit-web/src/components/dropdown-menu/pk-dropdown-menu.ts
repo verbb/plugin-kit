@@ -153,6 +153,7 @@ export class PkDropdownMenu extends PkElement {
             this.popupElement.active = false;
         }
         this.menuElement?.classList.remove('show', 'hide');
+        document.removeEventListener('keydown', this.handleDocumentEscape, true);
         document.removeEventListener('keydown', this.handleDocumentKeyDown);
         document.removeEventListener('pointerdown', this.handleDocumentPointerDown, true);
         document.removeEventListener('mousemove', this.handleGlobalMouseMove);
@@ -384,6 +385,7 @@ export class PkDropdownMenu extends PkElement {
         this.popupElement.active = false;
         this.menuElement?.classList.remove('show', 'hide');
         this.closeAllSubmenus();
+        document.removeEventListener('keydown', this.handleDocumentEscape, true);
         document.removeEventListener('keydown', this.handleDocumentKeyDown);
         document.removeEventListener('pointerdown', this.handleDocumentPointerDown, true);
         document.removeEventListener('mousemove', this.handleGlobalMouseMove);
@@ -566,17 +568,24 @@ export class PkDropdownMenu extends PkElement {
         itemToSelect.scrollIntoView({ block: 'nearest' });
     }
 
+    /**
+     * Escape closes only this menu. It's handled in the capture phase, like the other overlays, because the dialog
+     * around the menu can come from another plugin's older copy of Plugin Kit, which keeps a stack of its own.
+     */
+    private handleDocumentEscape = (event: KeyboardEvent): void => {
+        if (event.key !== 'Escape' || !this.open || !isTopDismissible(this)) {
+            return;
+        }
+
+        event.preventDefault();
+        event.stopPropagation();
+        this.open = false;
+        this.getTrigger()?.focus({ preventScroll: true });
+    };
+
     /** `handleDocumentKeyDown` — arrows, Home/End, typeahead, Enter/Space, submenu. */
     private handleDocumentKeyDown = (event: KeyboardEvent): void => {
         const isRtl = this.isRtl();
-
-        if (event.key === 'Escape' && this.open && isTopDismissible(this)) {
-            event.preventDefault();
-            event.stopPropagation();
-            this.open = false;
-            this.getTrigger()?.focus({ preventScroll: true });
-            return;
-        }
 
         if (!this.open) {
             return;
@@ -773,6 +782,7 @@ export class PkDropdownMenu extends PkElement {
         this.open = true;
         openDropdowns.add(this);
         registerDismissible(this);
+        document.addEventListener('keydown', this.handleDocumentEscape, true);
         document.addEventListener('keydown', this.handleDocumentKeyDown);
         document.addEventListener('pointerdown', this.handleDocumentPointerDown, true);
         document.addEventListener('mousemove', this.handleGlobalMouseMove);
@@ -787,6 +797,7 @@ export class PkDropdownMenu extends PkElement {
             this.popupElement.active = false;
             openDropdowns.delete(this);
             unregisterDismissible(this);
+            document.removeEventListener('keydown', this.handleDocumentEscape, true);
             document.removeEventListener('keydown', this.handleDocumentKeyDown);
             document.removeEventListener('pointerdown', this.handleDocumentPointerDown, true);
             document.removeEventListener('mousemove', this.handleGlobalMouseMove);
@@ -795,6 +806,11 @@ export class PkDropdownMenu extends PkElement {
 
         this.menuElement.classList.remove('hide');
         await animateWithClass(this.menuElement, 'show');
+
+        // Closed while it was opening, so focus stays where closing put it.
+        if (!this.open) {
+            return;
+        }
 
         const items = this.getItems();
 
@@ -845,6 +861,7 @@ export class PkDropdownMenu extends PkElement {
         this.open = false;
         openDropdowns.delete(this);
         unregisterDismissible(this);
+        document.removeEventListener('keydown', this.handleDocumentEscape, true);
         document.removeEventListener('keydown', this.handleDocumentKeyDown);
         document.removeEventListener('pointerdown', this.handleDocumentPointerDown, true);
         document.removeEventListener('mousemove', this.handleGlobalMouseMove);

@@ -466,11 +466,13 @@ export class PkDatePicker extends PkFormAssociatedElement {
             });
         }
 
-        if (!this.open || event.key !== 'Escape') {
+        if (!this.open || event.key !== 'Escape' || !isTopDismissible(this)) {
             return;
         }
 
         event.preventDefault();
+        // The dialog around it would close as well.
+        event.stopPropagation();
         void this.closePanel('escape');
     };
 

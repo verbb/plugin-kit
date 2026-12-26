@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>A menu and a dialog from two copies of Plugin Kit</title>
+</head>
+<body>
+    <pk-dialog label="Columns">
+        <pk-dropdown-menu>
+            <button slot="trigger">Actions</button>
+            <pk-dropdown-item>
+                More
+                <pk-dropdown-item slot="submenu">Move up</pk-dropdown-item>
+            </pk-dropdown-item>
+        </pk-dropdown-menu>
+        <button id="last">Done</button>
+    </pk-dialog>
+    <script type="module">
+        // Two plugins on a page each bring their own copy, and the first to define an element wins.
+        // `?copies=2` loads the dialog from a copy of its own, first or last.
+        const query = new URLSearchParams(location.search);
+        const dialog = () => query.get('copies') === '2'
+            ? import('@verbb/plugin-kit-web/components/dialog/pk-dialog.js?second-copy')
+            : import('@verbb/plugin-kit-web/components/dialog/pk-dialog.js');
+        const menu = async () => {
+            await import('@verbb/plugin-kit-web/components/dropdown-menu/pk-dropdown-menu.js');
+            await import('@verbb/plugin-kit-web/components/dropdown-menu/pk-dropdown-item.js');
+        };
+        // `?older=` stands in for an element from a copy of 2.6.1 or earlier, which keeps a list of its own and
+        // listens for Escape on the document from when it opens.
+        const older = (name) => customElements.define(name, class extends HTMLElement {
+            #open = false;
+            get open() {
+                return this.#open;
+            }
+            set open(value) {
+                this.#open = value;
+                document[value ? 'addEventListener' : 'removeEventListener']('keydown', this.#close);
+            }
+            connectedCallback() {
+                this.querySelector(':scope > [slot="trigger"]')?.addEventListener('click', (event) => {
+                    // Safari doesn't focus a clicked button. The real menu focuses its panel.
+                    event.currentTarget.focus();
+                    this.open = true;
+                });
+            }
+            #close = (event) => {
+                if (event.key === 'Escape') {
+                    event.preventDefault();
+                    this.open = false;
+                }
+            };
+        });
+        const load = {
+            dialog: query.get('older') === 'dialog' ? () => older('pk-dialog') : dialog,
+            menu: query.get('older') === 'menu' ? () => older('pk-dropdown-menu') : menu,
+        };
+        for (const name of query.get('first') === 'menu' ? ['menu', 'dialog'] : ['dialog', 'menu']) {
+            await load[name]();
+        }
+        document.querySelector('pk-dialog').open = true;
+        document.body.dataset.ready = 'true';
+    </script>
+</body>
+</html>

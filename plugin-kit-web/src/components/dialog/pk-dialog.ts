@@ -158,6 +158,25 @@ export class PkDialog extends PkElement {
         return this.querySelector(':scope > [slot="header"]') !== null;
     }
 
+    /** The latest press that began while another overlay was open above this dialog. */
+    private pressBelowOverlay: Event | null = null;
+
+    // Overlays close themselves from capture listeners on the document, which run before the press reaches this dialog,
+    // so note on the window whether one was open.
+    private handleWindowPointerDown = (event: Event): void => {
+        this.pressBelowOverlay = isTopDismissible(this) ? null : event;
+    };
+
+    /**
+     * Whether a key was pressed in an open menu inside this dialog. The menu closes itself. It can come from another
+     * plugin's older copy of Plugin Kit, which keeps a stack of its own, so `isTopDismissible()` doesn't know about it.
+     */
+    private isInOpenMenu(event: KeyboardEvent): boolean {
+        const path = event.composedPath();
+
+        return path.slice(0, Math.max(path.indexOf(this), 0)).some((node) => isDropdownMenu(node) && node.open);
+    }
+
     private handleDocumentKeyDown = (event: KeyboardEvent): void => {
         // Craft modal owns Escape while we have yielded the top layer.
         if (this.yieldingToHostModal) {
@@ -170,7 +189,7 @@ export class PkDialog extends PkElement {
             return;
         }
 
-        if (event.key === 'Escape' && this.open && isTopDismissible(this)) {
+        if (event.key === 'Escape' && this.open && isTopDismissible(this) && !this.isInOpenMenu(event)) {
             event.preventDefault();
             event.stopPropagation();
             void this.requestClose('escape');
@@ -563,6 +582,7 @@ export class PkDialog extends PkElement {
 
     private addOpenListeners(): void {
         document.addEventListener('keydown', this.handleDocumentKeyDown);
+        window.addEventListener('pointerdown', this.handleWindowPointerDown, true);
         registerDismissible(this);
         this.hostModalObserver?.disconnect();
         this.hostModalObserver = observeCraftHostModal(this.onHostModalPresenceChange, { ignoreExisting: true });
@@ -570,6 +590,8 @@ export class PkDialog extends PkElement {
 
     private removeOpenListeners(): void {
         document.removeEventListener('keydown', this.handleDocumentKeyDown);
+        window.removeEventListener('pointerdown', this.handleWindowPointerDown, true);
+        this.pressBelowOverlay = null;
         unregisterDismissible(this);
         this.hostModalObserver?.disconnect();
         this.hostModalObserver = null;
@@ -603,10 +625,8 @@ export class PkDialog extends PkElement {
             return;
         }
 
-        // Nested overlays (dropdown / select / combobox) register above us on the
-        // dismissible stack. Their capture-phase light-dismiss runs first; skip closing
-        // the dialog for the same click so “click off the menu” doesn’t also dismiss us.
-        if (!isTopDismissible(this)) {
+        // The press that closes a menu or list above this dialog doesn't also dismiss the dialog.
+        if (event === this.pressBelowOverlay || !isTopDismissible(this)) {
             return;
         }
 

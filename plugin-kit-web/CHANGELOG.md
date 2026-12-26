@@ -5,6 +5,10 @@
 ### Fixed
 - Fixed keyboard focus moving to a `pk-dialog`'s close button when a Craft modal opens or closes over it, so that the next Space or Enter closed the dialog. It now stays where it was.
 - Fixed `pk-editable-table` moving focus to its first field when a Craft modal or notification closes. It now returns to the field that was in use.
+- Fixed a press outside a `pk-dialog` closing it as well as the select, menu, date picker or popover that was open in it.
+- Fixed Escape on an open `pk-date-picker` closing the `pk-dialog` around it as well.
+- Fixed Escape on an open `pk-dropdown-menu` closing the `pk-dialog` around it as well, when another plugin on the page brings its own copy of Plugin Kit.
+- Fixed keyboard focus being lost when a `pk-dropdown-menu` is closed while it's still opening.
 - Fixed form controls without a `name`, such as a `pk-editable-table` that's kept in sync by its page, showing another control's value or an older one after pressing Back in Chrome or Edge.
 - Fixed pressing a button, link or checkbox in a `pk-editable-table` custom cell scrolling to the table's first field in Safari instead of clicking it.
 - Fixed pressing a heading, or an empty part of a `pk-editable-table`, moving focus to the table's first field, so that typing changed it. Pressing beside a cell's field now focuses that field.
