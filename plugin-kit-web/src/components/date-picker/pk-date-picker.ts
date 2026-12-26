@@ -455,7 +455,8 @@ export class PkDatePicker extends PkFormAssociatedElement {
     };
 
     private handleControlKeyDown = (event: KeyboardEvent): void => {
-        if (this.disabled) {
+        // The clear button sits inside the control and handles its own keys.
+        if (this.disabled || event.target !== event.currentTarget) {
             return;
         }
 

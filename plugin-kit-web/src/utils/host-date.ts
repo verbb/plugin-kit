@@ -128,10 +128,18 @@ function formatHostTime(parts: ZonedParts, craft: CraftDateHost | undefined, loc
             new Date(Date.UTC(2000, 0, 1, parts.hour, parts.minute)),
         );
     }
+    return formatPhpTime(format, parts, craft?.timepickerOptions?.lang);
+}
+
+/** Formats a clock time with a PHP time format, such as Craft's `g:i A` or `H:i`. */
+export function formatPhpTime(
+    format: string,
+    parts: { hour: number; minute: number; second?: number },
+    lang: { AM?: string; PM?: string; am?: string; pm?: string } = {},
+): string {
     const pad = (value: number) => String(value).padStart(2, '0');
     const hour12 = parts.hour % 12 || 12;
     const pm = parts.hour >= 12;
-    const lang = craft?.timepickerOptions?.lang ?? {};
     let output = '';
     for (let i = 0; i < format.length; i++) {
         const char = format[i];
@@ -141,7 +149,7 @@ function formatHostTime(parts: ZonedParts, craft: CraftDateHost | undefined, loc
             case 'G': output += parts.hour; break;
             case 'H': output += pad(parts.hour); break;
             case 'i': output += pad(parts.minute); break;
-            case 's': output += pad(parts.second); break;
+            case 's': output += pad(parts.second ?? 0); break;
             case 'A': output += pm ? lang.PM ?? 'PM' : lang.AM ?? 'AM'; break;
             case 'a': output += pm ? lang.pm ?? 'pm' : lang.am ?? 'am'; break;
             case '\\': output += format[++i] ?? ''; break;
@@ -162,7 +170,7 @@ function formatHostShortDate(parts: ZonedParts, craft: CraftDateHost | undefined
             // fall through to Intl
         }
     }
-    return new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'numeric', day: 'numeric' }).format(local);
+    return new Intl.DateTimeFormat(locale, { calendar: 'gregory', year: 'numeric', month: 'numeric', day: 'numeric' }).format(local);
 }
 
 function timeZoneName(date: Date, timeZone: string | undefined, locale: string): string {

@@ -767,6 +767,7 @@ export class PkCalendar extends PkElement {
     private renderMonth(monthAnchor: Date, showLabel = false) {
         const weekdays = this.buildWeekdayLabels();
         const title = new Intl.DateTimeFormat(this.resolvedLocale, {
+            calendar: 'gregory',
             month: 'long',
             year: 'numeric',
         }).format(monthAnchor);
@@ -822,7 +823,7 @@ export class PkCalendar extends PkElement {
 
     private renderMonthsView() {
         const year = this.viewAnchor.getFullYear();
-        const formatter = new Intl.DateTimeFormat(this.resolvedLocale, { month: 'long' });
+        const formatter = new Intl.DateTimeFormat(this.resolvedLocale, { calendar: 'gregory', month: 'long' });
         const selectedDate = this.primarySelectedDate;
         const selectedMonth = selectedDate?.getMonth();
         const rovingMonth = this.focusedMonth ?? this.resolvedFocusedDate.getMonth();
@@ -920,12 +921,13 @@ export class PkCalendar extends PkElement {
         }
 
         if (this.months === 2) {
-            const first = new Intl.DateTimeFormat(this.resolvedLocale, { month: 'long', year: 'numeric' }).format(this.viewAnchor);
-            const second = new Intl.DateTimeFormat(this.resolvedLocale, { month: 'long', year: 'numeric' }).format(addMonths(this.viewAnchor, 1));
+            const first = new Intl.DateTimeFormat(this.resolvedLocale, { calendar: 'gregory', month: 'long', year: 'numeric' }).format(this.viewAnchor);
+            const second = new Intl.DateTimeFormat(this.resolvedLocale, { calendar: 'gregory', month: 'long', year: 'numeric' }).format(addMonths(this.viewAnchor, 1));
             return `${first} – ${second}`;
         }
 
         return new Intl.DateTimeFormat(this.resolvedLocale, {
+            calendar: 'gregory',
             month: 'long',
             year: 'numeric',
         }).format(this.viewAnchor);

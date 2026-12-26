@@ -1,3 +1,5 @@
+import { formatPhpTime } from './host-date.js';
+
 export type TimeOption = {
     value: string;
     label: string;
@@ -8,24 +10,32 @@ export type TimepickerFormatOptions = {
     lang?: {
         AM?: string;
         PM?: string;
+        am?: string;
+        pm?: string;
     };
-    locale?: string;
 };
 
 let timeOptionsCache: TimeOption[] | null = null;
 
-function resolveTimepickerOptions(): Required<Pick<TimepickerFormatOptions, 'timeFormat' | 'lang'>> & { locale: string } {
+/** A time option for an `H:i` value, labelled in the user's own time format, or null when the value isn't a time. */
+export function createTimeOption(value: unknown): TimeOption | null {
+    if (typeof value !== 'string') {
+        return null;
+    }
+
+    const [, hour, minute] = value.match(/^([01]\d|2[0-3]):([0-5]\d)$/) ?? [];
+
+    if (hour === undefined || minute === undefined) {
+        return null;
+    }
+
     const craft = (globalThis as typeof globalThis & {
-        Craft?: { timepicker?: TimepickerFormatOptions };
-    }).Craft?.timepicker;
+        Craft?: { timepickerOptions?: TimepickerFormatOptions };
+    }).Craft?.timepickerOptions;
 
     return {
-        timeFormat: craft?.timeFormat || 'g:i A',
-        lang: {
-            AM: craft?.lang?.AM || 'AM',
-            PM: craft?.lang?.PM || 'PM',
-        },
-        locale: craft?.locale || document.documentElement.lang || 'en-US',
+        value,
+        label: formatPhpTime(craft?.timeFormat || 'g:i A', { hour: Number(hour), minute: Number(minute) }, craft?.lang),
     };
 }
 
@@ -36,39 +46,10 @@ export function generateTimeOptions(): TimeOption[] {
     }
 
     const options: TimeOption[] = [];
-    const { timeFormat, lang, locale } = resolveTimepickerOptions();
 
     for (let hour = 0; hour < 24; hour += 1) {
-        for (let minute = 0; minute < 60; minute += 30) {
-            const timeString = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
-
-            let displayTime: string;
-
-            if (timeFormat === 'g:i A') {
-                let displayHour = hour;
-
-                if (hour === 0) {
-                    displayHour = 12;
-                } else if (hour > 12) {
-                    displayHour = hour - 12;
-                }
-
-                const ampm = hour >= 12 ? lang.PM : lang.AM;
-                displayTime = `${displayHour}:${minute.toString().padStart(2, '0')} ${ampm}`;
-            } else if (timeFormat === 'G:i') {
-                displayTime = timeString;
-            } else {
-                displayTime = new Date(`2000-01-01T${timeString}:00`).toLocaleTimeString(locale, {
-                    hour: 'numeric',
-                    minute: '2-digit',
-                    hour12: timeFormat.includes('A'),
-                });
-            }
-
-            options.push({
-                value: timeString,
-                label: displayTime,
-            });
+        for (const minute of ['00', '30']) {
+            options.push(createTimeOption(`${hour.toString().padStart(2, '0')}:${minute}`)!);
         }
     }
 

@@ -267,7 +267,7 @@ export class PkSelect extends PkFormAssociatedElement {
         super.updated(changed);
     }
 
-    private getOptionElements(): PkOption[] {
+    protected getOptionElements(): PkOption[] {
         const portaled = this.popupElement?.getContentElement()?.querySelectorAll('pk-option');
 
         if (portaled && portaled.length > 0) {

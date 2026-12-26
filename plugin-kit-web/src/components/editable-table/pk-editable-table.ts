@@ -1083,6 +1083,7 @@ export class PkEditableTable extends PkFormAssociatedElement {
         if (type === 'date') {
             return html`<pk-date-picker
                 class="cell-pk-control"
+                with-clear
                 size="sm"
                 width="full"
                 .value=${String(value ?? '')}
@@ -1099,6 +1100,7 @@ export class PkEditableTable extends PkFormAssociatedElement {
         if (type === 'time') {
             return html`<pk-time-picker
                 class="cell-pk-control"
+                with-clear
                 size="sm"
                 width="full"
                 .value=${String(value ?? '')}
@@ -1389,6 +1391,7 @@ export class PkEditableTable extends PkFormAssociatedElement {
             <div
                 class="et-scroll"
                 @pk-change=${this.stopInnerControlEvent}
+                @pk-clear=${this.stopInnerControlEvent}
                 @input=${this.stopInnerControlEvent}
                 @change=${this.stopInnerControlEvent}
                 @paste=${this.handleTablePaste}

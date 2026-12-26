@@ -244,8 +244,10 @@ export function isoWeekNumber(date: Date): number {
     return 1 + Math.round((target.getTime() - firstThursday.getTime()) / (7 * 86_400_000));
 }
 
+/** Formats a date for the calendar, whose grid is Gregorian even in languages that usually use another calendar. */
 export function formatDisplayDate(date: Date, locale?: string): string {
     return new Intl.DateTimeFormat(locale || undefined, {
+        calendar: 'gregory',
         year: 'numeric',
         month: 'short',
         day: 'numeric',

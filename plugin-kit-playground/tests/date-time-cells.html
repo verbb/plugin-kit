@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Date and time cells</title></head>
+<body><pk-editable-table id="table"></pk-editable-table><pk-time-picker id="picker" value="23:59"></pk-time-picker><output id="value"></output>
+<script>
+// A stand-in for the language and time format Craft gives scripts, set from the URL.
+const params = new URLSearchParams(location.search);
+document.documentElement.lang = params.get('lang') || 'en';
+window.Craft = { timepickerOptions: { timeFormat: params.get('format') || 'g:i A', lang: { AM: params.get('am') || 'AM', PM: 'PM', am: 'am', pm: 'pm' } } };
+</script>
+<script type="module">
+import '@verbb/plugin-kit-web/tokens.css';
+import '@verbb/plugin-kit-web/components/editable-table/pk-editable-table.js';
+const table = document.getElementById('table');
+const output = document.getElementById('value');
+const show = (rows) => { output.textContent = JSON.stringify(rows.map((row) => [row.day, row.time])); };
+table.columns = [{ name: 'day', label: 'Day', type: 'date' }, { name: 'time', label: 'Time', type: 'time' }];
+table.rows = [{ _id: 'a', day: '2026-12-05', time: '09:15' }, { _id: 'b', day: '', time: '18:00' }];
+table.addEventListener('pk-change', (event) => { if (event.target === table) show(event.detail.rows); });
+show(table.rows);
+document.body.dataset.ready = 'true';
+</script></body></html>

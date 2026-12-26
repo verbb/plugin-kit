@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Fixed
+- Fixed `pk-time-picker` showing nothing for a time that isn't on the hour or half hour, or isn't one of its options.
+- Fixed `pk-time-picker` always using 12-hour English times in Craft. It now follows the user's time format.
+- Fixed `pk-editable-table` date and time cells having no button to clear their value.
+- Fixed the clear button in `pk-date-picker` opening the calendar when it's pressed with Enter or Space.
+- Fixed `pk-calendar` and `pk-date-picker` naming months and days in the Persian or Thai Buddhist calendar for people using those languages. Dates are always Gregorian.
+
 ## 2.6.1 - 2026-12-25
 
 ### Fixed
