@@ -19,6 +19,7 @@
 - Fixed `pk-editable-table` date and time cells having no button to clear their value.
 - Fixed the clear button in `pk-date-picker` opening the calendar when it's pressed with Enter or Space.
 - Fixed `pk-calendar` and `pk-date-picker` naming months and days in the Persian or Thai Buddhist calendar for people using those languages. Dates are always Gregorian.
+- Fixed dragged `pk-editable-table` rows landing away from the pointer when they're dropped straight after scrolling.
 - Fixed `pk-calendar` having no day to tab to after using its Next or Previous button.
 - Fixed `pk-calendar` only letting the keyboard reach one month or year in its lists. The arrow keys, Home, End, Page Up and Page Down now move between them.
 - Fixed keyboard focus being lost after choosing a month or year in `pk-calendar`, and after choosing a day in `pk-date-picker` or closing it with Escape.

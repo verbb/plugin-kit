@@ -129,17 +129,29 @@ export class EditableTableDndController {
         };
 
         const doc = row.element.ownerDocument;
+        let pointerY = event.clientY;
+
+        // Scrolling moves the rows without a `pointermove`. This checks every frame, because the document isn't told about
+        // scrolling inside a dialog.
+        const followScroll = () => {
+            if (session.tbody.getBoundingClientRect().top !== session.tbodyTop) {
+                this.followPointer(session, pointerY);
+            }
+        };
+        const onFrame = () => {
+            followScroll();
+            frame = requestAnimationFrame(onFrame);
+        };
+        let frame = requestAnimationFrame(onFrame);
+
         const onPointerMove = (moveEvent: PointerEvent) => {
             if (moveEvent.pointerId !== session.pointerId || session.committed) {
                 return;
             }
 
             moveEvent.preventDefault();
-            const liveTbody = session.tbody.getBoundingClientRect();
-            session.tbodyTop = liveTbody.top;
-            session.tbodyBottom = liveTbody.bottom;
-            this.updateOverlay(session, moveEvent.clientY);
-            this.updateGap(session, moveEvent.clientY - session.pointerOffset.y + session.rowHeight / 2);
+            pointerY = moveEvent.clientY;
+            this.followPointer(session, pointerY);
         };
 
         const onPointerUp = (upEvent: PointerEvent) => {
@@ -148,6 +160,7 @@ export class EditableTableDndController {
             }
 
             upEvent.preventDefault();
+            followScroll();
             this.commitDrag(session);
         };
 
@@ -164,6 +177,7 @@ export class EditableTableDndController {
         doc.addEventListener('pointerup', onPointerUp, { passive: false });
         doc.addEventListener('pointercancel', onPointerCancel);
         session.cleanup.push(
+            () => { cancelAnimationFrame(frame); },
             () => { doc.removeEventListener('pointermove', onPointerMove); },
             () => { doc.removeEventListener('pointerup', onPointerUp); },
             () => { doc.removeEventListener('pointercancel', onPointerCancel); },
@@ -171,6 +185,21 @@ export class EditableTableDndController {
 
         this.dragSession = session;
         this.updateOverlay(session, event.clientY);
+    }
+
+    /** Keep the lifted row and the gap at the pointer, wherever the rows are now. */
+    private followPointer(session: DragSession, clientY: number): void {
+        const { top, bottom } = session.tbody.getBoundingClientRect();
+
+        // Escape can close a dialog during a drag, and hidden rows have no place to measure.
+        if (bottom <= top) {
+            return;
+        }
+
+        session.tbodyTop = top;
+        session.tbodyBottom = bottom;
+        this.updateOverlay(session, clientY);
+        this.updateGap(session, clientY - session.pointerOffset.y + session.rowHeight / 2);
     }
 
     /** Vertical-axis + tbody-container constraints on the live floated row. */

@@ -96,6 +96,76 @@ async function run(engine) {
             await settle();
             await expectOrder('Alpha|Gamma|Delta|Epsilon');
         });
+
+        // Scrolling while a row is held moves the other rows past it.
+        const scrollDuringDrag = async ({ boxed, from, by, move = 0 }) => {
+            await page.evaluate(async (inBox) => {
+                let table = document.querySelector('#table');
+                if (inBox) {
+                    // Like a dialog, whose scrolling isn't seen by the document.
+                    const box = document.createElement('div');
+                    box.attachShadow({ mode: 'open' }).innerHTML = '<div id="scroller" style="height:400px;overflow:auto"><slot></slot></div>';
+                    const copy = table.cloneNode();
+                    copy.columns = table.columns;
+                    box.append(copy);
+                    table.replaceWith(box);
+                    table = copy;
+                }
+                table.rows = Array.from({ length: 40 }, (_, index) => ({ _id: `row${index}`, title: `Row ${index + 1}` }));
+                await table.updateComplete;
+            }, boxed);
+            await page.waitForFunction(() => document.querySelector('#table').dndReady);
+            const start = handle(from);
+            await start.scrollIntoViewIfNeeded();
+            await settle();
+            const box = await start.boundingBox();
+            const x = box.x + box.width / 2;
+            const y = box.y + box.height / 2;
+            await page.mouse.move(x, y);
+            await page.mouse.down();
+            await page.mouse.move(x, y + Math.sign(by) * 6, { steps: 3 });
+            await page.evaluate(([inBox, distance]) => {
+                (inBox ? document.querySelector('#table').parentElement.shadowRoot.querySelector('#scroller') : window).scrollBy(0, distance);
+            }, [boxed, by]);
+            await settle();
+            if (move) {
+                await page.mouse.move(x, y + Math.sign(by) * 6 + move);
+            }
+            const pointer = y + Math.sign(by) * 6;
+            const gap = await page.evaluate(() => {
+                const { top, bottom } = document.querySelector('#table').shadowRoot.querySelector('[data-pk-dnd-placeholder]').getBoundingClientRect();
+                return [top, bottom];
+            });
+            assert.ok(gap[0] - 25 < pointer && gap[1] + 25 > pointer, `the gap is at the pointer: ${gap} and ${pointer}`);
+            await page.mouse.up();
+            await settle();
+            const landed = await handle(from).boundingBox();
+            assert.ok(Math.abs(landed.y + landed.height / 2 - pointer) < 40, `the row lands at the pointer: ${landed.y} and ${pointer}`);
+            const order = await page.evaluate(() => window.saved().split('|'));
+            assert.equal(await page.evaluate(() => window.shown()), order.join('|'), 'order on screen');
+            assert.notEqual(order.indexOf(from), Number(from.slice(4)) - 1, 'the row has moved');
+        };
+        for (const [name, options] of [
+            ['down the page', { boxed: false, from: 'Row 4', by: 400 }],
+            ['up the page', { boxed: false, from: 'Row 38', by: -400 }],
+            ['down in a dialog', { boxed: true, from: 'Row 4', by: 300 }],
+            ['down the page, then moving', { boxed: false, from: 'Row 4', by: 400, move: 1 }],
+        ]) {
+            await check(`a row dropped after scrolling ${name} lands at the pointer`, () => scrollDuringDrag(options));
+        }
+        await check('a row dropped after the table is hidden stays where it was', async () => {
+            const box = await handle('Beta').boundingBox();
+            await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+            await page.mouse.down();
+            await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 + 6, { steps: 3 });
+            await page.evaluate(() => { document.querySelector('#table').style.display = 'none'; });
+            await settle();
+            await page.mouse.move(box.x, box.y + 9);
+            await page.mouse.up();
+            await page.evaluate(() => { document.querySelector('#table').style.display = ''; });
+            await settle();
+            await expectOrder('Alpha|Beta|Gamma|Delta|Epsilon');
+        });
         assert.deepEqual(errors, [], 'no browser exceptions');
     } finally {
         await browser.close();

@@ -11,8 +11,8 @@
         table.rows = ['Alpha', 'Beta', 'Gamma', 'Delta', 'Epsilon'].map((title, index) => ({ _id: `row${index}`, title }));
         await table.updateComplete;
 
-        window.saved = () => table.rows.map((row) => row.title || '(new)').join('|');
-        window.shown = () => [...table.shadowRoot.querySelectorAll('tbody tr')]
+        window.saved = () => document.querySelector('#table').rows.map((row) => row.title || '(new)').join('|');
+        window.shown = () => [...document.querySelector('#table').shadowRoot.querySelectorAll('tbody tr')]
             .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)
             .map((row) => row.querySelector('pk-input').value || '(new)').join('|');
         document.body.dataset.ready = 'true';
