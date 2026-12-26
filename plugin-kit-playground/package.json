@@ -14,6 +14,7 @@
         "test:tooltip-pointer": "node scripts/test-tooltip-pointer.mjs",
         "test:table-pointer": "node scripts/test-table-pointer.mjs",
         "test:select-typing": "node scripts/test-select-typing.mjs",
+        "test:calendar-weekdays": "node scripts/test-calendar-weekdays.mjs",
         "test:image-browser": "node scripts/test-image-browser.mjs",
         "test:color-input": "node scripts/test-color-input.mjs",
         "test:select-tab": "node scripts/test-select-tab.mjs",

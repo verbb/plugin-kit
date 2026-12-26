@@ -617,27 +617,38 @@ export class PkCalendar extends PkElement {
         return allDisabledInRange(start, end, this.isDisabledMatcher);
     }
 
-    private formatWeekdayLabel(date: Date): string {
-        if (this.weekdayFormat === 'narrow') {
-            // Match react-day-picker cccccc — two-letter labels (Su, Mo, Tu…)
-            const short = new Intl.DateTimeFormat(this.resolvedLocale, { weekday: 'short' }).format(date);
-            return short.slice(0, 2);
+    private formatWeekdayLabels(dates: Date[]): string[] {
+        const format = (weekday: 'narrow' | 'short' | 'long') => {
+            const formatter = new Intl.DateTimeFormat(this.resolvedLocale, { weekday });
+            return dates.map((date) => formatter.format(date));
+        };
+
+        if (this.weekdayFormat !== 'narrow') {
+            return format(this.weekdayFormat);
         }
 
-        return new Intl.DateTimeFormat(this.resolvedLocale, { weekday: this.weekdayFormat }).format(date);
+        // Match react-day-picker cccccc — two-letter labels (Su, Mo, Tu…)
+        const labels = format('short').map((label) => label.slice(0, 2));
+
+        if (new Set(labels).size === labels.length) {
+            return labels;
+        }
+
+        // Arabic and Hebrew names start with the same letters, but their narrow names differ.
+        const narrow = format('narrow');
+        return new Set(narrow).size === narrow.length ? narrow : labels;
     }
 
     private buildWeekdayLabels(): string[] {
         const firstDay = resolveFirstDayOfWeek(this.firstDayOfWeek, this.resolvedLocale);
-        const labels: string[] = [];
+        const dates: Date[] = [];
 
         for (let index = 0; index < 7; index += 1) {
             const day = (firstDay + index) % 7;
-            const date = new Date(2024, 0, day === 0 ? 7 : day);
-            labels.push(this.formatWeekdayLabel(date));
+            dates.push(new Date(2024, 0, day === 0 ? 7 : day));
         }
 
-        return labels;
+        return this.formatWeekdayLabels(dates);
     }
 
     private buildMonthDays(monthAnchor: Date): Date[] {

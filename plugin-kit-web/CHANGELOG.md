@@ -13,6 +13,7 @@
 - Fixed `pk-editable-table` date and time cells having no button to clear their value.
 - Fixed the clear button in `pk-date-picker` opening the calendar when it's pressed with Enter or Space.
 - Fixed `pk-calendar` and `pk-date-picker` naming months and days in the Persian or Thai Buddhist calendar for people using those languages. Dates are always Gregorian.
+- Fixed `pk-calendar` giving every day the same heading in Arabic, and all but one in Hebrew.
 
 ## 2.6.1 - 2026-12-25
 
