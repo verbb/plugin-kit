@@ -1,5 +1,5 @@
-import baseConfig from '@verbb/plugin-kit/eslint/config.base.js';
-import { createReactHooksConfig } from '@verbb/plugin-kit/eslint/config.react-hooks.js';
+import baseConfig from './config.base.js';
+import { createReactHooksConfig } from './config.react-hooks.js';
 
 export default [
     ...baseConfig,
@@ -7,4 +7,4 @@ export default [
         jsxFiles: ['**/*.{js,jsx}'],
         hookFiles: ['**/use*.js', '**/*Hook*.js'],
     }),
-]; 
+];

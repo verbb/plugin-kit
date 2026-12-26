@@ -16,7 +16,13 @@ const copyPluginKitPublishAssets = () => ({
 export default defineConfig({
     build: {
         lib: {
-            entry: path.resolve(__dirname, 'src/index.ts'),
+            // The barrels only re-export, so the bundler skips them unless they are entries.
+            // List every barrel that package.json exports.
+            entry: {
+                index: path.resolve(__dirname, 'src/index.ts'),
+                'host/index': path.resolve(__dirname, 'src/host/index.ts'),
+                'utils/index': path.resolve(__dirname, 'src/utils/index.ts'),
+            },
             formats: ['es'],
         },
         rollupOptions: {

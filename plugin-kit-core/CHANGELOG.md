@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Changed
+- The packages used by the `./eslint/*` presets are now optional peer dependencies, so installing Plugin Kit no longer installs ESLint. Projects that import a preset need to install the packages it uses, which are `@eslint/js` and `globals` for `config.base.js`, `eslint-plugin-react-hooks` for `config.react-hooks.js`, `@typescript-eslint/parser` and `@typescript-eslint/eslint-plugin` for `config.typescript-only.js`, and `eslint-plugin-react-refresh` for `config.vite-react.js`.
+
+### Fixed
+- Fixed `@verbb/plugin-kit-core/utils` and `@verbb/plugin-kit-core/host` failing to import because their files were missing from the package.
+- Fixed the `config.react.js`, `config.typescript.js` and `config.react-typescript.js` ESLint presets failing to import because they loaded the other presets from the wrong package name.
+- Fixed the `config.vite-react.js` ESLint preset using `eslint-plugin-react-refresh` without the package declaring it.
+
 ## 2.6.1 - 2026-12-25
 
 ### Changed

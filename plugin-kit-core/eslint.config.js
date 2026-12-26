@@ -1,5 +1,5 @@
-import baseConfig from '@verbb/plugin-kit/eslint/config.base.js';
-import typescriptConfig from '@verbb/plugin-kit/eslint/config.typescript-only.js';
+import baseConfig from './eslint/config.base.js';
+import typescriptConfig from './eslint/config.typescript-only.js';
 
 import { defineConfig } from 'eslint/config';
 

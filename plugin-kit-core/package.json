@@ -67,15 +67,44 @@
     },
     "license": "MIT",
     "dependencies": {
+        "markdown-it": "^14.3.3"
+    },
+    "peerDependencies": {
         "@eslint/js": "^10.0.1",
         "@typescript-eslint/eslint-plugin": "^8.59.0",
         "@typescript-eslint/parser": "^8.59.0",
         "eslint-plugin-react-hooks": "^7.1.1",
-        "globals": "^17.5.0",
-        "markdown-it": "^14.3.3"
+        "eslint-plugin-react-refresh": "^0.5.8",
+        "globals": "^17.5.0"
+    },
+    "peerDependenciesMeta": {
+        "@eslint/js": {
+            "optional": true
+        },
+        "@typescript-eslint/eslint-plugin": {
+            "optional": true
+        },
+        "@typescript-eslint/parser": {
+            "optional": true
+        },
+        "eslint-plugin-react-hooks": {
+            "optional": true
+        },
+        "eslint-plugin-react-refresh": {
+            "optional": true
+        },
+        "globals": {
+            "optional": true
+        }
     },
     "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@typescript-eslint/eslint-plugin": "^8.59.0",
+        "@typescript-eslint/parser": "^8.59.0",
         "eslint": "^10.2.1",
+        "eslint-plugin-react-hooks": "^7.1.1",
+        "eslint-plugin-react-refresh": "^0.5.8",
+        "globals": "^17.5.0",
         "typescript": "^6.0.3",
         "vitest": "^5.0.3",
         "vite": "^8.3.4",
