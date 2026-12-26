@@ -79,6 +79,15 @@ async function run(engine) {
             // Safari's Tab skips buttons by default, so it passes the select's own button.
             assert.equal(focus, engine === webkit ? 'before' : 'select');
         });
+        await check('Tab straight after opening keeps focus', async () => {
+            await select.evaluate((element) => element.shadowRoot.querySelector('button').focus());
+            await page.keyboard.press('Enter');
+            await page.keyboard.press('Tab');
+            await page.waitForTimeout(600);
+            const { open: isOpen, value, focus } = await state();
+            assert.deepEqual({ isOpen, value }, { isOpen: false, value: 'green' });
+            assert.ok(focus, 'something has focus');
+        });
         await check('Escape still returns focus to the select', async () => {
             await open();
             await page.keyboard.press('Escape');

@@ -732,6 +732,11 @@ export class PkSelect extends PkFormAssociatedElement {
                 requireEvent: true,
             });
 
+            // Tab can close the menu before it's shown. Focusing an option would then lose focus.
+            if (!this.open || this.closing) {
+                return;
+            }
+
             if (this.panelElement) {
                 syncPopupPlacementAnimation(this.panelElement, placement);
             }

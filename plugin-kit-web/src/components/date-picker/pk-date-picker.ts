@@ -5,6 +5,7 @@ import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import type { PropertyValues } from 'lit';
 
 import { calendar, xmark, renderIconHtml } from '../../icons/index.js';
+import { activeElements } from '../../a11y/active-elements.js';
 import { isTopDismissible, registerDismissible, unregisterDismissible } from '../../a11y/dismissible-stack.js';
 import { formControlStyles } from '../../base/form-control.styles.js';
 import { PkFormAssociatedElement } from '../../base/pk-form-associated-element.js';
@@ -192,6 +193,8 @@ export class PkDatePicker extends PkFormAssociatedElement {
 
     private dismissRegistered = false;
 
+    private tabbing = false;
+
     @state()
     private daySlotNames: string[] = [];
 
@@ -205,6 +208,7 @@ export class PkDatePicker extends PkFormAssociatedElement {
         }
 
         super.connectedCallback();
+        this.addEventListener('focusout', this.onFocusOut);
         this.toggleAttribute('data-has-value', Boolean(this.value));
         this.setState('blank', !this.value);
         this.updateDaySlots();
@@ -214,6 +218,7 @@ export class PkDatePicker extends PkFormAssociatedElement {
 
     override disconnectedCallback(): void {
         this.childrenObserver?.disconnect();
+        this.removeEventListener('focusout', this.onFocusOut);
         void this.closePanel('api');
         super.disconnectedCallback();
     }
@@ -375,7 +380,19 @@ export class PkDatePicker extends PkFormAssociatedElement {
         this.dispatchEvent(new PkAfterShowEvent());
     }
 
-    private async closePanel(source: PkOverlaySource = 'unknown'): Promise<void> {
+    private async openPanelAndFocusCalendar(): Promise<void> {
+        if (!this.open) {
+            const revealed = waitForPopupReposition(this.popupElement, this.placement, 500, { requireEvent: true });
+            void this.openPanel();
+            await revealed;
+        }
+
+        if (this.open && this.shadowRoot?.activeElement === this.controlElement) {
+            this.calendarElement?.focus();
+        }
+    }
+
+    private async closePanel(source: PkOverlaySource = 'unknown', closedByUser = source === 'escape'): Promise<void> {
         if (!this.open) {
             return;
         }
@@ -384,6 +401,14 @@ export class PkDatePicker extends PkFormAssociatedElement {
 
         if (!this.dispatchEvent(hideEvent)) {
             return;
+        }
+
+        // Hiding the panel drops focus from the day in it, so return it to the control. Focus that has moved elsewhere
+        // stays there. Safari doesn't focus a clicked day, so focus is on the page then.
+        const hasFocus = (closedByUser && document.activeElement === document.body) || [...activeElements()].some((element) => this.isInside(element));
+
+        if (source !== 'light-dismiss' && hasFocus) {
+            this.controlElement?.focus({ preventScroll: true });
         }
 
         this.open = false;
@@ -433,6 +458,14 @@ export class PkDatePicker extends PkFormAssociatedElement {
     };
 
     private handleDocumentKeyDown = (event: KeyboardEvent): void => {
+        if (event.key === 'Tab') {
+            // The browser moves focus straight after this event.
+            this.tabbing = true;
+            window.setTimeout(() => {
+                this.tabbing = false;
+            });
+        }
+
         if (!this.open || event.key !== 'Escape') {
             return;
         }
@@ -441,13 +474,31 @@ export class PkDatePicker extends PkFormAssociatedElement {
         void this.closePanel('escape');
     };
 
+    /** Tabbing out closes the calendar. Limited to Tab, because Safari also drops focus when a button is clicked. */
+    private onFocusOut = (event: FocusEvent): void => {
+        if (this.tabbing && !this.isInside(event.relatedTarget)) {
+            void this.closePanel('light-dismiss');
+        }
+    };
+
+    /** Whether something is in the date picker or its footer, which another component's slot can also fill. */
+    private isInside(target: EventTarget | null): boolean {
+        let node = target instanceof Node ? target : null;
+
+        while (node && node !== this) {
+            node = (node instanceof Element ? node.assignedSlot : null) ?? node.parentNode ?? (node instanceof ShadowRoot ? node.host : null);
+        }
+
+        return node === this;
+    }
+
     private handleControlClick = (): void => {
         if (this.disabled) {
             return;
         }
 
         if (this.open) {
-            void this.closePanel('api');
+            void this.closePanel('api', true);
             return;
         }
 
@@ -462,14 +513,17 @@ export class PkDatePicker extends PkFormAssociatedElement {
 
         if (event.key === 'ArrowDown' && event.altKey) {
             event.preventDefault();
-            void this.openPanel();
-            queueMicrotask(() => this.calendarElement?.focus());
+            void this.openPanelAndFocusCalendar();
             return;
         }
 
         if (event.key === 'Enter' || event.key === ' ') {
             event.preventDefault();
-            this.handleControlClick();
+
+            // Holding the key that chose a day would open the calendar again.
+            if (!event.repeat) {
+                this.handleControlClick();
+            }
         }
     };
 
@@ -485,11 +539,11 @@ export class PkDatePicker extends PkFormAssociatedElement {
         this.emitValueChange();
 
         if (this.mode === 'single' && calendar.value) {
-            void this.closePanel('api');
+            void this.closePanel('api', true);
         }
 
         if (this.mode === 'range' && parseRange(calendar.value).from && parseRange(calendar.value).to) {
-            void this.closePanel('api');
+            void this.closePanel('api', true);
         }
     };
 

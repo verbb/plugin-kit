@@ -178,13 +178,9 @@ export class PkCalendar extends PkElement {
     private liveAnnouncement = '';
 
     @state()
-    private focusedMonth: number | null = null;
-
-    @state()
-    private focusedYear: number | null = null;
-
-    @state()
     private daySlotNames: string[] = [];
+
+    private rovingDate = todayDate();
 
     private childrenObserver?: MutationObserver;
 
@@ -215,6 +211,7 @@ export class PkCalendar extends PkElement {
             this.emitViewChange();
         }
 
+        this.rovingDate = this.findRovingDate();
         super.willUpdate(changed);
     }
 
@@ -261,6 +258,44 @@ export class PkCalendar extends PkElement {
             ?? this.resolvedToday;
     }
 
+    /** The day Tab reaches: the focused date, or the closest day to it that's in a month being shown and can be chosen. */
+    private findRovingDate(): Date {
+        const isShown = (date: Date): boolean => this.visibleMonthAnchors.some((anchor) => isSameMonth(date, anchor));
+        const isDisabled = this.isDisabledMatcher;
+        const focused = this.resolvedFocusedDate;
+        let start = focused;
+
+        if (!isShown(focused)) {
+            const year = this.viewAnchor.getFullYear();
+            const month = this.viewAnchor.getMonth();
+            const lastDay = new Date(year, month + 1, 0).getDate();
+            start = new Date(year, month, Math.min(focused.getDate(), lastDay));
+        }
+
+        for (let offset = 0; offset < 31 * this.visibleMonthAnchors.length; offset += 1) {
+            const match = [addDays(start, offset), addDays(start, -offset)].find((date) => isShown(date) && !isDisabled(date));
+
+            if (match) {
+                return match;
+            }
+        }
+
+        return start;
+    }
+
+    /** The month or year Tab reaches in a list of 12: the current one, or the closest to it that can be chosen. */
+    private findRovingIndex(current: number, isDisabled: (index: number) => boolean): number {
+        for (let offset = 0; offset < 12; offset += 1) {
+            const match = [current + offset, current - offset].find((index) => index >= 0 && index < 12 && !isDisabled(index));
+
+            if (match !== undefined) {
+                return match;
+            }
+        }
+
+        return current;
+    }
+
     private get isDisabledMatcher(): (date: Date) => boolean {
         return buildDisabledMatcher({
             min: parseIsoDate(this.min),
@@ -272,6 +307,10 @@ export class PkCalendar extends PkElement {
             today: this.resolvedToday,
             isDateDisabled: this.isDateDisabled,
         });
+    }
+
+    private get isRtl(): boolean {
+        return getComputedStyle(this).direction === 'rtl';
     }
 
     private get weekendDays(): Set<number> {
@@ -314,13 +353,14 @@ export class PkCalendar extends PkElement {
     }
 
     focus(options?: FocusOptions): void {
-        const selector = this.view === 'days'
-            ? '.day.is-roving'
-            : this.view === 'months'
-                ? '.view-item.is-roving'
-                : '.view-item.is-roving';
+        this.renderRoot.querySelector<HTMLButtonElement>('.is-roving')?.focus(options);
+    }
 
-        this.renderRoot.querySelector<HTMLButtonElement>(selector)?.focus(options);
+    /** Changing the view or page removes the focused button, so focus the new one if focus was in the calendar. */
+    private restoreFocus(): void {
+        if (this.shadowRoot?.activeElement) {
+            void this.updateComplete.then(() => this.focus());
+        }
     }
 
     goToDate(date: string | Date): void {
@@ -422,13 +462,11 @@ export class PkCalendar extends PkElement {
 
         if (this.view === 'days') {
             this.setView('months');
-            this.focusedMonth = this.resolvedFocusedDate.getMonth();
             return;
         }
 
         if (this.view === 'months') {
             this.setView('years');
-            this.focusedYear = this.resolvedFocusedDate.getFullYear();
         }
     };
 
@@ -520,6 +558,7 @@ export class PkCalendar extends PkElement {
         this.viewAnchor = next;
         this.focusedDate = formatIsoDate(next);
         this.setView('days');
+        this.restoreFocus();
     }
 
     private handleYearPick(year: number): void {
@@ -536,7 +575,51 @@ export class PkCalendar extends PkElement {
         this.viewAnchor = next;
         this.focusedDate = formatIsoDate(next);
         this.setView('months');
-        this.focusedMonth = next.getMonth();
+        this.restoreFocus();
+    }
+
+    private handleViewKeyDown(event: KeyboardEvent, date: Date): void {
+        if (event.key === 'Enter' && event.repeat) {
+            // Holding Enter would go on to choose from the next view.
+            event.preventDefault();
+            return;
+        }
+
+        const isYears = this.view === 'years';
+        const column = (isYears ? date.getFullYear() % 12 : date.getMonth()) % 3;
+        const steps: Record<string, number> = {
+            ArrowLeft: this.isRtl ? 1 : -1,
+            ArrowRight: this.isRtl ? -1 : 1,
+            ArrowUp: -3,
+            ArrowDown: 3,
+            Home: -column,
+            End: 2 - column,
+            PageUp: -12,
+            PageDown: 12,
+        };
+        const step = steps[event.key];
+
+        if (step === undefined) {
+            return;
+        }
+
+        event.preventDefault();
+
+        const move = (from: Date, count: number): Date => (isYears ? addYears(from, count) : addMonths(from, count));
+        const isDisabled = (target: Date): boolean => (isYears
+            ? this.isYearFullyDisabled(target.getFullYear())
+            : this.isMonthFullyDisabled(target));
+        const direction = event.key === 'Home' || event.key === 'End' ? -Math.sign(step) : Math.sign(step);
+        let next = move(date, step);
+
+        for (let skipped = 0; skipped < 24 && isDisabled(next); skipped += 1) {
+            next = move(next, direction);
+        }
+
+        if (!isDisabled(next)) {
+            this.viewAnchor = next;
+            this.restoreFocus();
+        }
     }
 
     private handleDayKeyDown(event: KeyboardEvent, date: Date, disabled: boolean): void {
@@ -548,10 +631,10 @@ export class PkCalendar extends PkElement {
 
         switch (event.key) {
             case 'ArrowLeft':
-                next = addDays(date, -1);
+                next = addDays(date, this.isRtl ? 1 : -1);
                 break;
             case 'ArrowRight':
-                next = addDays(date, 1);
+                next = addDays(date, this.isRtl ? -1 : 1);
                 break;
             case 'ArrowUp':
                 next = addDays(date, -7);
@@ -574,7 +657,12 @@ export class PkCalendar extends PkElement {
             case 'Enter':
             case ' ':
                 event.preventDefault();
-                this.handleDayClick(date, disabled);
+
+                // A key still held from choosing a month shouldn't choose a day too.
+                if (!event.repeat) {
+                    this.handleDayClick(date, disabled);
+                }
+
                 return;
             case 'Escape':
                 if (this.rangeAnchor) {
@@ -591,7 +679,8 @@ export class PkCalendar extends PkElement {
 
         event.preventDefault();
 
-        if (!next) {
+        // Moving to a month with nothing to choose would lose focus.
+        if (!next || this.isMonthFullyDisabled(startOfMonth(next))) {
             return;
         }
 
@@ -702,7 +791,7 @@ export class PkCalendar extends PkElement {
             rangeEnd,
             rangeInner: Boolean(rangeInner),
             rangePreview,
-            roving: isSameDay(date, this.resolvedFocusedDate),
+            roving: isSameMonth(date, monthAnchor) && isSameDay(date, this.rovingDate),
         };
     }
 
@@ -837,7 +926,7 @@ export class PkCalendar extends PkElement {
         const formatter = new Intl.DateTimeFormat(this.resolvedLocale, { calendar: 'gregory', month: 'long' });
         const selectedDate = this.primarySelectedDate;
         const selectedMonth = selectedDate?.getMonth();
-        const rovingMonth = this.focusedMonth ?? this.resolvedFocusedDate.getMonth();
+        const rovingMonth = this.findRovingIndex(this.viewAnchor.getMonth(), (index) => this.isMonthFullyDisabled(new Date(year, index, 1)));
         const items = [];
 
         for (let monthIndex = 0; monthIndex < 12; monthIndex += 1) {
@@ -862,6 +951,7 @@ export class PkCalendar extends PkElement {
                         tabindex=${roving ? '0' : '-1'}
                         ?disabled=${disabled}
                         @click=${() => this.handleMonthPick(monthIndex)}
+                        @keydown=${(event: KeyboardEvent) => this.handleViewKeyDown(event, monthStart)}
                     >
                         ${formatter.format(monthStart)}
                     </button>
@@ -881,7 +971,7 @@ export class PkCalendar extends PkElement {
         const decadeStart = Math.floor(centerYear / 12) * 12;
         const selectedDate = this.primarySelectedDate;
         const selectedYear = selectedDate?.getFullYear();
-        const rovingYear = this.focusedYear ?? this.resolvedFocusedDate.getFullYear();
+        const rovingYear = decadeStart + this.findRovingIndex(centerYear - decadeStart, (index) => this.isYearFullyDisabled(decadeStart + index));
         const items = [];
 
         for (let offset = 0; offset < 12; offset += 1) {
@@ -906,6 +996,7 @@ export class PkCalendar extends PkElement {
                         tabindex=${roving ? '0' : '-1'}
                         ?disabled=${disabled}
                         @click=${() => this.handleYearPick(year)}
+                        @keydown=${(event: KeyboardEvent) => this.handleViewKeyDown(event, new Date(year, this.viewAnchor.getMonth(), 1))}
                     >
                         ${year}
                     </button>

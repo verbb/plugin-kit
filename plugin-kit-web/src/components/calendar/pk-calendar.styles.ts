@@ -145,6 +145,10 @@ export const pkCalendarStyles = css`
             height: 12px;
         }
 
+        :host(:dir(rtl)) .nav-button .icon svg {
+            transform: scaleX(-1);
+        }
+
         .months {
             display: flex;
             gap: 1rem;
