@@ -171,6 +171,11 @@ export abstract class PkFormAssociatedElement extends PkElement {
     }
 
     formStateRestoreCallback(state: string | File | FormData | null, _reason?: 'restore' | 'autocomplete'): void {
+        // Browsers match controls without a name by their order, so this state could be from another one.
+        if (!this.name) {
+            return;
+        }
+
         this.restoreFormState(state);
         this.syncFormValue();
         this.updateValidity();
