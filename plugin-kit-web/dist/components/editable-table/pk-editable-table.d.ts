@@ -108,6 +108,14 @@ export declare class PkEditableTable extends PkFormAssociatedElement {
     private canAddRow;
     private createEmptyRow;
     private addRow;
+    /** The control that last had focus in the table. */
+    private lastFocused;
+    private rememberFocus;
+    /**
+     * Craft only sees the table as the focused element, and focuses it again when a modal or notification closes.
+     * Return to the control that was in use, instead of the first one.
+     */
+    focus(options?: FocusOptions): void;
     private findRow;
     /**
      * Focus a new row's first field, so typing goes into the row instead of pressing the add button again.
@@ -121,6 +129,15 @@ export declare class PkEditableTable extends PkFormAssociatedElement {
     private focusAfterRemoval;
     /** Focus moves to the next Delete button, so holding Enter would otherwise delete row after row. */
     private ignoreRepeatedEnter;
+    /**
+     * The table delegates focus, so pressing something that can't take it focuses the first field instead, and typing
+     * then changes that field. It can also scroll the page before the click lands. Safari treats buttons, links and
+     * checkboxes this way too, unless they have a `tabindex`.
+     */
+    private handleMouseDown;
+    /** The cell that can hold focus after a press, until focus moves on. */
+    private pressedCell;
+    private releasePressedCell;
     /**
      * Craft EditableTable paste: intercept only when the clipboard has tabs/newlines.
      * Listens on the scroll wrapper so events compose out of cell control shadows.

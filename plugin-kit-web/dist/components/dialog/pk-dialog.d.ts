@@ -45,17 +45,35 @@ export declare class PkDialog extends PkElement {
     private previouslyFocused;
     /** True while demoted from `showModal` so a Craft Garnish modal can stack above. */
     private yieldingToHostModal;
+    /** The control that had focus in this dialog when it yielded. */
+    private yieldedFocus;
     private hostModalObserver;
     /** Inline box captured before yield — cleared on restore. */
     private yieldBox;
     /** Light-DOM `slot="header"` only — ignore built-in header fallback inside the shadow slot. */
     private hasCustomHeaderSlot;
+    /** The latest press that began while another overlay was open above this dialog. */
+    private pressBelowOverlay;
+    private handleWindowPointerDown;
+    /**
+     * Whether a key was pressed in an open menu inside this dialog. The menu closes itself. It can come from another
+     * plugin's older copy of Plugin Kit, which keeps a stack of its own, so `isTopDismissible()` doesn't know about it.
+     */
+    private isInOpenMenu;
     private handleDocumentKeyDown;
     /** Pin modeless dialog to the viewport box it had under `showModal`. */
     private applyYieldPosition;
     private clearYieldPosition;
     /** Demote `showModal` → `show` so Craft Garnish can paint above (not inert/under). */
     private yieldToHostModal;
+    /**
+     * `show()` and `showModal()` focus the first control, usually the close button, where the next Space or Enter
+     * would close the dialog. The panel does nothing with those keys, so it takes focus when nothing else can.
+     */
+    private keepFocus;
+    private rememberYieldedFocus;
+    /** What to focus when Craft's modal closes. Focus that's already back in the dialog comes first. */
+    private returningFocus;
     /** Restore top-layer modal after Craft Garnish closes. */
     private restoreFromHostModal;
     /** Re-enter the top layer above dialogs that returned to it after this one opened. */

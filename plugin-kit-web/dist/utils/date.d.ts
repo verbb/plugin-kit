@@ -28,5 +28,6 @@ export declare function todayDate(): Date;
 export declare function diffDays(a: Date, b: Date): number;
 /** ISO 8601 week number for the given date. */
 export declare function isoWeekNumber(date: Date): number;
+/** Formats a date for the calendar, whose grid is Gregorian even in languages that usually use another calendar. */
 export declare function formatDisplayDate(date: Date, locale?: string): string;
 //# sourceMappingURL=date.d.ts.map

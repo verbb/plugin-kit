@@ -19,6 +19,8 @@
  * (Craft fixed tip bars ignore body padding and jump).
  */
 export declare function lockBodyScrolling(lockingEl: HTMLElement): void;
+/** Let a Craft modal above this overlay scroll. The page stays locked, and `lockBodyScrolling()` ends it. */
+export declare function yieldBodyScrolling(lockingEl: HTMLElement): void;
 export declare function unlockBodyScrolling(lockingEl: HTMLElement): void;
 /** Dev/diagnostic — how many overlay hosts currently hold the scroll lock. */
 export declare function getScrollLockDepth(): number;

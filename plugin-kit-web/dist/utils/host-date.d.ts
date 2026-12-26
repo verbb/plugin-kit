@@ -24,6 +24,17 @@ export type HostDateText = {
 };
 /** Converts a date, ISO string or Unix timestamp in seconds. A string without a zone is read as UTC, as Craft stores it. */
 export declare function toHostDate(value: unknown): Date | null;
+/** Formats a clock time with a PHP time format, such as Craft's `g:i A` or `H:i`. */
+export declare function formatPhpTime(format: string, parts: {
+    hour: number;
+    minute: number;
+    second?: number;
+}, lang?: {
+    AM?: string;
+    PM?: string;
+    am?: string;
+    pm?: string;
+}): string;
 /**
  * Formats a control panel date the way Craft does, in Craft's time zone and the user's short date and time formats.
  * Outside Craft it falls back to the browser's language and zone. Prefer dates formatted in PHP by Verbb Base's

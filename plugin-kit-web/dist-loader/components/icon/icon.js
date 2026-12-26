@@ -1,6 +1,6 @@
 import { R as icons } from "../../chunks/icons-DwCpnq8R.js";
 import { n as normalizeIconName, r as registerIcons } from "../../chunks/registry-CJc164pT.js";
-import "../../chunks/pk-icon-BIU4iDcu.js";
+import "../../chunks/pk-icon-DLwmg5EL.js";
 //#region ../plugin-kit-icons/dist/all.js
 /**
 * Side-effect entry: register every curated icon for `<pk-icon icon="…">` lookup.

@@ -110,6 +110,11 @@ export declare class PkDropdownMenu extends PkElement {
     private closeAllSubmenus;
     private closeSiblingSubmenus;
     private setActiveItem;
+    /**
+     * Escape closes only this menu. It's handled in the capture phase, like the other overlays, because the dialog
+     * around the menu can come from another plugin's older copy of Plugin Kit, which keeps a stack of its own.
+     */
+    private handleDocumentEscape;
     /** `handleDocumentKeyDown` — arrows, Home/End, typeahead, Enter/Space, submenu. */
     private handleDocumentKeyDown;
     private handleDocumentPointerDown;

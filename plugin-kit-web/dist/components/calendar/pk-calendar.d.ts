@@ -55,9 +55,8 @@ export declare class PkCalendar extends PkElement {
     private rangeAnchor;
     private hoverDate;
     private liveAnnouncement;
-    private focusedMonth;
-    private focusedYear;
     private daySlotNames;
+    private rovingDate;
     private childrenObserver?;
     connectedCallback(): void;
     disconnectedCallback(): void;
@@ -69,7 +68,12 @@ export declare class PkCalendar extends PkElement {
     /** Representative selected date used to anchor the view/focus across all modes. */
     private get primarySelectedDate();
     private get resolvedFocusedDate();
+    /** The day Tab reaches: the focused date, or the closest day to it that's in a month being shown and can be chosen. */
+    private findRovingDate;
+    /** The month or year Tab reaches in a list of 12: the current one, or the closest to it that can be chosen. */
+    private findRovingIndex;
     private get isDisabledMatcher();
+    private get isRtl();
     private get weekendDays();
     private get pageStep();
     private get visibleMonthAnchors();
@@ -79,6 +83,8 @@ export declare class PkCalendar extends PkElement {
     /** Sorted, deduped selection for `multiple` mode (empty otherwise). */
     get valueAsDates(): Date[];
     focus(options?: FocusOptions): void;
+    /** Changing the view or page removes the focused button, so focus the new one if focus was in the calendar. */
+    private restoreFocus;
     goToDate(date: string | Date): void;
     goToToday(): void;
     clear(): void;
@@ -96,10 +102,11 @@ export declare class PkCalendar extends PkElement {
     private handleGridMouseLeave;
     private handleMonthPick;
     private handleYearPick;
+    private handleViewKeyDown;
     private handleDayKeyDown;
     private isMonthFullyDisabled;
     private isYearFullyDisabled;
-    private formatWeekdayLabel;
+    private formatWeekdayLabels;
     private buildWeekdayLabels;
     private buildMonthDays;
     private computeDayState;

@@ -35,6 +35,8 @@ export declare class EditableTableDndController {
     sync(rows: EditableTableSortableRow[], disabled: boolean): void;
     destroy(): void;
     private handlePointerDown;
+    /** Keep the lifted row and the gap at the pointer, wherever the rows are now. */
+    private followPointer;
     /** Vertical-axis + tbody-container constraints on the live floated row. */
     private updateOverlay;
     /**

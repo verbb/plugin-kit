@@ -1,8 +1,8 @@
 import { l as n, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
-import { c as __decorate } from "../../chunks/pk-base-DljpYl24.js";
+import { c as __decorate } from "../../chunks/pk-base-BdSixeb9.js";
 import { t as createFormatter } from "../../chunks/format-gF_xvdEf.js";
-import { c as seriesColor, f as BarController, h as Chart, m as CategoryScale, n as buildScales, p as BarElement, u as withAlpha, y as LinearScale } from "../../chunks/shared-CdVg8jPa.js";
-import { n as datasetMeta, t as PkChartElement } from "../../chunks/pk-chart-element-CRjHhR-J.js";
+import { c as seriesColor, f as BarController, h as Chart, m as CategoryScale, n as buildScales, p as BarElement, u as withAlpha, y as LinearScale } from "../../chunks/shared-wVfoWFbz.js";
+import { n as datasetMeta, t as PkChartElement } from "../../chunks/pk-chart-element-BP2fsJNj.js";
 //#region src/components/chart/pk-bar-chart.ts
 Chart.register(BarController, BarElement, CategoryScale, LinearScale);
 var toNumber = (value) => typeof value === "number" && Number.isFinite(value) ? value : 0;

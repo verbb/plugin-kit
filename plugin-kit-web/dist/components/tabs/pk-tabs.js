@@ -1,2 +1,2 @@
-import { t as PkTabs } from "../../chunks/pk-tabs-bBNCu_4h.js";
+import { t as PkTabs } from "../../chunks/pk-tabs-BmgRYWWd.js";
 export { PkTabs };

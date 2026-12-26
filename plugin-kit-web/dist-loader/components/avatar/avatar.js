@@ -1,7 +1,7 @@
 import { _ as i, c as r$1, g as b, l as n, m as A, u as customElement, v as r } from "../../chunks/lit-CF2z8Mxl.js";
-import { c as __decorate, l as PkElement } from "../../chunks/pk-base-DljpYl24.js";
+import { c as __decorate, l as PkElement } from "../../chunks/pk-base-BdSixeb9.js";
 import { t as HasSlotController } from "../../chunks/has-slot-DJv86HKx.js";
-import "../../chunks/pk-icon-BIU4iDcu.js";
+import "../../chunks/pk-icon-DLwmg5EL.js";
 //#region src/components/avatar/avatar-design.ts
 /**
 * The avatar's colours and sizes. Verbb Base generates its server-rendered avatar from the published copy of this

@@ -1,10 +1,10 @@
-import { i as customElement, t as __decorate } from "../../chunks/decorate-Br_PE9pq.js";
+import { i as customElement, t as __decorate } from "../../chunks/decorate-7k4YEGMk.js";
 import { r as state, t as property } from "../../chunks/decorators-BkErmuYK.js";
-import "../../chunks/pk-button-Dzt2a5Nc.js";
-import "../../chunks/pk-status-CdiRBRyh.js";
+import "../../chunks/pk-button-D_M3YLnt.js";
+import "../../chunks/pk-status-rIiABKmh.js";
 import "../icon/pk-icon.js";
-import "../../chunks/pk-state-panel-DE2B4F3O.js";
-import "../../chunks/pk-dialog-C0C1hA2t.js";
+import "../../chunks/pk-state-panel-cNYYtD_p.js";
+import "../../chunks/pk-dialog-C2He2JSl.js";
 import { t as pkConnectStyles } from "../../chunks/pk-connect.styles-oKhxa_m2.js";
 import { LitElement, html, nothing } from "lit";
 import { buildConnectPayload, escapeCpHtml, resolveConnectError, sendCpConnectRequest, serializeCpForm, watchCpFormDirty } from "@verbb/plugin-kit-core";

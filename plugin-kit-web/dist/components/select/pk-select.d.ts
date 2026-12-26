@@ -3,6 +3,7 @@ import { PkFormAssociatedElement } from '../../base/pk-form-associated-element.j
 import { PkOverlaySource } from '../../events/overlay-lifecycle.js';
 import { PkValidator } from '../../validators/types.js';
 import { PkPopupPlacement } from '../popup/pk-popup.js';
+import { PkOption } from './pk-option.js';
 export type PkSelectSize = 'xxs' | 'xs' | 'sm' | 'default' | 'lg' | 'xl';
 /**
  * Select — slotted `pk-option` children, form-associated, clearable, multiselect tags.
@@ -90,6 +91,8 @@ export declare class PkSelect extends PkFormAssociatedElement {
     private controlElement;
     private triggerButton?;
     input: HTMLInputElement;
+    /** The hidden value input comes first, so the browser would focus that. */
+    focus(options?: FocusOptions): void;
     private get panelElement();
     private options;
     private highlightedIndex;
@@ -106,7 +109,7 @@ export declare class PkSelect extends PkFormAssociatedElement {
     connectedCallback(): void;
     disconnectedCallback(): void;
     updated(changed: PropertyValues): void;
-    private getOptionElements;
+    protected getOptionElements(): PkOption[];
     private handleOptionsMutation;
     private refreshOptions;
     private syncOptions;

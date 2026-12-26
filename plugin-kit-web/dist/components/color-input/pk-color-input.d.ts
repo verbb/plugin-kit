@@ -21,6 +21,8 @@ export declare class PkColorInput extends PkFormAssociatedElement {
     defaultValue: string;
     ariaLabel: string | null;
     input: HTMLInputElement;
+    /** The color picker comes first, so the browser would focus that, and typing would be lost. */
+    focus(options?: FocusOptions): void;
     private hexValue;
     connectedCallback(): void;
     protected willUpdate(changed: PropertyValues): void;

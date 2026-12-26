@@ -9,7 +9,7 @@
         {
           "kind": "variable",
           "name": "checkboxControlStyles",
-          "default": "css` @layer pk-component { .control { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; position: relative; box-sizing: border-box; width: var(--pk-checkbox-size); height: var(--pk-checkbox-size); border: 1px solid var(--pk-checkbox-border-color, #c0cbd9); border-radius: var(--pk-radius-sm); background: var(--pk-color-white); cursor: pointer; transition: border-color 0.12s ease, box-shadow 0.12s ease; } :host([disabled]) .control { cursor: not-allowed; } .input:focus-visible + .control { border-color: var(--pk-color-sky-600); box-shadow: 0 0 0 1px var(--pk-color-sky-600), 0 0 4px 0 hsl(from var(--pk-color-sky-600) h s l / 0.7); } :host([invalid]) .control, .input[aria-invalid='true'] + .control { border-color: var(--pk-color-rose-600); } :host([invalid]) .input:focus-visible + .control, .input[aria-invalid='true']:focus-visible + .control { border-color: var(--pk-color-rose-600); box-shadow: 0 0 0 1px var(--pk-color-rose-600), 0 0 4px 0 hsl(from var(--pk-color-rose-600) h s l / 0.7); } .indicator { display: flex; align-items: center; justify-content: center; color: var(--pk-color-gray-900); } .icon-check, .icon-indeterminate { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; } .icon-check svg { width: 14px; height: 14px; transform: translateY(1px) scale(1.2); } .icon-indeterminate svg { width: 12px; height: 12px; } :host([checked]) .icon-check, .input:checked + .control .icon-check { opacity: 1; } :host([indeterminate]) .icon-check, .input:indeterminate + .control .icon-check { opacity: 0; } :host([indeterminate]) .icon-indeterminate, .input:indeterminate + .control .icon-indeterminate { opacity: 1; } } `",
+          "default": "css` @layer pk-component { .control { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; position: relative; box-sizing: border-box; width: var(--pk-checkbox-size); height: var(--pk-checkbox-size); border: 1px solid var(--pk-checkbox-border-color, #c0cbd9); border-radius: var(--pk-radius-sm); background: var(--pk-color-white); cursor: pointer; transition: border-color 0.12s ease, box-shadow 0.12s ease; } :host([disabled]) .control { cursor: not-allowed; } .input:focus-visible + .control { /* The transparent outline remains visible in forced-colors mode. */ outline: 2px solid transparent; outline-offset: 1px; border-color: var(--pk-color-sky-600); box-shadow: 0 0 0 1px var(--pk-color-sky-600), 0 0 4px 0 hsl(from var(--pk-color-sky-600) h s l / 0.7); } :host([invalid]) .control, .input[aria-invalid='true'] + .control { border-color: var(--pk-color-rose-600); } :host([invalid]) .input:focus-visible + .control, .input[aria-invalid='true']:focus-visible + .control { border-color: var(--pk-color-rose-600); box-shadow: 0 0 0 1px var(--pk-color-rose-600), 0 0 4px 0 hsl(from var(--pk-color-rose-600) h s l / 0.7); } .indicator { display: flex; align-items: center; justify-content: center; color: var(--pk-color-gray-900); } .icon-check, .icon-indeterminate { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; } .icon-check svg { width: 14px; height: 14px; transform: translateY(1px) scale(1.2); } .icon-indeterminate svg { width: 12px; height: 12px; } :host([checked]) .icon-check, .input:checked + .control .icon-check { opacity: 1; } :host([indeterminate]) .icon-check, .input:indeterminate + .control .icon-check { opacity: 0; } :host([indeterminate]) .icon-indeterminate, .input:indeterminate + .control .icon-indeterminate { opacity: 1; } } `",
           "description": "Shared checkbox/radio control box — Craft tokens, border-box sizing."
         }
       ],
@@ -831,7 +831,7 @@
         {
           "kind": "variable",
           "name": "shadowResetStyles",
-          "default": "css` @layer pk-reset { :host { box-sizing: border-box; } :host *, :host *::before, :host *::after { box-sizing: border-box; } :host(:not([hidden])) { /* Prevent UA / CP margin on unstyled custom element hosts in light DOM. */ margin: 0; } } `",
+          "default": "css` @layer pk-reset { :host { box-sizing: border-box; } :host *, :host *::before, :host *::after { box-sizing: border-box; } :host(:not([hidden])) { /* Prevent UA / CP margin on unstyled custom element hosts in light DOM. */ margin: 0; } /* Forced colors removes box-shadow, which is how these components show focus. * The browser gives a transparent outline a visible color in this mode. * Controls without padding set the offset, so it doesn't cover their text. */ @media (forced-colors: active) { :focus-visible { outline: 2px solid transparent !important; outline-offset: var(--_focus-outline-offset, -2px) !important; } } } `",
           "description": "Shadow-root baseline — box model + inherited typography inside every pk-* component.\nApplied via PkElement.createRenderRoot(); does not replace per-component styles."
         }
       ],
@@ -6217,30 +6217,17 @@
             },
             {
               "kind": "field",
-              "name": "focusedMonth",
-              "type": {
-                "text": "number | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "focusedYear",
-              "type": {
-                "text": "number | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
               "name": "daySlotNames",
               "type": {
                 "text": "string[]"
               },
               "privacy": "private",
               "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "rovingDate",
+              "privacy": "private"
             },
             {
               "kind": "field",
@@ -6308,10 +6295,55 @@
               "readonly": true
             },
             {
+              "kind": "method",
+              "name": "findRovingDate",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Date"
+                }
+              },
+              "description": "The day Tab reaches: the focused date, or the closest day to it that's in a month being shown and can be chosen."
+            },
+            {
+              "kind": "method",
+              "name": "findRovingIndex",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "current",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "isDisabled",
+                  "type": {
+                    "text": "(index: number) => boolean"
+                  }
+                }
+              ],
+              "description": "The month or year Tab reaches in a list of 12: the current one, or the closest to it that can be chosen."
+            },
+            {
               "kind": "field",
               "name": "isDisabledMatcher",
               "type": {
                 "text": "(date: Date) => boolean"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "isRtl",
+              "type": {
+                "text": "boolean"
               },
               "privacy": "private",
               "readonly": true
@@ -6395,6 +6427,17 @@
                   }
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "restoreFocus",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Changing the view or page removes the focused button, so focus the new one if focus was in the calendar."
             },
             {
               "kind": "method",
@@ -6615,6 +6658,30 @@
             },
             {
               "kind": "method",
+              "name": "handleViewKeyDown",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                },
+                {
+                  "name": "date",
+                  "type": {
+                    "text": "Date"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
               "name": "handleDayKeyDown",
               "privacy": "private",
               "return": {
@@ -6681,18 +6748,18 @@
             },
             {
               "kind": "method",
-              "name": "formatWeekdayLabel",
+              "name": "formatWeekdayLabels",
               "privacy": "private",
               "return": {
                 "type": {
-                  "text": "string"
+                  "text": "string[]"
                 }
               },
               "parameters": [
                 {
-                  "name": "date",
+                  "name": "dates",
                   "type": {
-                    "text": "Date"
+                    "text": "Date[]"
                   }
                 }
               ]
@@ -20916,6 +20983,25 @@
               }
             },
             {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "The color picker comes first, so the browser would focus that, and typing would be lost."
+            },
+            {
               "kind": "field",
               "name": "hexValue",
               "type": {
@@ -22370,6 +22456,25 @@
               },
               "privacy": "private",
               "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "The hidden value input comes first, so the browser would focus that."
             },
             {
               "kind": "field",
@@ -28110,6 +28215,15 @@
             },
             {
               "kind": "field",
+              "name": "tabbing",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
               "name": "daySlotNames",
               "type": {
                 "text": "string[]"
@@ -28284,6 +28398,16 @@
             },
             {
               "kind": "method",
+              "name": "openPanelAndFocusCalendar",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              }
+            },
+            {
+              "kind": "method",
               "name": "closePanel",
               "privacy": "private",
               "return": {
@@ -28298,6 +28422,10 @@
                   "type": {
                     "text": "PkOverlaySource"
                   }
+                },
+                {
+                  "name": "closedByUser",
+                  "default": "source === 'escape'"
                 }
               ]
             },
@@ -28348,6 +28476,31 @@
               "kind": "field",
               "name": "handleDocumentKeyDown",
               "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onFocusOut",
+              "privacy": "private",
+              "description": "Tabbing out closes the calendar. Limited to Tab, because Safari also drops focus when a button is clicked."
+            },
+            {
+              "kind": "method",
+              "name": "isInside",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "EventTarget | null"
+                  }
+                }
+              ],
+              "description": "Whether something is in the date picker or its footer, which another component's slot can also fill."
             },
             {
               "kind": "field",
@@ -29582,6 +29735,16 @@
             },
             {
               "kind": "field",
+              "name": "yieldedFocus",
+              "type": {
+                "text": "FocusMemory | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "The control that had focus in this dialog when it yielded."
+            },
+            {
+              "kind": "field",
               "name": "hostModalObserver",
               "type": {
                 "text": "CraftHostModalObserver | null"
@@ -29609,6 +29772,40 @@
                 }
               },
               "description": "Light-DOM `slot=\"header\"` only — ignore built-in header fallback inside the shadow slot."
+            },
+            {
+              "kind": "field",
+              "name": "pressBelowOverlay",
+              "type": {
+                "text": "Event | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "The latest press that began while another overlay was open above this dialog."
+            },
+            {
+              "kind": "field",
+              "name": "handleWindowPointerDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "isInOpenMenu",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ],
+              "description": "Whether a key was pressed in an open menu inside this dialog. The menu closes itself. It can come from another\nplugin's older copy of Plugin Kit, which keeps a stack of its own, so `isTopDismissible()` doesn't know about it."
             },
             {
               "kind": "field",
@@ -29654,6 +29851,54 @@
                 }
               },
               "description": "Demote `showModal` → `show` so Craft Garnish can paint above (not inert/under)."
+            },
+            {
+              "kind": "method",
+              "name": "keepFocus",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "memories",
+                  "type": {
+                    "text": "(FocusMemory | null)[]"
+                  }
+                }
+              ],
+              "description": "`show()` and `showModal()` focus the first control, usually the close button, where the next Space or Enter\nwould close the dialog. The panel does nothing with those keys, so it takes focus when nothing else can."
+            },
+            {
+              "kind": "method",
+              "name": "rememberYieldedFocus",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "focus",
+                  "type": {
+                    "text": "FocusMemory | null"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "returningFocus",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "FocusMemory | null"
+                }
+              },
+              "description": "What to focus when Craft's modal closes. Focus that's already back in the dialog comes first."
             },
             {
               "kind": "method",
@@ -31133,6 +31378,12 @@
             },
             {
               "kind": "field",
+              "name": "handleDocumentEscape",
+              "privacy": "private",
+              "description": "Escape closes only this menu. It's handled in the capture phase, like the other overlays, because the dialog\naround the menu can come from another plugin's older copy of Plugin Kit, which keeps a stack of its own."
+            },
+            {
+              "kind": "field",
               "name": "handleDocumentKeyDown",
               "privacy": "private",
               "description": "`handleDocumentKeyDown` — arrows, Home/End, typeahead, Enter/Space, submenu."
@@ -32032,6 +32283,53 @@
               }
             },
             {
+              "kind": "field",
+              "name": "lastFocused",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "The control that last had focus in the table."
+            },
+            {
+              "kind": "method",
+              "name": "rememberFocus",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "FocusEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Craft only sees the table as the focused element, and focuses it again when a modal or notification closes.\nReturn to the control that was in use, instead of the first one."
+            },
+            {
               "kind": "method",
               "name": "findRow",
               "privacy": "private",
@@ -32148,6 +32446,53 @@
                 }
               ],
               "description": "Focus moves to the next Delete button, so holding Enter would otherwise delete row after row."
+            },
+            {
+              "kind": "method",
+              "name": "handleMouseDown",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "MouseEvent"
+                  }
+                }
+              ],
+              "description": "The table delegates focus, so pressing something that can't take it focuses the first field instead, and typing\nthen changes that field. It can also scroll the page before the click lands. Safari treats buttons, links and\ncheckboxes this way too, unless they have a `tabindex`."
+            },
+            {
+              "kind": "field",
+              "name": "pressedCell",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "The cell that can hold focus after a press, until focus moves on."
+            },
+            {
+              "kind": "method",
+              "name": "releasePressedCell",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "FocusEvent"
+                  }
+                }
+              ]
             },
             {
               "kind": "method",
@@ -44385,6 +44730,25 @@
               }
             },
             {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "The hidden value input comes first, so the browser would focus that."
+            },
+            {
               "kind": "field",
               "name": "panelElement",
               "type": {
@@ -44481,7 +44845,7 @@
             {
               "kind": "method",
               "name": "getOptionElements",
-              "privacy": "private",
+              "privacy": "protected",
               "return": {
                 "type": {
                   "text": "PkOption[]"
@@ -50737,7 +51101,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Time picker — select wrapper with 30-minute increments and a clock icon.\nMirrors React `TimePicker` (not  `pk-time-input`).",
+          "description": "Time picker — select wrapper with 30-minute increments and a clock icon.\nMirrors React `TimePicker` (not  `pk-time-input`).\nA value between increments, such as `09:15`, is added to the list so it can be seen and kept.",
           "name": "PkTimePicker",
           "slots": [
             {
@@ -50776,6 +51140,16 @@
               "default": "false"
             },
             {
+              "kind": "field",
+              "name": "valueOption",
+              "type": {
+                "text": "PkOption | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "The option added for a value that isn't in the list."
+            },
+            {
               "kind": "method",
               "name": "ensureTimeOptions",
               "privacy": "private",
@@ -50784,6 +51158,35 @@
                   "text": "void"
                 }
               }
+            },
+            {
+              "kind": "method",
+              "name": "createOptionElement",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "PkOption"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "option",
+                  "type": {
+                    "text": "TimeOption"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "ensureValueOption",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "The list only has every half hour, so a time between those needs its own option."
             },
             {
               "kind": "method",
@@ -51142,6 +51545,29 @@
               }
             },
             {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "The hidden value input comes first, so the browser would focus that.",
+              "inheritedFrom": {
+                "name": "PkSelect",
+                "module": "src/components/select/pk-select.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "panelElement",
               "type": {
@@ -51282,7 +51708,7 @@
             {
               "kind": "method",
               "name": "getOptionElements",
-              "privacy": "private",
+              "privacy": "protected",
               "return": {
                 "type": {
                   "text": "PkOption[]"

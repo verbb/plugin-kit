@@ -1,22 +1,22 @@
 import { _ as i, c as r, f as o, g as b, l as n, m as A, o as e, t as c, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
-import { c as __decorate, i as PkFormAssociatedElement } from "../../chunks/pk-base-DljpYl24.js";
+import { c as __decorate, i as PkFormAssociatedElement } from "../../chunks/pk-base-BdSixeb9.js";
 import { J as plus, O as gear, T as ellipsis, a as arrowDown, at as xmark, c as arrowUp, k as gripMove } from "../../chunks/icons-DwCpnq8R.js";
 import { t as getIcon } from "../../chunks/registry-CJc164pT.js";
 import { n as renderIconHtml } from "../../chunks/render-C-pfUipf.js";
-import "../../chunks/pk-button-8lpC9GIi.js";
+import "../../chunks/pk-button-Bb2miWXH.js";
 import { t as RequiredValidator } from "../../chunks/required-validator-I58oJGZ3.js";
-import "../../chunks/pk-checkbox-DDOON0X7.js";
-import "../../chunks/pk-color-input-odYUdTV7.js";
-import "../../chunks/pk-input-CFJ_Aomp.js";
-import "../../chunks/pk-textarea-BRmx4tG0.js";
-import "../../chunks/pk-dropdown-item-NWD1JA-4.js";
-import "../../chunks/pk-dropdown-menu-CPGINSOe.js";
-import "../../chunks/pk-lightswitch-CVEz3fiH.js";
-import "../../chunks/pk-option-DIWGJIf7.js";
-import "../../chunks/pk-select-CRFJWTKn.js";
-import "../../chunks/pk-date-picker-Cz4FAXRK.js";
-import "../../chunks/pk-combobox-B6IBWBkm.js";
-import "../../chunks/pk-time-picker-BF3XGYzM.js";
+import "../../chunks/pk-checkbox-CsjEdQ2e.js";
+import "../../chunks/pk-color-input-bWRWwhWs.js";
+import "../../chunks/pk-input-DnFhfBoM.js";
+import "../../chunks/pk-textarea-zxtalliI.js";
+import "../../chunks/pk-dropdown-item-fnnglJp8.js";
+import "../../chunks/pk-dropdown-menu-YinzF8du.js";
+import "../../chunks/pk-lightswitch-xG0eR2fX.js";
+import "../../chunks/pk-option-C0ICCk7P.js";
+import "../../chunks/pk-select-CFHHMe_y.js";
+import "../../chunks/pk-date-picker-BDQ_Gihp.js";
+import "../../chunks/pk-combobox-Cw9EjLu0.js";
+import "../../chunks/pk-time-picker-D8gz3zRD.js";
 //#region src/components/editable-table/editable-table-dnd.ts
 /**
 * Table-native pointer drag for `<pk-editable-table>` rows.
@@ -101,18 +101,25 @@ var EditableTableDndController = class EditableTableDndController {
 			committed: false
 		};
 		const doc = row.element.ownerDocument;
+		let pointerY = event.clientY;
+		const followScroll = () => {
+			if (session.tbody.getBoundingClientRect().top !== session.tbodyTop) this.followPointer(session, pointerY);
+		};
+		const onFrame = () => {
+			followScroll();
+			frame = requestAnimationFrame(onFrame);
+		};
+		let frame = requestAnimationFrame(onFrame);
 		const onPointerMove = (moveEvent) => {
 			if (moveEvent.pointerId !== session.pointerId || session.committed) return;
 			moveEvent.preventDefault();
-			const liveTbody = session.tbody.getBoundingClientRect();
-			session.tbodyTop = liveTbody.top;
-			session.tbodyBottom = liveTbody.bottom;
-			this.updateOverlay(session, moveEvent.clientY);
-			this.updateGap(session, moveEvent.clientY - session.pointerOffset.y + session.rowHeight / 2);
+			pointerY = moveEvent.clientY;
+			this.followPointer(session, pointerY);
 		};
 		const onPointerUp = (upEvent) => {
 			if (upEvent.pointerId !== session.pointerId || session.committed) return;
 			upEvent.preventDefault();
+			followScroll();
 			this.commitDrag(session);
 		};
 		const onPointerCancel = (cancelEvent) => {
@@ -123,6 +130,8 @@ var EditableTableDndController = class EditableTableDndController {
 		doc.addEventListener("pointerup", onPointerUp, { passive: false });
 		doc.addEventListener("pointercancel", onPointerCancel);
 		session.cleanup.push(() => {
+			cancelAnimationFrame(frame);
+		}, () => {
 			doc.removeEventListener("pointermove", onPointerMove);
 		}, () => {
 			doc.removeEventListener("pointerup", onPointerUp);
@@ -131,6 +140,15 @@ var EditableTableDndController = class EditableTableDndController {
 		});
 		this.dragSession = session;
 		this.updateOverlay(session, event.clientY);
+	}
+	/** Keep the lifted row and the gap at the pointer, wherever the rows are now. */
+	followPointer(session, clientY) {
+		const { top, bottom } = session.tbody.getBoundingClientRect();
+		if (bottom <= top) return;
+		session.tbodyTop = top;
+		session.tbodyBottom = bottom;
+		this.updateOverlay(session, clientY);
+		this.updateGap(session, clientY - session.pointerOffset.y + session.rowHeight / 2);
 	}
 	/** Vertical-axis + tbody-container constraints on the live floated row. */
 	updateOverlay(session, clientY) {
@@ -864,6 +882,15 @@ var startIconHtml = (iconName) => {
 	if (!icon) return "";
 	return renderIconHtml(icon).replace("<svg", "<svg slot=\"start\" aria-hidden=\"true\"");
 };
+/** Anything in a cell that takes focus when it's pressed, including Plugin Kit controls. */
+var FOCUSABLE_SELECTOR = "a[href], button, iframe, input, select, summary, textarea, [data-pk], [tabindex]";
+/** What takes focus when nothing in it can. */
+var CELL_SELECTOR = "td, th";
+/** Focusing a component selects its text in Chrome, and leaves the caret at the start in Firefox. */
+var moveCaretToEnd = (field) => {
+	const input = field.shadowRoot?.activeElement;
+	if ((input instanceof HTMLInputElement || input instanceof HTMLTextAreaElement) && input.selectionStart !== null) input.setSelectionRange(input.value.length, input.value.length);
+};
 var PkEditableTable = class PkEditableTable extends PkFormAssociatedElement {
 	constructor(..._args) {
 		super(..._args);
@@ -891,6 +918,8 @@ var PkEditableTable = class PkEditableTable extends PkFormAssociatedElement {
 		this.dndIdleId = null;
 		this.dndTimeoutId = null;
 		this.dndRowSignature = "";
+		this.lastFocused = null;
+		this.pressedCell = null;
 	}
 	static {
 		this.styles = pkEditableTableStyles;
@@ -1167,6 +1196,17 @@ var PkEditableTable = class PkEditableTable extends PkFormAssociatedElement {
 		this.emitChange();
 		this.focusRowField(String(row._id));
 	}
+	rememberFocus(event) {
+		if (event.target instanceof HTMLElement && !event.target.matches(CELL_SELECTOR)) this.lastFocused = event.target;
+	}
+	/**
+	* Craft only sees the table as the focused element, and focuses it again when a modal or notification closes.
+	* Return to the control that was in use, instead of the first one.
+	*/
+	focus(options) {
+		if (!this.matches(":focus-within")) this.lastFocused?.focus(options);
+		if (!this.matches(":focus-within")) super.focus(options);
+	}
 	findRow(rowId) {
 		return this.renderRoot.querySelector(`tr[data-row-id="${CSS.escape(rowId)}"]`);
 	}
@@ -1209,6 +1249,41 @@ var PkEditableTable = class PkEditableTable extends PkFormAssociatedElement {
 	/** Focus moves to the next Delete button, so holding Enter would otherwise delete row after row. */
 	ignoreRepeatedEnter(event) {
 		if (event.repeat && event.key === "Enter") event.preventDefault();
+	}
+	/**
+	* The table delegates focus, so pressing something that can't take it focuses the first field instead, and typing
+	* then changes that field. It can also scroll the page before the click lands. Safari treats buttons, links and
+	* checkboxes this way too, unless they have a `tabindex`.
+	*/
+	handleMouseDown(event) {
+		if (event.defaultPrevented) return;
+		const path = event.composedPath();
+		const inside = path.slice(0, path.indexOf(this)).filter((node) => node instanceof HTMLElement);
+		const cellIndex = inside.findIndex((element) => element.getRootNode() === this.renderRoot && element.matches(CELL_SELECTOR));
+		if (cellIndex === -1) {
+			event.preventDefault();
+			return;
+		}
+		const cell = inside[cellIndex];
+		const content = inside.slice(0, cellIndex);
+		const control = content.find((element) => element.matches(FOCUSABLE_SELECTOR));
+		if (control && !control.matches("[data-pk], [tabindex]") && !content.some((element) => element.isContentEditable)) control.tabIndex = 0;
+		const field = !control && event.button === 0 ? cell.querySelector(".cell-pk-control") : null;
+		if (field) {
+			event.preventDefault();
+			field.focus();
+			moveCaretToEnd(field);
+			return;
+		}
+		this.pressedCell?.removeAttribute("tabindex");
+		this.pressedCell = cell;
+		cell.tabIndex = -1;
+	}
+	releasePressedCell(event) {
+		if (event.relatedTarget !== this.pressedCell) {
+			this.pressedCell?.removeAttribute("tabindex");
+			this.pressedCell = null;
+		}
 	}
 	/**
 	* Craft EditableTable paste: intercept only when the clipboard has tabs/newlines.
@@ -1445,6 +1520,7 @@ var PkEditableTable = class PkEditableTable extends PkFormAssociatedElement {
             ></pk-textarea>`;
 		if (type === "date") return b`<pk-date-picker
                 class="cell-pk-control"
+                with-clear
                 size="sm"
                 width="full"
                 .value=${String(value ?? "")}
@@ -1458,6 +1534,7 @@ var PkEditableTable = class PkEditableTable extends PkFormAssociatedElement {
             ></pk-date-picker>`;
 		if (type === "time") return b`<pk-time-picker
                 class="cell-pk-control"
+                with-clear
                 size="sm"
                 width="full"
                 .value=${String(value ?? "")}
@@ -1474,6 +1551,7 @@ var PkEditableTable = class PkEditableTable extends PkFormAssociatedElement {
                 fit-cell
                 size="xs"
                 type=${type}
+                step=${type === "number" ? "any" : A}
                 .value=${String(value ?? "")}
                 placeholder=${column.placeholder ?? A}
                 ?disabled=${this.disabled}
@@ -1695,9 +1773,13 @@ var PkEditableTable = class PkEditableTable extends PkFormAssociatedElement {
             <div
                 class="et-scroll"
                 @pk-change=${this.stopInnerControlEvent}
+                @pk-clear=${this.stopInnerControlEvent}
                 @input=${this.stopInnerControlEvent}
                 @change=${this.stopInnerControlEvent}
                 @paste=${this.handleTablePaste}
+                @mousedown=${this.handleMouseDown}
+                @focusin=${this.rememberFocus}
+                @focusout=${this.releasePressedCell}
             >
                 <table class="et">
                     <thead>

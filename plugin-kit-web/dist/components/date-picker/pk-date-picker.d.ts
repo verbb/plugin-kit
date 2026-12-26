@@ -66,6 +66,7 @@ export declare class PkDatePicker extends PkFormAssociatedElement {
     private calendarElement?;
     private controlElement;
     private dismissRegistered;
+    private tabbing;
     private daySlotNames;
     private childrenObserver?;
     connectedCallback(): void;
@@ -92,12 +93,17 @@ export declare class PkDatePicker extends PkFormAssociatedElement {
     clear(): void;
     private emitValueChange;
     private openPanel;
+    private openPanelAndFocusCalendar;
     private closePanel;
     private registerDismissHandlers;
     private unregisterDismissHandlers;
     private handleDocumentPointerDown;
     private isPointerInside;
     private handleDocumentKeyDown;
+    /** Tabbing out closes the calendar. Limited to Tab, because Safari also drops focus when a button is clicked. */
+    private onFocusOut;
+    /** Whether something is in the date picker or its footer, which another component's slot can also fill. */
+    private isInside;
     private handleControlClick;
     private handleControlKeyDown;
     private handleClearClick;

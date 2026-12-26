@@ -99,6 +99,8 @@ export declare class PkCombobox extends PkFormAssociatedElement {
     private get panelInput();
     private get panelBodyElement();
     private get usesPopupMode();
+    /** The hidden value input comes first, so the browser would focus that. */
+    focus(options?: FocusOptions): void;
     private get activeInput();
     /** Combobox keeps focus on the text field and uses `aria-activedescendant` for highlight. */
     private keepsFocusOnInput;

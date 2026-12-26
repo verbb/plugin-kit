@@ -1,2 +1,2 @@
-import { t as PkCopyButton } from "../chunks/pk-copy-button-7oheJ8IE.js";
+import { t as PkCopyButton } from "../chunks/pk-copy-button-DpwiycRs.js";
 export { PkCopyButton };
