@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Hiding components until they load</title>
+    <!-- The page's layer comes first, so the loading styles win over it. -->
+    <style>
+        @layer page, pk-utilities;
+        @keyframes page-animation { to { outline-color: red; } }
+        @layer page { #animated { animation: page-animation 60s infinite; } }
+    </style>
+    <link rel="stylesheet" href="/fouce.css">
+</head>
+<body>
+    <pk-state-panel id="component" heading="Nothing here yet"></pk-state-panel>
+    <pk-badge id="animated">Badge</pk-badge>
+    <div id="cloak" class="pk-cloak">
+        <p>Text</p>
+        <pk-badge>Badge</pk-badge>
+    </div>
+    <pk-tooltip id="cloaked-component" class="pk-cloak">
+        <pk-badge slot="trigger">Badge</pk-badge>
+        Tooltip
+    </pk-tooltip>
+    <script type="module">
+        // When each element's visibility changed and when each component was defined.
+        window.changes = {};
+        window.defined = {};
+        const watched = [...document.querySelectorAll('[id]')];
+        const record = () => {
+            for (const element of watched) {
+                const { visibility } = getComputedStyle(element);
+                const list = window.changes[element.id] ??= [];
+                if (list.at(-1)?.visibility !== visibility) list.push({ visibility, time: performance.now() });
+            }
+        };
+        record();
+        setInterval(record, 10);
+
+        for (const tag of ['pk-state-panel', 'pk-badge', 'pk-tooltip']) {
+            customElements.whenDefined(tag).then(() => { window.defined[tag] = performance.now(); });
+        }
+
+        window.load = () => import('./fouce-components.js');
+    </script>
+</body>
+</html>

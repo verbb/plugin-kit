@@ -23,6 +23,13 @@ const indent = (tags: readonly string[]): string => tags.map((tag) => `        $
  * Reserve + cloak self-heal the instant elements register and reveal after the
  * timeout regardless (step-end animation, no `forwards` fill) so a failed import
  * can't leave the UI permanently blank.
+ *
+ * Self-healing needs the reveal rule at the end in Safari. When an element stops
+ * matching `:not(:defined)` in the same style update that attaches its shadow root,
+ * WebKit leaves the old animation running until the timeout. Declaring
+ * `animation-composition` on the defined element ends it. The value is the initial
+ * one, so unlike `animation: none` it leaves a component's or page's own animations
+ * alone. `animation-name: none` doesn't end it.
  */
 export function generateFouceCss(tags: readonly string[] = PK_COMPONENT_TAGS): string {
     const reserveTags = tags.filter((tag) => !COLLAPSE_TAGS.has(tag) && !TRIGGER_OVERLAY_TAGS.has(tag));
@@ -92,6 +99,17 @@ ${collapseBlock}${triggerOverlayBlock}${panelBlock}
     /* Tier 2: hide a wrapper/page until all pk-* descendants upgrade. */
     .pk-cloak:has(:not(:defined)) {
         animation: ${FOUCE_TIMEOUT} step-end pk-fouce;
+    }
+
+    /*
+     * Reveal tiers 1a and 2 as soon as they're ready in Safari, which otherwise
+     * keeps running pk-fouce until the timeout. The value has no effect itself.
+     */
+    :is(
+${indent(reserveTags)}
+    ):defined,
+    .pk-cloak:not(:has(:not(:defined))) {
+        animation-composition: replace;
     }
 
     @keyframes pk-fouce {

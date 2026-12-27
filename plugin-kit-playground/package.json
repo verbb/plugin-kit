@@ -40,7 +40,8 @@
         "test:host-date": "node scripts/test-host-date.mjs",
         "test:element-select": "node scripts/test-element-select.mjs",
         "test:avatar": "node scripts/test-avatar.mjs",
-        "test:charts": "node scripts/test-charts.mjs"
+        "test:charts": "node scripts/test-charts.mjs",
+        "test:fouce": "node scripts/test-fouce.mjs"
     },
     "dependencies": {
         "@verbb/plugin-kit-react": "*",
