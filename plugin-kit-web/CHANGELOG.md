@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.6.3 - 2026-12-27
+
 ### Fixed
 - Fixed components, and `pk-cloak` on a component, staying hidden for two seconds in Safari after they've loaded.
 
