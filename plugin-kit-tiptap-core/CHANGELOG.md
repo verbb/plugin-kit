@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Changed
+- Updated the pinned TipTap and ProseMirror runtime from 3.31.4 to 3.35.3.
+
 ## 2.6.1 - 2026-12-25
 
 ### Changed

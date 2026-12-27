@@ -1390,7 +1390,7 @@
     "license": "MIT",
     "dependencies": {
         "@floating-ui/dom": "^1.7.3",
-        "@tiptap/core": "3.31.4",
+        "@tiptap/core": "3.35.3",
         "@verbb/plugin-kit-codemirror-core": "2.6.1",
         "@verbb/plugin-kit-core": "^2.6.1",
         "@verbb/plugin-kit-icons": "^2.6.1",
