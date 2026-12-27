@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.6.2 - 2026-12-27
+
 ### Changed
 - Updated the TipTap editor runtime from 3.31.4 to 3.35.3.
 

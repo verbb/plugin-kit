@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.6.2 - 2026-12-27
+
 ### Changed
 - The packages used by the `./eslint/*` presets are now optional peer dependencies, so installing Plugin Kit no longer installs ESLint. Projects that import a preset need to install the packages it uses, which are `@eslint/js` and `globals` for `config.base.js`, `eslint-plugin-react-hooks` for `config.react-hooks.js`, `@typescript-eslint/parser` and `@typescript-eslint/eslint-plugin` for `config.typescript-only.js`, and `eslint-plugin-react-refresh` for `config.vite-react.js`.
 
