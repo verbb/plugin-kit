@@ -802,25 +802,28 @@ var PkAutocomplete = class PkAutocomplete extends PkFormAssociatedElement {
 			} else this.closePanel("api");
 			return;
 		}
-		if (LISTBOX_NAVIGATION_KEYS.has(event.key) && event.key !== "Enter" && event.key !== "Escape") this.onListboxKeyDown(event);
+		if (event.key === "ArrowDown" || event.key === "ArrowUp") this.onListboxKeyDown(event);
 	}
 	onListboxKeyDown(event) {
 		const enabled = this.getEnabledVisibleOptions();
+		if (this.highlightedIndex < 0 && enabled.length && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
+			event.preventDefault();
+			this.highlightedIndex = event.key === "ArrowDown" ? 0 : enabled.length - 1;
+			this.syncHighlight();
+			return;
+		}
 		this.highlightedIndex = handleListboxKeyDown(event, {
 			items: enabled,
 			currentIndex: this.highlightedIndex,
 			loop: this.loopFocus,
 			onSelect: (index) => {
-				const option = this.getEnabledVisibleOptions()[index];
-				if (option) this.commitValue(option.value, { close: true });
+				this.highlightedIndex = index;
+				this.syncHighlight();
 			},
 			onClose: () => {
 				this.closePanel("escape");
 			},
-			focusItem: (index) => {
-				this.highlightedIndex = index;
-				this.syncHighlight();
-			}
+			focusItem: () => {}
 		});
 	}
 	async hide(source = "api") {
