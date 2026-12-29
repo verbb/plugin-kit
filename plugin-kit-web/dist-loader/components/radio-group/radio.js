@@ -1,5 +1,5 @@
 import { _ as i, c as r, g as b, l as n, m as A, o as e, s as e$1, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
-import { c as __decorate, l as PkElement } from "../../chunks/pk-base-BdSixeb9.js";
+import { c as __decorate, l as PkElement } from "../../chunks/pk-base-BcA0-_NA.js";
 //#region src/components/radio-group/pk-radio.styles.ts
 var pkRadioStyles = i`
     @layer pk-component {
@@ -60,12 +60,12 @@ var pkRadioStyles = i`
         }
 
         :host([invalid]) .control {
-            border-color: var(--pk-color-rose-600);
+            border-color: var(--pk-color-error);
         }
 
         :host([invalid]:focus-visible) .control,
         :host([invalid][data-focus-visible]) .control {
-            box-shadow: 0 0 0 1px var(--pk-color-rose-600), 0 0 4px 0 hsl(from var(--pk-color-rose-600) h s l / 0.7);
+            box-shadow: 0 0 0 1px var(--pk-color-error), 0 0 4px 0 hsl(from var(--pk-color-error) h s l / 0.7);
         }
 
         :host([checked]) .control {

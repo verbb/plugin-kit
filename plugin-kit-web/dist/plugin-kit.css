@@ -319,8 +319,8 @@
     --pk-input-placeholder-color: var(--pk-color-gray-400);
     /* Focus ring sits outside the resting border (do not also set border-color on focus). */
     --pk-input-focus-shadow: 0 0 0 1px var(--pk-color-sky-600), 0 0 4px 0 hsl(from var(--pk-color-sky-600) h s l / 0.7);
-    /* Invalid + focus: rose ring (kit convention; Craft CP uses sky --focus-ring even on .error). */
-    --pk-input-invalid-focus-shadow: 0 0 0 1px var(--pk-color-rose-600), 0 0 4px 0 hsl(from var(--pk-color-rose-600) h s l / 0.7);
+    /* Invalid + focus: a ring in the error colour (kit convention; Craft CP uses sky --focus-ring even on .error). */
+    --pk-input-invalid-focus-shadow: 0 0 0 1px var(--pk-color-error), 0 0 4px 0 hsl(from var(--pk-color-error) h s l / 0.7);
     --pk-input-mono-font-family: var(--pk-font-family-mono);
     --pk-input-mono-font-size: var(--pk-font-size-mono);
     --pk-input-mono-line-height: var(--pk-line-height-mono);

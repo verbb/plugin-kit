@@ -1,22 +1,22 @@
 import { _ as i, c as r, f as o, g as b, l as n, m as A, o as e, t as c, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
-import { c as __decorate, i as PkFormAssociatedElement } from "../../chunks/pk-base-BdSixeb9.js";
+import { c as __decorate, i as PkFormAssociatedElement } from "../../chunks/pk-base-BcA0-_NA.js";
 import { J as plus, O as gear, T as ellipsis, a as arrowDown, at as xmark, c as arrowUp, k as gripMove } from "../../chunks/icons-DwCpnq8R.js";
 import { t as getIcon } from "../../chunks/registry-CJc164pT.js";
 import { n as renderIconHtml } from "../../chunks/render-C-pfUipf.js";
-import "../../chunks/pk-button-Bb2miWXH.js";
+import "../../chunks/pk-button-CRtPpP2y.js";
 import { t as RequiredValidator } from "../../chunks/required-validator-I58oJGZ3.js";
-import "../../chunks/pk-checkbox-CsjEdQ2e.js";
-import "../../chunks/pk-color-input-bWRWwhWs.js";
-import "../../chunks/pk-input-DnFhfBoM.js";
-import "../../chunks/pk-textarea-zxtalliI.js";
-import "../../chunks/pk-dropdown-item-fnnglJp8.js";
-import "../../chunks/pk-dropdown-menu-YinzF8du.js";
-import "../../chunks/pk-lightswitch-xG0eR2fX.js";
-import "../../chunks/pk-option-C0ICCk7P.js";
-import "../../chunks/pk-select-CFHHMe_y.js";
-import "../../chunks/pk-date-picker-BDQ_Gihp.js";
-import "../../chunks/pk-combobox-Cw9EjLu0.js";
-import "../../chunks/pk-time-picker-D8gz3zRD.js";
+import "../../chunks/pk-checkbox-Cymzb5nA.js";
+import "../../chunks/pk-color-input-B5SIcFpy.js";
+import "../../chunks/pk-input-gtVM-s7-.js";
+import "../../chunks/pk-textarea-D2I9ufny.js";
+import "../../chunks/pk-dropdown-item-CFVmHK5T.js";
+import "../../chunks/pk-dropdown-menu-BUjBN1BO.js";
+import "../../chunks/pk-lightswitch-fcd-7rjU.js";
+import "../../chunks/pk-option-BbLHsIYq.js";
+import "../../chunks/pk-select-TP4iye9t.js";
+import "../../chunks/pk-date-picker-BHOj8USX.js";
+import "../../chunks/pk-combobox-F2pTFgdm.js";
+import "../../chunks/pk-time-picker-DzeQODt7.js";
 //#region src/components/editable-table/editable-table-dnd.ts
 /**
 * Table-native pointer drag for `<pk-editable-table>` rows.
@@ -533,14 +533,14 @@ var pkEditableTableStyles = i`
         }
 
         td.has-error .cell-pk-control {
-            --pk-input-border-color: var(--pk-color-rose-600, #e11d48);
+            --pk-input-border-color: var(--pk-color-error, #d81f23);
         }
 
         /* Flush/borderless date/time only — select/combobox/color paint their own
          * invalid chrome via ?invalid, so a host ring would double up. */
         td.has-error pk-date-picker.cell-pk-control,
         td.has-error pk-time-picker.cell-pk-control {
-            box-shadow: inset 0 0 0 1px var(--pk-color-rose-600, #e11d48);
+            box-shadow: inset 0 0 0 1px var(--pk-color-error, #d81f23);
         }
 
         .cell-static {

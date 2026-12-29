@@ -1,15 +1,15 @@
-import "../../chunks/pk-popup-rBoaE08Y.js";
+import "../../chunks/pk-popup-DGFpK3Zl.js";
 import { h as unregisterDismissible, m as registerDismissible, n as uniqueId, p as isTopDismissible, s as scrollIntoView, t as LiveRegion } from "../../chunks/pk-a11y-CreNMUmx.js";
 import { _ as i, c as r, d as o, g as b, l as n, m as A, o as e, s as e$1, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
-import { c as __decorate, i as PkFormAssociatedElement, s as iconStyles } from "../../chunks/pk-base-BdSixeb9.js";
+import { c as __decorate, i as PkFormAssociatedElement, s as iconStyles } from "../../chunks/pk-base-BcA0-_NA.js";
 import { at as xmark, m as chevronDown } from "../../chunks/icons-DwCpnq8R.js";
 import { n as renderIconHtml } from "../../chunks/render-C-pfUipf.js";
-import "../../chunks/pk-spinner-ClTFfroj.js";
+import "../../chunks/pk-spinner-DdGVy3Rp.js";
 import { t as MirrorValidator } from "../../chunks/mirror-validator-BkZlEv1Z.js";
 import { t as RequiredValidator } from "../../chunks/required-validator-I58oJGZ3.js";
 import { i as PkShowEvent, n as PkAfterShowEvent, r as PkHideEvent, t as PkAfterHideEvent } from "../../chunks/overlay-lifecycle-C582MGBJ.js";
 import { i as waitForPopupReposition, r as syncPopupPlacementAnimation } from "../../chunks/popup-placement-animation-ClUYI79z.js";
-import "../../chunks/pk-tooltip-DPh7NQ_e.js";
+import "../../chunks/pk-tooltip-BO5rwV15.js";
 import { t as PkClearEvent } from "../../chunks/pk-clear-DHxP_2cm.js";
 import { t as popupContentAnimationStyles } from "../../chunks/popup-content-animation.styles-ou_NOacH.js";
 import { n as isPointerInsideOverlay } from "../../chunks/popup-pointer-Bh_d205v.js";
@@ -183,7 +183,7 @@ var pkImageBrowserStyles = [popupContentAnimationStyles, i`
 
         :host([invalid]) .control,
         :host(:state(user-invalid)) .control {
-            border-color: var(--pk-color-rose-500, #f43f5e);
+            border-color: var(--pk-color-error, #d81f23);
         }
 
         .control.is-disabled {

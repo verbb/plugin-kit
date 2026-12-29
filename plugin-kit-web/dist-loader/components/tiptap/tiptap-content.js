@@ -1,5 +1,5 @@
 import { _ as i, g as b, l as n, s as e, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
-import { c as __decorate, l as PkElement } from "../../chunks/pk-base-BdSixeb9.js";
+import { c as __decorate, l as PkElement } from "../../chunks/pk-base-BcA0-_NA.js";
 import { A as Editor } from "../../chunks/tiptap-8eb-VekZ.js";
 import { a as refreshVariableTagPresentation, i as createVariableTagDomNodeView, s as createTiptapExtensions, t as tiptapContentProseMirrorStyles } from "../../chunks/tiptap.styles-Bcw5t6hh.js";
 import { r as valueToContent } from "../../chunks/editor-CS16rBkM.js";

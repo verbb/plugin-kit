@@ -1,2 +1,2 @@
-import { t as PkTextarea } from "../chunks/pk-textarea-BQNJ0u4G.js";
+import { t as PkTextarea } from "../chunks/pk-textarea-BLTJMm2o.js";
 export { PkTextarea };

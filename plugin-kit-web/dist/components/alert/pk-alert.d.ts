@@ -30,10 +30,10 @@ export type PkAlertSize = 'sm' | 'default' | 'lg';
  * @csspart copy-button - Copy-details button.
  * @csspart copy-status - Copy result status.
  *
- * @cssproperty --pk-alert-accent - Accent, title and icon colour.
+ * @cssproperty --pk-alert-accent - Leading edge, icon and dismiss button colour.
  * @cssproperty --pk-alert-background - Alert background.
  * @cssproperty --pk-alert-border - Alert and divider border colour.
- * @cssproperty --pk-alert-color - Alert host colour.
+ * @cssproperty --pk-alert-color - Heading and message colour.
  * @cssproperty --pk-alert-body-color - Primary content colour.
  * @cssproperty --pk-alert-title-color - Heading colour.
  * @cssproperty --pk-alert-title-size - Heading font size.

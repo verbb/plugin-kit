@@ -1,10 +1,10 @@
 import { _ as i, c as r, d as o, g as b, l as n, m as A, s as e, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
-import { c as __decorate, l as PkElement } from "../../chunks/pk-base-BdSixeb9.js";
+import { c as __decorate, l as PkElement } from "../../chunks/pk-base-BcA0-_NA.js";
 import { i as PkCopyEvent, r as PkCopyErrorEvent, t as copyToClipboard } from "../../chunks/copy-to-clipboard-DcfZMZb-.js";
 import { at as xmark, b as circleInfo, rt as triangleExclamation, v as circleCheck, y as circleExclamation } from "../../chunks/icons-DwCpnq8R.js";
 import { n as renderIconHtml } from "../../chunks/render-C-pfUipf.js";
 import { t as HasSlotController } from "../../chunks/has-slot-DJv86HKx.js";
-import "../../chunks/pk-copy-button-CLSEtSV3.js";
+import "../../chunks/pk-copy-button-CgdVTkO1.js";
 //#region src/events/pk-dismiss.ts
 /** Emitted before a dismissible component hides itself. Prevent to keep it visible. */
 var PkDismissEvent = class extends Event {
@@ -240,7 +240,8 @@ var pkAlertStyles = i`
         .title {
             display: block;
             margin: 0 0 0.125rem;
-            color: var(--pk-alert-title-color, var(--pk-alert-accent));
+            /* The accent suits edges and icons, but is too light for text on the variant's tint. */
+            color: var(--pk-alert-title-color, var(--pk-alert-color));
             font-size: var(--pk-alert-title-size, var(--_pk-alert-title-size));
             font-weight: 700;
             line-height: 1.4;
@@ -249,7 +250,7 @@ var pkAlertStyles = i`
         .body {
             color: var(
                 --pk-alert-body-color,
-                var(--pk-alert-title-color, var(--pk-alert-accent))
+                var(--pk-alert-title-color, var(--pk-alert-color))
             );
         }
 

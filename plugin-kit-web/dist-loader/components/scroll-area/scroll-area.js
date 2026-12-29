@@ -1,5 +1,5 @@
 import { _ as i, c as r, g as b, l as n, m as A, o as e, s as e$1, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
-import { c as __decorate, l as PkElement } from "../../chunks/pk-base-BdSixeb9.js";
+import { c as __decorate, l as PkElement } from "../../chunks/pk-base-BcA0-_NA.js";
 //#region src/components/scroll-area/pk-scroll-area.styles.ts
 var pkScrollAreaStyles = i`
     @layer pk-component {

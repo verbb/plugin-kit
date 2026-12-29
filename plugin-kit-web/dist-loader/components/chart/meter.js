@@ -1,5 +1,5 @@
 import { _ as i, a as o, d as o$1, g as b, l as n, m as A, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
-import { c as __decorate, l as PkElement } from "../../chunks/pk-base-BdSixeb9.js";
+import { c as __decorate, l as PkElement } from "../../chunks/pk-base-BcA0-_NA.js";
 import { i as resolveHostLocale } from "../../chunks/host-date-C1cZJq4O.js";
 import { t as createFormatter } from "../../chunks/format-gF_xvdEf.js";
 //#region src/components/chart/pk-meter.ts

@@ -1,5 +1,5 @@
 import { _ as i, c as r, g as b, l as n, s as e, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
-import { c as __decorate, i as PkFormAssociatedElement, n as formControlStyles } from "../../chunks/pk-base-BdSixeb9.js";
+import { c as __decorate, i as PkFormAssociatedElement, n as formControlStyles } from "../../chunks/pk-base-BcA0-_NA.js";
 import { t as MirrorValidator } from "../../chunks/mirror-validator-BkZlEv1Z.js";
 import { T as EditorState, _ as highlightActiveLine, a as html, b as keymap, c as closeBracketsKeymap, d as defaultHighlightStyle, f as indentOnInput, g as drawSelection, h as EditorView, i as json, l as css, m as syntaxHighlighting, n as history, o as javascript, p as indentUnit, r as historyKeymap, s as closeBrackets, t as defaultKeymap, u as bracketMatching, v as highlightActiveLineGutter, w as Compartment, x as lineNumbers, y as highlightSpecialChars } from "../../chunks/codemirror-C_TTKlG1.js";
 //#region @verbb/plugin-kit-codemirror-core/dist/constants.js
@@ -195,15 +195,15 @@ var pkCodeEditorStyles = i`
 
         :host([invalid]) .shell,
         :host(:state(user-invalid)) .shell {
-            border-color: var(--pk-color-rose-600);
+            border-color: var(--pk-color-error);
         }
 
         :host([invalid]) .shell:focus-within,
         :host(:state(user-invalid)) .shell:focus-within {
-            border-color: var(--pk-color-rose-600);
+            border-color: var(--pk-color-error);
             box-shadow:
-                0 0 0 1px var(--pk-color-rose-600),
-                0 0 4px 0 color-mix(in srgb, var(--pk-color-rose-600) 70%, transparent);
+                0 0 0 1px var(--pk-color-error),
+                0 0 4px 0 color-mix(in srgb, var(--pk-color-error) 70%, transparent);
         }
 
         :host([disabled]),

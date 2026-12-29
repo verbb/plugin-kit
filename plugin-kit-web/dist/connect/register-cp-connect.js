@@ -1,5 +1,5 @@
 import { t as PkButton } from "../chunks/pk-button-D_M3YLnt.js";
-import { t as PkStatus } from "../chunks/pk-status-rIiABKmh.js";
+import { t as PkStatus } from "../chunks/pk-status-BFquVYqh.js";
 import { PkIcon } from "../components/icon/pk-icon.js";
 import { t as PkStatePanel } from "../chunks/pk-state-panel-cNYYtD_p.js";
 import { t as PkDialog } from "../chunks/pk-dialog-C2He2JSl.js";

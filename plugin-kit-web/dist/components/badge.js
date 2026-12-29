@@ -1,2 +1,2 @@
-import { t as PkBadge } from "../chunks/pk-badge-oK4zLhAb.js";
+import { t as PkBadge } from "../chunks/pk-badge-CRhCGXxx.js";
 export { PkBadge };

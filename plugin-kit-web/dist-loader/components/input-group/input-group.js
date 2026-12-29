@@ -1,5 +1,5 @@
 import { _ as i, g as b, s as e, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
-import { a as HostAriaMirror, c as __decorate, l as PkElement } from "../../chunks/pk-base-BdSixeb9.js";
+import { a as HostAriaMirror, c as __decorate, l as PkElement } from "../../chunks/pk-base-BcA0-_NA.js";
 import { n as buttonGroupCornerRadiusStyles, r as buttonGroupCornerRoleStyles, t as buttonGroupBorderJoinStyles } from "../../chunks/button-group-item.styles-DuStDG_V.js";
 //#region src/components/input-group/pk-input-group.styles.ts
 var pkInputGroupStyles = [
@@ -126,7 +126,7 @@ var pkInputGroupStyles = [
             }
 
             :host([data-invalid]) .group {
-                border-color: var(--pk-color-rose-600);
+                border-color: var(--pk-color-error);
             }
 
             :host([data-invalid]:focus-within) .group {

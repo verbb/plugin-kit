@@ -1,5 +1,5 @@
 import { _ as i, c as r, g as b, l as n, s as e, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
-import { c as __decorate, i as PkFormAssociatedElement, n as formControlStyles } from "../../chunks/pk-base-BdSixeb9.js";
+import { c as __decorate, i as PkFormAssociatedElement, n as formControlStyles } from "../../chunks/pk-base-BcA0-_NA.js";
 import { t as MirrorValidator } from "../../chunks/mirror-validator-BkZlEv1Z.js";
 import { A as Editor } from "../../chunks/tiptap-8eb-VekZ.js";
 import { a as refreshVariableTagPresentation, c as createTiptapInputExtensions, i as createVariableTagDomNodeView, n as tiptapInputProseMirrorStyles } from "../../chunks/tiptap.styles-Bcw5t6hh.js";
@@ -293,7 +293,7 @@ var pkTiptapInputStyles = i`
 
         :host([invalid]) .shell,
         :host(:state(user-invalid)) .shell {
-            border-color: var(--pk-color-rose-600);
+            border-color: var(--pk-color-error);
         }
 
         /* Editable-table cells (v1): flush TipTap shell — chips sit in the row, not a boxed field. */
@@ -329,7 +329,7 @@ var pkTiptapInputStyles = i`
         :host([data-editable-table-input][invalid]) .shell,
         :host([data-editable-table-input]:state(user-invalid)) .shell {
             border: none;
-            box-shadow: inset 0 0 0 1px var(--pk-color-rose-600);
+            box-shadow: inset 0 0 0 1px var(--pk-color-error);
         }
 
         .editor-mount {

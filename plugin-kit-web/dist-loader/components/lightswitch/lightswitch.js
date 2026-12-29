@@ -1,2 +1,2 @@
-import { t as PkLightswitch } from "../../chunks/pk-lightswitch-xG0eR2fX.js";
+import { t as PkLightswitch } from "../../chunks/pk-lightswitch-fcd-7rjU.js";
 export { PkLightswitch };

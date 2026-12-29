@@ -1,7 +1,7 @@
-import "../../chunks/pk-popup-rBoaE08Y.js";
+import "../../chunks/pk-popup-DGFpK3Zl.js";
 import { h as unregisterDismissible, m as registerDismissible, n as uniqueId, p as isTopDismissible, s as scrollIntoView, t as LiveRegion } from "../../chunks/pk-a11y-CreNMUmx.js";
 import { _ as i, c as r, d as o, g as b, l as n, m as A, o as e, s as e$1, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
-import { c as __decorate, i as PkFormAssociatedElement, s as iconStyles } from "../../chunks/pk-base-BdSixeb9.js";
+import { c as __decorate, i as PkFormAssociatedElement, s as iconStyles } from "../../chunks/pk-base-BcA0-_NA.js";
 import { at as xmark } from "../../chunks/icons-DwCpnq8R.js";
 import { n as renderIconHtml } from "../../chunks/render-C-pfUipf.js";
 import { t as HasSlotController } from "../../chunks/has-slot-DJv86HKx.js";
@@ -235,7 +235,7 @@ var pkAutocompleteStyles = [popupContentAnimationStyles, i`
 
         :host([invalid]) .control,
         :host(:state(user-invalid)) .control {
-            border-color: var(--pk-color-rose-600);
+            border-color: var(--pk-color-error);
         }
 
         :host([invalid]) .control:focus-within,
