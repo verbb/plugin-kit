@@ -884,7 +884,8 @@ export class PkAutocomplete extends PkFormAssociatedElement {
             return;
         }
 
-        if (LISTBOX_NAVIGATION_KEYS.has(event.key) && event.key !== 'Enter' && event.key !== 'Escape') {
+        // Every other key belongs to the text, including Space, Left and Right.
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
             this.onListboxKeyDown(event);
         }
     }
@@ -892,24 +893,28 @@ export class PkAutocomplete extends PkFormAssociatedElement {
     private onListboxKeyDown(event: KeyboardEvent): void {
         const enabled = this.getEnabledVisibleOptions() as unknown as HTMLElement[];
 
+        // Nothing is highlighted yet, so the first key goes to the nearest end instead of moving on from it.
+        if (this.highlightedIndex < 0 && enabled.length && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
+            event.preventDefault();
+            this.highlightedIndex = event.key === 'ArrowDown' ? 0 : enabled.length - 1;
+            this.syncHighlight();
+            return;
+        }
+
         this.highlightedIndex = handleListboxKeyDown(event, {
             items: enabled,
             currentIndex: this.highlightedIndex,
             loop: this.loopFocus,
+            // The helper calls this when the highlight moves. Choosing an option clicks it instead.
             onSelect: (index) => {
-                const option = this.getEnabledVisibleOptions()[index];
-
-                if (option) {
-                    this.commitValue(option.value, { close: true });
-                }
+                this.highlightedIndex = index;
+                this.syncHighlight();
             },
             onClose: () => {
                 void this.closePanel('escape');
             },
-            focusItem: (index) => {
-                this.highlightedIndex = index;
-                this.syncHighlight();
-            },
+            // Focus stays on the text field.
+            focusItem: () => {},
         });
     }
 

@@ -13,6 +13,7 @@
         "test:date-time-cells": "node scripts/test-date-time-cells.mjs",
         "test:tooltip-pointer": "node scripts/test-tooltip-pointer.mjs",
         "test:table-pointer": "node scripts/test-table-pointer.mjs",
+        "test:autocomplete-keyboard": "node scripts/test-autocomplete-keyboard.mjs",
         "test:select-typing": "node scripts/test-select-typing.mjs",
         "test:calendar-weekdays": "node scripts/test-calendar-weekdays.mjs",
         "test:image-browser": "node scripts/test-image-browser.mjs",

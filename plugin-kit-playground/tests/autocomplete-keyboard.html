@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Keys in an autocomplete</title></head>
+<body>
+    <pk-autocomplete id="autocomplete" aria-label="State">
+        <pk-option value="new-jersey">New Jersey</pk-option>
+        <pk-option value="new-york">New York</pk-option>
+        <pk-option value="ohio">Ohio</pk-option>
+    </pk-autocomplete>
+    <script type="module">
+        import '@verbb/plugin-kit-web/components/autocomplete/pk-autocomplete.js';
+        import '@verbb/plugin-kit-web/components/select/pk-option.js';
+
+        await document.querySelector('#autocomplete').updateComplete;
+        document.body.dataset.ready = 'true';
+    </script>
+</body>
+</html>

@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Fixed
+- Fixed the first arrow key in `pk-autocomplete` choosing the second option and closing the list. Up and Down now move through the options, and Enter chooses one.
+- Fixed Space, Left, Right, Home and End in `pk-autocomplete` choosing an option instead of editing the text.
 - Fixed the `warning` dot in `pk-status` and `pk-status-label` being too pale to see. It's now Craft's dark amber.
 - Fixed `pk-alert` headings and messages being too light to read easily. They now use each variant's darker `--pk-alert-color` instead of `--pk-alert-accent`, which still colours the leading edge and icon.
 - Fixed invalid form controls using a pinkish red that didn't match Craft's error text. Their borders and focus rings now use `--pk-color-error`.
