@@ -222,7 +222,8 @@ export const pkAlertStyles = css`
         .title {
             display: block;
             margin: 0 0 0.125rem;
-            color: var(--pk-alert-title-color, var(--pk-alert-accent));
+            /* The accent suits edges and icons, but is too light for text on the variant's tint. */
+            color: var(--pk-alert-title-color, var(--pk-alert-color));
             font-size: var(--pk-alert-title-size, var(--_pk-alert-title-size));
             font-weight: 700;
             line-height: 1.4;
@@ -231,7 +232,7 @@ export const pkAlertStyles = css`
         .body {
             color: var(
                 --pk-alert-body-color,
-                var(--pk-alert-title-color, var(--pk-alert-accent))
+                var(--pk-alert-title-color, var(--pk-alert-color))
             );
         }
 

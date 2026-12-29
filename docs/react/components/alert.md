@@ -99,11 +99,11 @@ Set `dismissible` only when hiding the alert won't conceal a condition that stil
 
 | Name | Description |
 | --- | --- |
-| `--pk-alert-accent` | Accent, title and icon colour. |
+| `--pk-alert-accent` | Leading edge, icon and dismiss button colour. |
 | `--pk-alert-background` | Alert background. |
 | `--pk-alert-body-color` | Primary content colour. |
 | `--pk-alert-border` | Alert and divider border colour. |
-| `--pk-alert-color` | Alert host colour. |
+| `--pk-alert-color` | Heading and message colour. |
 | `--pk-alert-details-max-height` | Maximum height of diagnostic details. |
 | `--pk-alert-padding` | Alert inner padding. |
 | `--pk-alert-radius` | Alert corner radius. |
