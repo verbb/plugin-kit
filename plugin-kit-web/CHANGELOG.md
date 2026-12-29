@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Fixed
+- Fixed the `warning` dot in `pk-status` and `pk-status-label` being too pale to see. It's now Craft's dark amber.
+
 ## 2.6.3 - 2026-12-27
 
 ### Fixed
