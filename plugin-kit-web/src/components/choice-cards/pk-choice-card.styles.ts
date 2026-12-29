@@ -60,7 +60,7 @@ export const pkChoiceCardStyles = css`
         }
 
         .card--invalid {
-            border-color: var(--pk-color-rose-400);
+            border-color: var(--pk-color-error);
         }
 
         /* A 1px border plus a 1px inset ring draws a 2px ring without changing the card's size. */
@@ -204,7 +204,7 @@ export const pkChoiceCardStyles = css`
         }
 
         .card--invalid .indicator {
-            border-color: var(--pk-color-rose-600);
+            border-color: var(--pk-color-error);
         }
 
         .card--checked .indicator {

@@ -285,14 +285,14 @@ export const pkSelectStyles = [
 
         :host([invalid]) .control,
         :host(:state(user-invalid)) .control {
-            border-color: var(--pk-color-rose-600);
+            border-color: var(--pk-color-error);
         }
 
         :host([invalid]) button.control:focus-visible,
         :host([invalid][data-state='focus-visible']) button.control,
         :host(:state(user-invalid)) button.control:focus-visible,
         :host(:state(user-invalid)[data-state='focus-visible']) button.control {
-            border-color: var(--pk-color-rose-600);
+            border-color: var(--pk-color-error);
             box-shadow: var(--pk-input-invalid-focus-shadow);
         }
 

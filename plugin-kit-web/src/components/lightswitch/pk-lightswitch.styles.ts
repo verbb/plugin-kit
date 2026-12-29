@@ -14,9 +14,9 @@ export const pkLightswitchStyles = css`
             --pk-lightswitch-track-on-border: var(--pk-color-teal-550-border);
             --pk-lightswitch-focus-shadow: 0 0 0 1px #fff, 0 0 0 3px var(--pk-color-sky-600),
                 0 0 6px 1px hsl(from var(--pk-color-sky-600) h s l / 0.8);
-            --pk-lightswitch-invalid-shadow: 0 0 0 1px #fff, 0 0 0 2.5px var(--pk-color-rose-600);
-            --pk-lightswitch-invalid-focus-shadow: 0 0 0 1px #fff, 0 0 0 3px var(--pk-color-rose-600),
-                0 0 6px 1px hsl(from var(--pk-color-rose-600) h s l / 0.8);
+            --pk-lightswitch-invalid-shadow: 0 0 0 1px #fff, 0 0 0 2.5px var(--pk-color-error);
+            --pk-lightswitch-invalid-focus-shadow: 0 0 0 1px #fff, 0 0 0 3px var(--pk-color-error),
+                0 0 6px 1px hsl(from var(--pk-color-error) h s l / 0.8);
         }
 
         :host([disabled]) {

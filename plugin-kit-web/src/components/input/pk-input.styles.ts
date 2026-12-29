@@ -216,10 +216,10 @@ export const pkInputStyles = css`
 
         :host([invalid]) .form-control__input,
         :host(:state(user-invalid)) .form-control__input {
-            border-color: var(--pk-color-rose-600);
+            border-color: var(--pk-color-error);
         }
 
-        /* Invalid + focus: rose ring (same token as select/combobox), not sky over rose border. */
+        /* Invalid + focus: error ring (same token as select/combobox), not sky over an error border. */
         :host([invalid]) .form-control__input:focus-within,
         :host([invalid][data-state='focus-visible']) .form-control__input,
         :host(:state(user-invalid)) .form-control__input:focus-within {
@@ -358,7 +358,7 @@ export const pkInputStyles = css`
         :host([data-editable-table-input][invalid]) .form-control__input,
         :host([data-editable-table-input]:state(user-invalid)) .form-control__input {
             border: none;
-            box-shadow: inset 0 0 0 1px var(--pk-color-rose-600);
+            box-shadow: inset 0 0 0 1px var(--pk-color-error);
         }
 
         :host([fit-cell][invalid]) .form-control__input:focus-within,
@@ -368,7 +368,7 @@ export const pkInputStyles = css`
         :host([data-editable-table-input][invalid][data-state='focus-visible']) .form-control__input,
         :host([data-editable-table-input]:state(user-invalid)) .form-control__input:focus-within {
             border: none;
-            box-shadow: inset 0 0 0 1px var(--pk-color-rose-600);
+            box-shadow: inset 0 0 0 1px var(--pk-color-error);
         }
 
         :host([data-pk-group-orientation='horizontal'][data-pk-group-join]:not([data-pk-group-divider])) .form-control__input {

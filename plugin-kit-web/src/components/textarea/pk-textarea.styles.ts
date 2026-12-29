@@ -50,7 +50,7 @@ export const pkTextareaStyles = css`
 
         :host([invalid]) .textarea,
         :host(:state(user-invalid)) .textarea {
-            border-color: var(--pk-color-rose-600);
+            border-color: var(--pk-color-error);
         }
 
         :host([invalid]) .textarea:focus,
@@ -124,7 +124,7 @@ export const pkTextareaStyles = css`
         :host([data-editable-table-input]:state(user-invalid)) .textarea:focus,
         :host([data-editable-table-input]:state(user-invalid)) .textarea:focus-visible {
             border: none;
-            box-shadow: inset 0 0 0 1px var(--pk-color-rose-600);
+            box-shadow: inset 0 0 0 1px var(--pk-color-error);
         }
     }
 `;

@@ -220,14 +220,14 @@ export const pkEditableTableStyles = css`
         }
 
         td.has-error .cell-pk-control {
-            --pk-input-border-color: var(--pk-color-rose-600, #e11d48);
+            --pk-input-border-color: var(--pk-color-error, #d81f23);
         }
 
         /* Flush/borderless date/time only — select/combobox/color paint their own
          * invalid chrome via ?invalid, so a host ring would double up. */
         td.has-error pk-date-picker.cell-pk-control,
         td.has-error pk-time-picker.cell-pk-control {
-            box-shadow: inset 0 0 0 1px var(--pk-color-rose-600, #e11d48);
+            box-shadow: inset 0 0 0 1px var(--pk-color-error, #d81f23);
         }
 
         .cell-static {

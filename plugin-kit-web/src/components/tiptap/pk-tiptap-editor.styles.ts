@@ -17,7 +17,7 @@ export const pkTiptapEditorStyles = css`
 
         :host([invalid]) .shell,
         :host(:state(user-invalid)) .shell {
-            border-color: var(--pk-color-rose-600);
+            border-color: var(--pk-color-error);
         }
 
         .toolbar {

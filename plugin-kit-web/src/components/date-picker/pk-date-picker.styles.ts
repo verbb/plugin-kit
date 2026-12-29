@@ -85,7 +85,7 @@ export const pkDatePickerStyles = css`
 
         :host([invalid]) .control,
         :host(:state(user-invalid)) .control {
-            border-color: var(--pk-color-rose-600);
+            border-color: var(--pk-color-error);
         }
 
         :host([invalid]) .control:focus-visible,

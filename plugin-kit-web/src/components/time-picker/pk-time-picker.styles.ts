@@ -62,7 +62,7 @@ export const pkTimePickerStyles = css`
 
         :host([invalid]) .control,
         :host(:state(user-invalid)) .control {
-            border-color: var(--pk-color-rose-600) !important;
+            border-color: var(--pk-color-error) !important;
         }
 
         :host([invalid]) .control:focus-visible,

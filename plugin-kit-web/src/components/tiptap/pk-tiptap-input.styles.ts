@@ -21,7 +21,7 @@ export const pkTiptapInputStyles = css`
 
         :host([invalid]) .shell,
         :host(:state(user-invalid)) .shell {
-            border-color: var(--pk-color-rose-600);
+            border-color: var(--pk-color-error);
         }
 
         /* Editable-table cells (v1): flush TipTap shell — chips sit in the row, not a boxed field. */
@@ -57,7 +57,7 @@ export const pkTiptapInputStyles = css`
         :host([data-editable-table-input][invalid]) .shell,
         :host([data-editable-table-input]:state(user-invalid)) .shell {
             border: none;
-            box-shadow: inset 0 0 0 1px var(--pk-color-rose-600);
+            box-shadow: inset 0 0 0 1px var(--pk-color-error);
         }
 
         .editor-mount {

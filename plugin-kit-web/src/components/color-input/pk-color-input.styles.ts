@@ -240,7 +240,7 @@ export const pkColorInputStyles = css`
 
         :host([invalid]) .hex-input:focus,
         :host([invalid]) .hex-input:focus-visible {
-            border-color: var(--pk-color-rose-600);
+            border-color: var(--pk-color-error);
             box-shadow: var(--pk-input-invalid-focus-shadow);
         }
 
@@ -252,7 +252,7 @@ export const pkColorInputStyles = css`
         :host([fit-cell][invalid]) .hex-input,
         :host([fit-cell][invalid]) .hex-input:focus,
         :host([fit-cell][invalid]) .hex-input:focus-visible {
-            box-shadow: inset 0 0 0 1px var(--pk-color-rose-600);
+            box-shadow: inset 0 0 0 1px var(--pk-color-error);
         }
 
         .hex-input:disabled {
@@ -261,7 +261,7 @@ export const pkColorInputStyles = css`
         }
 
         :host([invalid]) .hex-input {
-            border-color: var(--pk-color-rose-600);
+            border-color: var(--pk-color-error);
         }
 
         :host([disabled]) .swatch {

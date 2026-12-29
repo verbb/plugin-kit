@@ -24,15 +24,15 @@ export const pkCodeEditorStyles = css`
 
         :host([invalid]) .shell,
         :host(:state(user-invalid)) .shell {
-            border-color: var(--pk-color-rose-600);
+            border-color: var(--pk-color-error);
         }
 
         :host([invalid]) .shell:focus-within,
         :host(:state(user-invalid)) .shell:focus-within {
-            border-color: var(--pk-color-rose-600);
+            border-color: var(--pk-color-error);
             box-shadow:
-                0 0 0 1px var(--pk-color-rose-600),
-                0 0 4px 0 color-mix(in srgb, var(--pk-color-rose-600) 70%, transparent);
+                0 0 0 1px var(--pk-color-error),
+                0 0 4px 0 color-mix(in srgb, var(--pk-color-error) 70%, transparent);
         }
 
         :host([disabled]),

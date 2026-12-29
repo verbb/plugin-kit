@@ -33,13 +33,13 @@ export const checkboxControlStyles = css`
 
         :host([invalid]) .control,
         .input[aria-invalid='true'] + .control {
-            border-color: var(--pk-color-rose-600);
+            border-color: var(--pk-color-error);
         }
 
         :host([invalid]) .input:focus-visible + .control,
         .input[aria-invalid='true']:focus-visible + .control {
-            border-color: var(--pk-color-rose-600);
-            box-shadow: 0 0 0 1px var(--pk-color-rose-600), 0 0 4px 0 hsl(from var(--pk-color-rose-600) h s l / 0.7);
+            border-color: var(--pk-color-error);
+            box-shadow: 0 0 0 1px var(--pk-color-error), 0 0 4px 0 hsl(from var(--pk-color-error) h s l / 0.7);
         }
 
         .indicator {

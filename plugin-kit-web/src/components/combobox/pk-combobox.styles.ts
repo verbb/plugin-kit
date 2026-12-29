@@ -631,19 +631,19 @@ export const pkComboboxStyles = [
 
         :host([invalid]) .control,
         :host(:state(user-invalid)) .control {
-            border-color: var(--pk-color-rose-600);
+            border-color: var(--pk-color-error);
         }
 
         :host([multiple][invalid]) .control,
         :host([multiple]:state(user-invalid)) .control {
-            border-color: var(--pk-color-rose-600);
+            border-color: var(--pk-color-error);
         }
 
         :host([invalid]) .control:focus-within,
         :host([invalid][data-state='focus-visible']) .control,
         :host(:state(user-invalid)) .control:focus-within,
         :host(:state(user-invalid)[data-state='focus-visible']) .control {
-            border-color: var(--pk-color-rose-600);
+            border-color: var(--pk-color-error);
             box-shadow: var(--pk-input-invalid-focus-shadow);
         }
 

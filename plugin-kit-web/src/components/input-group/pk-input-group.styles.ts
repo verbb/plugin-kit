@@ -130,7 +130,7 @@ export const pkInputGroupStyles = [
             }
 
             :host([data-invalid]) .group {
-                border-color: var(--pk-color-rose-600);
+                border-color: var(--pk-color-error);
             }
 
             :host([data-invalid]:focus-within) .group {

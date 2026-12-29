@@ -450,7 +450,7 @@ export const dataTableStyles = css`
     }
     .filter-error {
         margin: 12px 0 0;
-        color: var(--pk-color-rose-600);
+        color: var(--pk-color-error);
     }
     .filter-builder slot[name='filters']::slotted(*) {
         margin-block-start: 16px;

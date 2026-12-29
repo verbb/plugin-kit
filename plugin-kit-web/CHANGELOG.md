@@ -5,6 +5,7 @@
 ### Fixed
 - Fixed the `warning` dot in `pk-status` and `pk-status-label` being too pale to see. It's now Craft's dark amber.
 - Fixed `pk-alert` headings and messages being too light to read easily. They now use each variant's darker `--pk-alert-color` instead of `--pk-alert-accent`, which still colours the leading edge and icon.
+- Fixed invalid form controls using a pinkish red that didn't match Craft's error text. Their borders and focus rings now use `--pk-color-error`.
 
 ## 2.6.3 - 2026-12-27
 

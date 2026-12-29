@@ -174,7 +174,7 @@ export const pkImageBrowserStyles = [
 
         :host([invalid]) .control,
         :host(:state(user-invalid)) .control {
-            border-color: var(--pk-color-rose-500, #f43f5e);
+            border-color: var(--pk-color-error, #d81f23);
         }
 
         .control.is-disabled {
