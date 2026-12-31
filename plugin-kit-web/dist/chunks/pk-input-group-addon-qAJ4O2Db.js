@@ -9,7 +9,6 @@ var pkInputGroupAddonStyles = css`
             align-items: center;
             justify-content: center;
             gap: 0.5rem;
-            padding-inline: 0.5rem;
             font-size: var(--pk-font-size-sm);
             color: var(--pk-color-gray-500);
             cursor: text;
@@ -17,6 +16,7 @@ var pkInputGroupAddonStyles = css`
             flex-shrink: 0;
         }
 
+        /* Pad only the outer edge. The control's own inline padding makes the gap between them. */
         :host([align='inline-start']) {
             padding-inline-start: 0.5rem;
         }
@@ -98,4 +98,4 @@ PkInputGroupAddon = __decorate([customElement("pk-input-group-addon")], PkInputG
 //#endregion
 export { PkInputGroupAddon as t };
 
-//# sourceMappingURL=pk-input-group-addon-Bx_s5vEa.js.map
+//# sourceMappingURL=pk-input-group-addon-qAJ4O2Db.js.map

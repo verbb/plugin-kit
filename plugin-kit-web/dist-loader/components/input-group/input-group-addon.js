@@ -8,7 +8,6 @@ var pkInputGroupAddonStyles = i`
             align-items: center;
             justify-content: center;
             gap: 0.5rem;
-            padding-inline: 0.5rem;
             font-size: var(--pk-font-size-sm);
             color: var(--pk-color-gray-500);
             cursor: text;
@@ -16,6 +15,7 @@ var pkInputGroupAddonStyles = i`
             flex-shrink: 0;
         }
 
+        /* Pad only the outer edge. The control's own inline padding makes the gap between them. */
         :host([align='inline-start']) {
             padding-inline-start: 0.5rem;
         }
