@@ -138,17 +138,17 @@ export const pkImageBrowserStyles = [
         }
 
         /* Label, clear and expand spacing follows the trigger size without changing
-         * the gallery's separate tile and search controls. */
+         * the gallery's separate tile and search controls. The buttons hold all of it as
+         * padding, because a gap or padding here would be a strip that ignores clicks. */
         .control {
             display: inline-flex;
             align-items: stretch;
-            gap: var(--pk-image-browser-control-gap);
             min-width: 12.5rem;
             max-width: 100%;
             height: var(--pk-image-browser-trigger-min-height);
             min-height: var(--pk-image-browser-trigger-min-height);
             margin: 0;
-            padding: 0 0 0 var(--pk-image-browser-padding-inline);
+            padding: 0;
             border: 1px solid transparent;
             border-radius: var(--pk-image-browser-radius);
             background: var(--pk-image-browser-fill);
@@ -188,7 +188,8 @@ export const pkImageBrowserStyles = [
             flex: 1 1 auto;
             min-width: 0;
             margin: 0;
-            padding: var(--pk-image-browser-padding-block) 0;
+            padding-block: var(--pk-image-browser-padding-block);
+            padding-inline: var(--pk-image-browser-padding-inline) var(--pk-image-browser-control-gap);
             border: 0;
             border-radius: 0;
             background: transparent;
@@ -273,6 +274,12 @@ export const pkImageBrowserStyles = [
             /* Match Select's trailing glyph inset; reserve action padding only before it. */
             width: calc(var(--pk-image-browser-caret-size) + var(--pk-image-browser-action-padding) + var(--pk-image-browser-padding-inline-end));
             padding-inline: var(--pk-image-browser-action-padding) var(--pk-image-browser-padding-inline-end);
+        }
+
+        /* The space between the two opens the panel, so a near miss doesn't clear the value. */
+        .clear-button + .expand-button {
+            width: calc(var(--pk-image-browser-control-gap) + var(--pk-image-browser-caret-size) + var(--pk-image-browser-action-padding) + var(--pk-image-browser-padding-inline-end));
+            padding-inline-start: calc(var(--pk-image-browser-control-gap) + var(--pk-image-browser-action-padding));
         }
 
         .clear-button:hover:not(:disabled),
