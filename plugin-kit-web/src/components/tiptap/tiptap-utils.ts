@@ -1,3 +1,4 @@
+import { getCraftHost } from '@verbb/plugin-kit-core/host';
 import type {
     ElementSelectorHost,
     LinkOptionsInput,
@@ -16,7 +17,7 @@ declare global {
 export function createCraftElementSelectorHost(): ElementSelectorHost {
     return {
         openElementSelector: (elementType, options) => {
-            const craft = window.Craft;
+            const craft = getCraftHost();
 
             if (!craft?.createElementSelectorModal) {
                 throw new Error('Craft element selector is not available in this environment.');

@@ -1,3 +1,5 @@
+import { getCraftHost } from '@verbb/plugin-kit-core/host';
+
 import { formatPhpTime } from './host-date.js';
 
 export type TimeOption = {
@@ -29,9 +31,7 @@ export function createTimeOption(value: unknown): TimeOption | null {
         return null;
     }
 
-    const craft = (globalThis as typeof globalThis & {
-        Craft?: { timepickerOptions?: TimepickerFormatOptions };
-    }).Craft?.timepickerOptions;
+    const craft = getCraftHost()?.timepickerOptions;
 
     return {
         value,

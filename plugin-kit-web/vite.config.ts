@@ -11,6 +11,8 @@ const resolveBundlerEntries = () => {
         'register-components': path.resolve(__dirname, 'src/register-components.ts'),
         register: path.resolve(__dirname, 'src/register.ts'),
         'connect/register-cp-connect': path.resolve(__dirname, 'src/connect/register-cp-connect.ts'),
+        'craft6/index': path.resolve(__dirname, 'src/craft6/index.ts'),
+        'craft6/editor-control': path.resolve(__dirname, 'src/craft6/editor-control.ts'),
         'icons/index': path.resolve(__dirname, 'src/icons/index.ts'),
     };
 

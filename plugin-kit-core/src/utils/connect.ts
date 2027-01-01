@@ -1,3 +1,4 @@
+import { getCraftHost } from '../host/craftHost.js';
 import { getErrorMessage, type ErrorContent, type ErrorMessageOptions } from './forms.js';
 
 export type ConnectStatus = 'connected' | 'disconnected' | 'connecting' | 'error';
@@ -34,13 +35,6 @@ export type BuildConnectPayloadOptions = {
  */
 type CraftCpWindow = Window & {
     Craft?: {
-        csrfTokenName?: string;
-        escapeHtml?: (value: string) => string;
-        sendActionRequest?: <T = unknown>(
-            method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE',
-            action: string,
-            config?: { data?: Record<string, unknown> },
-        ) => Promise<T>;
         submitForm?: (
             $form: unknown,
             options: {
@@ -88,7 +82,7 @@ const resolveCpForm = ({
 
 /** Escape text for CP dialog markup; prefers `Craft.escapeHtml` when available. */
 export const escapeCpHtml = (value: string): string => {
-    const craft = craftWindow().Craft;
+    const craft = getCraftHost();
 
     if (craft?.escapeHtml) {
         return craft.escapeHtml(value);
@@ -106,7 +100,7 @@ export const sendCpConnectRequest = (
     action: string,
     data: Record<string, unknown>,
 ): Promise<{ data?: { success?: boolean; message?: string } }> => {
-    const craft = craftWindow().Craft;
+    const craft = getCraftHost();
 
     if (!craft?.sendActionRequest) {
         return Promise.reject(new Error('Craft.sendActionRequest is unavailable.'));
@@ -161,7 +155,7 @@ export const buildConnectPayload = (
     // Resolve id from form fields first, then pk-connect fallback attribute.
     payload[idParam] = values[idParam] ?? values.sourceId ?? values.id ?? options.sourceId;
 
-    const csrfTokenName = typeof window !== 'undefined' ? craftWindow().Craft?.csrfTokenName : undefined;
+    const csrfTokenName = getCraftHost()?.csrfTokenName;
 
     if (csrfTokenName && values[csrfTokenName]) {
         payload[csrfTokenName] = values[csrfTokenName];

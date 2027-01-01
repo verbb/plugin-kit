@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+- Added `@verbb/plugin-kit-web/craft6`, which connects Plugin Kit to Craft 6's control panel modules with `installCraftHost()`, and opens dialogs from a script with `showDialog()`.
+- Added `defineEditorControl()` in `@verbb/plugin-kit-web/craft6/editor-control`, which turns an editor that isn't made with Vue into a Craft 6 field control.
+
 ### Fixed
 - Fixed row dragging in `pk-editable-table`, and editing in `pk-code-editor`, `pk-tiptap-input`, `pk-tiptap-content`, `pk-input-group` and `pk-tooltip`, not working after the element was moved in the page.
 - Fixed Escape closing a `pk-dialog` along with a browser modal opened above it, such as Craft 6's element picker, and the modal not scrolling.

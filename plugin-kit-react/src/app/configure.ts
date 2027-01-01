@@ -1,4 +1,4 @@
-import { setHostBridge, type PluginKitHostBridge } from '@verbb/plugin-kit-core';
+import { getCraftHost, setHostBridge, type PluginKitHostBridge } from '@verbb/plugin-kit-core';
 import {
     configurePluginKitWeb,
     setPortalClassName,
@@ -15,7 +15,7 @@ export type PluginKitReactConfig = PluginKitWebConfig & {
     translationCategory?: string;
     /**
      * Custom translate implementation.
-     * When omitted and `window.Craft.t` exists, Craft’s translator is used automatically.
+     * When omitted, Craft’s own translator is used when the page has one.
      */
     translate?: TranslateFunction;
     /**
@@ -25,12 +25,8 @@ export type PluginKitReactConfig = PluginKitWebConfig & {
     hostBridge?: Partial<PluginKitHostBridge>;
 };
 
-type CraftTranslateHost = {
-    t?: TranslateFunction;
-};
-
 const resolveCraftTranslate = (): TranslateFunction | undefined => {
-    const craft = (globalThis as typeof globalThis & { Craft?: CraftTranslateHost }).Craft;
+    const craft = getCraftHost();
 
     if (typeof craft?.t === 'function') {
         return (category, message, params) => craft.t!(category, message, params);

@@ -51,6 +51,15 @@ const STATIC_EXPORTS = {
         style: './dist/styles/connect/pk-connect.css',
         default: './dist/styles/connect/pk-connect.css',
     },
+    // These import modules that only Craft 6's control panel supplies, so nothing else here uses them.
+    './craft6': {
+        types: './dist/craft6/index.d.ts',
+        import: './dist/craft6/index.js',
+    },
+    './craft6/editor-control': {
+        types: './dist/craft6/editor-control.d.ts',
+        import: './dist/craft6/editor-control.js',
+    },
     './connect/register-cp-connect': {
         types: './dist/connect/register-cp-connect.d.ts',
         import: './dist/connect/register-cp-connect.js',

@@ -1,18 +1,11 @@
+import { getCraftHost, type CraftHost } from '@verbb/plugin-kit-core/host';
+
 import { hostDateLabels, type HostDateLabels } from './host-date-labels.js';
 import { translatePluginKit } from './translate.js';
 
-type CraftDateApi = {
-    formatDate?: (date: Date) => string;
-    locale?: string;
-};
-
-function getCraft(): CraftDateApi | undefined {
-    return (globalThis as typeof globalThis & { Craft?: CraftDateApi }).Craft;
-}
-
 /** Locale chain aligned with React `hostGetLocale` / Craft CP. */
 export function resolveHostLocale(): string {
-    return getCraft()?.locale || document.documentElement.lang || 'en-US';
+    return getCraftHost()?.locale || document.documentElement.lang || 'en-US';
 }
 
 /**
@@ -20,7 +13,7 @@ export function resolveHostLocale(): string {
  * Falls back to numeric `Intl` when Craft is unavailable (e.g. playground).
  */
 export function formatHostDate(date: Date, locale?: string): string {
-    const craftFormat = getCraft()?.formatDate;
+    const craftFormat = getCraftHost()?.formatDate;
 
     if (typeof craftFormat === 'function') {
         try {
@@ -58,20 +51,9 @@ export type HostDateText = {
     datetime: string;
 };
 
-type CraftDateHost = CraftDateApi & {
-    timezone?: string;
-    language?: string;
-    datepickerOptions?: { dayNames?: string[] };
-    timepickerOptions?: { timeFormat?: string; lang?: { AM?: string; PM?: string; am?: string; pm?: string } };
-};
-
 type ZonedParts = { year: number; month: number; day: number; hour: number; minute: number; second: number; weekday: number };
 
 const DAY = 86_400_000;
-
-function getCraftDateHost(): CraftDateHost | undefined {
-    return (globalThis as typeof globalThis & { Craft?: CraftDateHost }).Craft;
-}
 
 /** Reads a moment's wall-clock fields in a time zone, which `Date` can only do for the browser's own zone. */
 function zonedParts(date: Date, timeZone: string | undefined): ZonedParts {
@@ -121,7 +103,7 @@ export function toHostDate(value: unknown): Date | null {
 }
 
 /** Formats a time with Craft's PHP time format, such as `g:i A` or `H:i`. */
-function formatHostTime(parts: ZonedParts, craft: CraftDateHost | undefined, locale: string): string {
+function formatHostTime(parts: ZonedParts, craft: CraftHost | undefined, locale: string): string {
     const format = craft?.timepickerOptions?.timeFormat;
     if (!format) {
         return new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }).format(
@@ -160,7 +142,7 @@ export function formatPhpTime(
 }
 
 /** Formats a short date with Craft's own date format, from the zone's calendar day. */
-function formatHostShortDate(parts: ZonedParts, craft: CraftDateHost | undefined, locale: string): string {
+function formatHostShortDate(parts: ZonedParts, craft: CraftHost | undefined, locale: string): string {
     // Noon avoids a browser daylight saving change moving the date Craft.formatDate() reads.
     const local = new Date(parts.year, parts.month - 1, parts.day, 12);
     if (typeof craft?.formatDate === 'function') {
@@ -195,7 +177,7 @@ export function formatHostDateTime(value: unknown, style: HostDateStyle = 'list'
     const date = toHostDate(value);
     if (!date) return null;
 
-    const craft = getCraftDateHost();
+    const craft = getCraftHost();
     const timeZone = craft?.timezone || undefined;
     const locale = craft?.language || resolveHostLocale();
     const parts = zonedParts(date, timeZone);

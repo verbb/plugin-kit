@@ -1,3 +1,5 @@
+import { getCraftHost } from '@verbb/plugin-kit-core/host';
+
 export type TranslateParams = Record<string, string>;
 
 let translationCategory = 'plugin-handle';
@@ -16,13 +18,5 @@ export const translate = (message: string, params?: TranslateParams): string => 
         return translateFn(translationCategory, message, params);
     }
 
-    if (typeof window !== 'undefined') {
-        const craft = (window as { Craft?: { t?: (category: string, message: string, params?: TranslateParams) => string } }).Craft;
-
-        if (craft?.t) {
-            return craft.t(translationCategory, message, params);
-        }
-    }
-
-    return message;
+    return getCraftHost()?.t?.(translationCategory, message, params) ?? message;
 };

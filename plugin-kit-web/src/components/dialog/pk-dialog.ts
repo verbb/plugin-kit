@@ -3,6 +3,7 @@ import { classMap } from 'lit/directives/class-map.js';
 import { customElement, property, query, state } from '../../decorators.js';
 import type { PropertyValues } from 'lit';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
+import { getCraftHost } from '@verbb/plugin-kit-core/host';
 
 import {
     getDismissiblesAbove,
@@ -150,6 +151,9 @@ export class PkDialog extends PkElement {
     private yieldedFocus: FocusMemory | null = null;
 
     private hostModalObserver: CraftHostModalObserver | null = null;
+
+    /** Takes this dialog off Craft's keyboard layers. Without a layer, Craft gives Escape to whatever is behind the dialog. */
+    private removeCraftLayer: (() => void) | undefined;
 
     /** Inline box captured before yield — cleared on restore. */
     private yieldBox: { top: number; left: number; width: number; height: number } | null = null;
@@ -598,6 +602,7 @@ export class PkDialog extends PkElement {
         window.addEventListener('keydown', this.handleWindowKeyDown, true);
         window.addEventListener('pointerdown', this.handleWindowPointerDown, true);
         registerDismissible(this);
+        this.removeCraftLayer ??= getCraftHost()?.addDialogLayer?.(this);
         this.hostModalObserver?.disconnect();
         this.hostModalObserver = observeCraftHostModal(this.onHostModalPresenceChange, { ignoreExisting: true });
     }
@@ -609,6 +614,8 @@ export class PkDialog extends PkElement {
         this.pressBelowOverlay = null;
         this.escapeAbove = null;
         unregisterDismissible(this);
+        this.removeCraftLayer?.();
+        this.removeCraftLayer = undefined;
         this.hostModalObserver?.disconnect();
         this.hostModalObserver = null;
         this.yieldingToHostModal = false;

@@ -1,3 +1,5 @@
+import { getCraftHost } from '../host/craftHost';
+
 /**
  * Convert a string to a handle format
  * @param {string} sourceValue - The source string to convert
@@ -17,7 +19,7 @@ export const generateHandle = function(sourceValue: string, handleCasing: string
     handle = handle.toLowerCase();
 
     // Convert extended ASCII characters to basic ASCII
-    handle = (window as any).Craft.asciiString(handle);
+    handle = getCraftHost()!.asciiString!(handle);
 
     if (!allowNonAlphaStart) {
         // Handle must start with a letter
@@ -25,7 +27,7 @@ export const generateHandle = function(sourceValue: string, handleCasing: string
     }
 
     // Get the "words"
-    const words = (window as any).Craft.filterArray(handle.split(/[^a-z0-9]+/));
+    const words = handle.split(/[^a-z0-9]+/).filter(Boolean);
     handle = '';
 
     if (handleCasing === 'snake') {

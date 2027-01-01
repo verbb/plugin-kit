@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Plugin Kit in Craft 6's control panel</title>
+</head>
+<body>
+    <button id="opener">Open</button>
+    <script>
+        // Craft 6 still has this object for its settings, with none of Craft 5's functions.
+        window.Craft = { language: 'en' };
+    </script>
+    <script type="module">
+        import { installCraftHost, showDialog } from '@verbb/plugin-kit-web/craft6';
+        import { generateHandle, hostFormatDate, hostRequest } from '@verbb/plugin-kit-core';
+        import { formatHostDateTime } from '@verbb/plugin-kit-web';
+        import { translatePluginKit } from '@verbb/plugin-kit-web/src/utils/translate.ts';
+        // Another plugin's copy, which never installed the host itself.
+        import { translatePluginKit as otherTranslate } from '@verbb/plugin-kit-web/src/utils/translate.ts?second-copy';
+        import { formatPickerDate } from '@verbb/plugin-kit-web/src/craft6/date-format.ts';
+
+        window.before = translatePluginKit('Clear search');
+        installCraftHost();
+        Object.assign(window, { formatHostDateTime, formatPickerDate, generateHandle, hostFormatDate, hostRequest, installCraftHost, otherTranslate, translatePluginKit });
+
+        window.open = () => {
+            const dialog = document.createElement('pk-dialog');
+            dialog.label = 'Columns';
+            dialog.open = true;
+            window.closeDialog = showDialog(dialog);
+            return dialog;
+        };
+        document.querySelector('#opener').addEventListener('click', () => window.open());
+        document.body.dataset.ready = 'true';
+    </script>
+</body>
+</html>

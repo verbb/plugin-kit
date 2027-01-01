@@ -1,12 +1,10 @@
+import { getCraftHost } from '@verbb/plugin-kit-core/host';
+
 /**
  * Craft translation category for Plugin Kit's own interface strings. Every plugin on a page shares it, so a site
  * translates a built-in string such as “Clear search” once rather than once per plugin.
  */
 export const pluginKitTranslationCategory = 'plugin-kit';
-
-type CraftTranslator = {
-    t?: (category: string, message: string) => unknown;
-};
 
 /**
  * Translate one of Plugin Kit's built-in strings through Craft's `plugin-kit` category.
@@ -17,7 +15,7 @@ type CraftTranslator = {
  * registered after Plugin Kit loads still apply.
  */
 export function translatePluginKit(message: string): string {
-    const craft = (globalThis as typeof globalThis & { Craft?: CraftTranslator }).Craft;
+    const craft = getCraftHost();
 
     if (typeof craft?.t !== 'function') {
         return message;

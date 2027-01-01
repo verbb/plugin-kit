@@ -43,7 +43,8 @@
         "test:avatar": "node scripts/test-avatar.mjs",
         "test:charts": "node scripts/test-charts.mjs",
         "test:fouce": "node scripts/test-fouce.mjs",
-        "test:element-moves": "node scripts/test-element-moves.mjs"
+        "test:element-moves": "node scripts/test-element-moves.mjs",
+        "test:craft6-host": "node scripts/test-craft6-host.mjs"
     },
     "dependencies": {
         "@verbb/plugin-kit-react": "*",

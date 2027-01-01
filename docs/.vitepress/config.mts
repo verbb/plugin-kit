@@ -515,6 +515,7 @@ export default defineConfig({
                 {
                     text: 'Guides',
                     items: [
+                        { text: 'Craft 6', link: '/web/guides/craft-6' },
                         { text: 'Extending TipTap', link: '/web/guides/tiptap-extensibility' },
                     ],
                 },
