@@ -1,6 +1,6 @@
 {
     "name": "@verbb/plugin-kit-web",
-    "version": "2.6.4",
+    "version": "2.7.0",
     "repository": {
         "url": "git+https://github.com/verbb/plugin-kit.git"
     },
@@ -1391,8 +1391,8 @@
     },
     "peerDependencies": {
         "@floating-ui/dom": "^1.7.3",
-        "@verbb/plugin-kit-core": "^2.6.4",
-        "@verbb/plugin-kit-icons": "^2.6.4",
+        "@verbb/plugin-kit-core": "^2.7.0",
+        "@verbb/plugin-kit-icons": "^2.7.0",
         "lit": "^3.3.0",
         "vue": "^3.5.0"
     },
@@ -1405,10 +1405,10 @@
     "dependencies": {
         "@floating-ui/dom": "^1.7.3",
         "@tiptap/core": "3.35.3",
-        "@verbb/plugin-kit-codemirror-core": "2.6.4",
-        "@verbb/plugin-kit-core": "^2.6.4",
-        "@verbb/plugin-kit-icons": "^2.6.4",
-        "@verbb/plugin-kit-tiptap-core": "^2.6.4",
+        "@verbb/plugin-kit-codemirror-core": "2.7.0",
+        "@verbb/plugin-kit-core": "^2.7.0",
+        "@verbb/plugin-kit-icons": "^2.7.0",
+        "@verbb/plugin-kit-tiptap-core": "^2.7.0",
         "chart.js": "^4.6.1",
         "composed-offset-position": "^0.0.6",
         "lit": "^3.3.0"

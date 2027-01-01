@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.7.0 - 2027-01-01
+
 ### Added
 - Added `@verbb/plugin-kit-web/craft6`, which connects Plugin Kit to Craft 6's control panel modules with `installCraftHost()`, and opens dialogs from a script with `showDialog()`.
 - Added `defineEditorControl()` in `@verbb/plugin-kit-web/craft6/editor-control`, which turns an editor that isn't made with Vue into a Craft 6 field control.

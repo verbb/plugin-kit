@@ -1,6 +1,6 @@
 {
     "name": "@verbb/plugin-kit-forms",
-    "version": "2.6.4",
+    "version": "2.7.0",
     "repository": {
         "url": "git+https://github.com/verbb/plugin-kit.git"
     },
@@ -32,7 +32,7 @@
     },
     "license": "MIT",
     "dependencies": {
-        "@verbb/plugin-kit-core": "2.6.4",
+        "@verbb/plugin-kit-core": "2.7.0",
         "jexl": "^2.3.0",
         "lodash-es": "^4.18.1"
     },

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.7.0 - 2027-01-01
+
 ### Changed
 - Plugin Kit now uses Craft's functions from `setCraftHost()` when a page has set them, and `window.Craft` otherwise.
 

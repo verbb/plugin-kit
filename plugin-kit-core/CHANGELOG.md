@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.7.0 - 2027-01-01
+
 ### Added
 - Added `setCraftHost()` and `getCraftHost()`, which share one connection to Craft's control panel between every copy of Plugin Kit on a page.
 
