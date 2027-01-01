@@ -2,7 +2,7 @@ import { t as PkButton } from "../chunks/pk-button-D_M3YLnt.js";
 import { t as PkStatus } from "../chunks/pk-status-BFquVYqh.js";
 import { PkIcon } from "../components/icon/pk-icon.js";
 import { t as PkStatePanel } from "../chunks/pk-state-panel-cNYYtD_p.js";
-import { t as PkDialog } from "../chunks/pk-dialog-C2He2JSl.js";
+import { t as PkDialog } from "../chunks/pk-dialog--tmN1Xh3.js";
 import { PkConnect } from "../components/connect/pk-connect.js";
 import { PkConnectOauth } from "../components/connect/pk-connect-oauth.js";
 import { registerIcons, xmark } from "@verbb/plugin-kit-icons";

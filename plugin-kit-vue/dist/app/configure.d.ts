@@ -7,7 +7,7 @@ export type PluginKitVueConfig = PluginKitWebConfig & {
     translationCategory?: string;
     /**
      * Custom translate implementation.
-     * When omitted and `window.Craft.t` exists, Craft’s translator is used automatically.
+     * When omitted, Craft’s own translator is used when the page has one.
      */
     translate?: TranslateFunction;
     /**

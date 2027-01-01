@@ -2,7 +2,7 @@ import { _ as i, c as r, g as b, l as n, s as e, u as customElement } from "../.
 import { c as __decorate, i as PkFormAssociatedElement, n as formControlStyles } from "../../chunks/pk-base-BcA0-_NA.js";
 import { t as MirrorValidator } from "../../chunks/mirror-validator-BkZlEv1Z.js";
 import { A as Editor } from "../../chunks/tiptap-8eb-VekZ.js";
-import { a as refreshVariableTagPresentation, c as createTiptapInputExtensions, i as createVariableTagDomNodeView, n as tiptapInputProseMirrorStyles } from "../../chunks/tiptap.styles-Bcw5t6hh.js";
+import { a as refreshVariableTagPresentation, c as createTiptapInputExtensions, i as createVariableTagDomNodeView, n as tiptapInputProseMirrorStyles } from "../../chunks/tiptap.styles-Bc72ruRZ.js";
 //#region ../plugin-kit-tiptap-core/dist/serialization/input.js
 var TRANSFORMER_ID_PREFIX = "transform=";
 function parseTokenMetadata(tokenValue) {
@@ -411,6 +411,10 @@ var PkTiptapInput = class PkTiptapInput extends PkFormAssociatedElement {
 			this.value = state;
 			this.syncEditorContent(true);
 		}
+	}
+	connectedCallback() {
+		super.connectedCallback();
+		if (this.hasUpdated) this.mountEditor();
 	}
 	disconnectedCallback() {
 		this.editor?.destroy();

@@ -29754,6 +29754,15 @@
             },
             {
               "kind": "field",
+              "name": "removeCraftLayer",
+              "type": {
+                "text": "(() => void) | undefined"
+              },
+              "privacy": "private",
+              "description": "Takes this dialog off Craft's keyboard layers. Without a layer, Craft gives Escape to whatever is behind the dialog."
+            },
+            {
+              "kind": "field",
               "name": "yieldBox",
               "type": {
                 "text": "{ top: number; left: number; width: number; height: number } | null"
@@ -29786,6 +29795,21 @@
             {
               "kind": "field",
               "name": "handleWindowPointerDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "escapeAbove",
+              "type": {
+                "text": "Event | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "The latest Escape that belongs to a modal above this dialog, such as Craft 6's element picker."
+            },
+            {
+              "kind": "field",
+              "name": "handleWindowKeyDown",
               "privacy": "private"
             },
             {

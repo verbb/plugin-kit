@@ -1,3 +1,4 @@
+import { getCraftHost } from "../host/craftHost.js";
 //#region src/utils/string.ts
 /**
 * Convert a string to a handle format
@@ -10,9 +11,9 @@ var generateHandle = function(sourceValue, handleCasing = "camelCase", allowNonA
 	let handle = sourceValue.replace("/<(.*?)>/g", "");
 	handle = handle.replace(/['"'""\[\]\(\)\{\}:]/g, "");
 	handle = handle.toLowerCase();
-	handle = window.Craft.asciiString(handle);
+	handle = getCraftHost().asciiString(handle);
 	if (!allowNonAlphaStart) handle = handle.replace(/^[^a-z]+/, "");
-	const words = window.Craft.filterArray(handle.split(/[^a-z0-9]+/));
+	const words = handle.split(/[^a-z0-9]+/).filter(Boolean);
 	handle = "";
 	if (handleCasing === "snake") return words.join("_");
 	if (handleCasing === "kebab") return words.join("-");

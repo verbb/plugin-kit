@@ -1,3 +1,4 @@
+import { getCraftHost } from "../host/craftHost.js";
 import { getErrorMessage } from "./forms.js";
 //#region src/utils/connect.ts
 var craftWindow = () => window;
@@ -13,13 +14,13 @@ var resolveCpForm = ({ formSelector = DEFAULT_FORM_SELECTOR, host } = {}) => {
 };
 /** Escape text for CP dialog markup; prefers `Craft.escapeHtml` when available. */
 var escapeCpHtml = (value) => {
-	const craft = craftWindow().Craft;
+	const craft = getCraftHost();
 	if (craft?.escapeHtml) return craft.escapeHtml(value);
 	return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 };
 /** POST a credentials connect/check controller action from the CP. */
 var sendCpConnectRequest = (action, data) => {
-	const craft = craftWindow().Craft;
+	const craft = getCraftHost();
 	if (!craft?.sendActionRequest) return Promise.reject(/* @__PURE__ */ new Error("Craft.sendActionRequest is unavailable."));
 	return craft.sendActionRequest("POST", action, { data });
 };
@@ -49,7 +50,7 @@ var buildConnectPayload = (values, options = {}) => {
 	const idParam = options.idParam ?? "sourceId";
 	const payload = { type };
 	payload[idParam] = values[idParam] ?? values.sourceId ?? values.id ?? options.sourceId;
-	const csrfTokenName = typeof window !== "undefined" ? craftWindow().Craft?.csrfTokenName : void 0;
+	const csrfTokenName = getCraftHost()?.csrfTokenName;
 	if (csrfTokenName && values[csrfTokenName]) payload[csrfTokenName] = values[csrfTokenName];
 	if (includeTypeNamespace && type) {
 		const prefix = `types[${type}]`;

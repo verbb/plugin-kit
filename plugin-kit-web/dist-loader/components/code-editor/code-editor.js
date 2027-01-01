@@ -275,6 +275,10 @@ var PkCodeEditor = class PkCodeEditor extends PkFormAssociatedElement {
 			this.syncEditorContent();
 		}
 	}
+	connectedCallback() {
+		super.connectedCallback();
+		if (this.hasUpdated) this.mountEditor();
+	}
 	disconnectedCallback() {
 		this.host.destroy();
 		super.disconnectedCallback();

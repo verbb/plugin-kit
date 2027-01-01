@@ -1,5 +1,5 @@
-import { n as translatePluginKit, t as pluginKitTranslationCategory } from "./chunks/translate-DrB3jtbL.js";
-import { a as getScrollLockDepth, i as forceClearScrollLock, u as getDismissibleStackSnapshot } from "./chunks/pk-a11y-CreNMUmx.js";
+import { n as translatePluginKit, t as pluginKitTranslationCategory } from "./chunks/translate-DztkFKA0.js";
+import { a as getScrollLockDepth, d as getDismissibleStackSnapshot, i as forceClearScrollLock } from "./chunks/pk-a11y-HKDreArT.js";
 //#region src/component-registry.ts
 /**
 * Canonical tag → loader module path mapping for the autoloader.

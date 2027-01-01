@@ -1,4 +1,4 @@
-import { n as uniqueId } from "../../chunks/pk-a11y-CreNMUmx.js";
+import { n as uniqueId } from "../../chunks/pk-a11y-HKDreArT.js";
 import { _ as i, c as r, g as b, l as n, m as A, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
 import { c as __decorate, l as PkElement } from "../../chunks/pk-base-BcA0-_NA.js";
 //#region src/components/tabs/pk-tabs.styles.ts

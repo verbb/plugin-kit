@@ -1,4 +1,4 @@
-import { n as translatePluginKit } from "../../chunks/translate-DrB3jtbL.js";
+import { n as translatePluginKit } from "../../chunks/translate-DztkFKA0.js";
 import { g as b, l as n, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
 import { c as __decorate, l as PkElement } from "../../chunks/pk-base-BcA0-_NA.js";
 //#region src/components/element-select/craft.ts

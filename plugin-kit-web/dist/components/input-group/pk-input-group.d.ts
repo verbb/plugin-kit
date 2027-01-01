@@ -15,6 +15,7 @@ export declare class PkInputGroup extends PkElement {
     private hostAriaMirror?;
     /** Watch slotted control `invalid` / `disabled` / `aria-invalid` for host state attributes. */
     private controlStateObserver?;
+    connectedCallback(): void;
     disconnectedCallback(): void;
     firstUpdated(): void;
     private connectAriaMirror;

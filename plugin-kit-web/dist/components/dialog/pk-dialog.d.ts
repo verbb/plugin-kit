@@ -48,6 +48,8 @@ export declare class PkDialog extends PkElement {
     /** The control that had focus in this dialog when it yielded. */
     private yieldedFocus;
     private hostModalObserver;
+    /** Takes this dialog off Craft's keyboard layers. Without a layer, Craft gives Escape to whatever is behind the dialog. */
+    private removeCraftLayer;
     /** Inline box captured before yield — cleared on restore. */
     private yieldBox;
     /** Light-DOM `slot="header"` only — ignore built-in header fallback inside the shadow slot. */
@@ -55,6 +57,9 @@ export declare class PkDialog extends PkElement {
     /** The latest press that began while another overlay was open above this dialog. */
     private pressBelowOverlay;
     private handleWindowPointerDown;
+    /** The latest Escape that belongs to a modal above this dialog, such as Craft 6's element picker. */
+    private escapeAbove;
+    private handleWindowKeyDown;
     /**
      * Whether a key was pressed in an open menu inside this dialog. The menu closes itself. It can come from another
      * plugin's older copy of Plugin Kit, which keeps a stack of its own, so `isTopDismissible()` doesn't know about it.

@@ -1,9 +1,9 @@
-import { setHostBridge } from "@verbb/plugin-kit-core";
+import { getCraftHost, setHostBridge } from "@verbb/plugin-kit-core";
 import { configurePluginKitWeb, setPortalClassName, setPortalContainer } from "@verbb/plugin-kit-web/plugin-kit";
 import { setTranslateFunction, setTranslationCategory } from "@verbb/plugin-kit-forms/translate";
 //#region src/app/configure.ts
 var resolveCraftTranslate = () => {
-	const craft = globalThis.Craft;
+	const craft = getCraftHost();
 	if (typeof craft?.t === "function") return (category, message, params) => craft.t(category, message, params);
 };
 /**

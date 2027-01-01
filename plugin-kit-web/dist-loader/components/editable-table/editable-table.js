@@ -7,16 +7,16 @@ import "../../chunks/pk-button-CRtPpP2y.js";
 import { t as RequiredValidator } from "../../chunks/required-validator-I58oJGZ3.js";
 import "../../chunks/pk-checkbox-Cymzb5nA.js";
 import "../../chunks/pk-color-input-B5SIcFpy.js";
-import "../../chunks/pk-input-gtVM-s7-.js";
-import "../../chunks/pk-textarea-D2I9ufny.js";
+import "../../chunks/pk-input-BjciFEEZ.js";
+import "../../chunks/pk-textarea-DWfdAUvM.js";
 import "../../chunks/pk-dropdown-item-CFVmHK5T.js";
-import "../../chunks/pk-dropdown-menu-BUjBN1BO.js";
+import "../../chunks/pk-dropdown-menu-F6Zqx8E2.js";
 import "../../chunks/pk-lightswitch-fcd-7rjU.js";
 import "../../chunks/pk-option-BbLHsIYq.js";
-import "../../chunks/pk-select-TP4iye9t.js";
-import "../../chunks/pk-date-picker-BHOj8USX.js";
-import "../../chunks/pk-combobox-F2pTFgdm.js";
-import "../../chunks/pk-time-picker-DzeQODt7.js";
+import "../../chunks/pk-select-B_cyQDwF.js";
+import "../../chunks/pk-date-picker-B8_JxFtS.js";
+import "../../chunks/pk-combobox-0r5tv7tA.js";
+import "../../chunks/pk-time-picker-MxBCMpR3.js";
 //#region src/components/editable-table/editable-table-dnd.ts
 /**
 * Table-native pointer drag for `<pk-editable-table>` rows.
@@ -960,6 +960,10 @@ var PkEditableTable = class PkEditableTable extends PkFormAssociatedElement {
 			this.dndController.destroy();
 			this.dndRowSignature = "";
 		}
+	}
+	connectedCallback() {
+		super.connectedCallback();
+		if (this.hasUpdated) this.scheduleDndHydration();
 	}
 	disconnectedCallback() {
 		this.cancelDndHydration();

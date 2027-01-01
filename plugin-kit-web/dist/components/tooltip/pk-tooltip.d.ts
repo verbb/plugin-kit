@@ -38,6 +38,7 @@ export declare class PkTooltip extends PkElement {
     private readonly tooltipId;
     private showGeneration;
     private exitGeneration;
+    connectedCallback(): void;
     disconnectedCallback(): void;
     updated(changed: PropertyValues): void;
     firstUpdated(): void;

@@ -70,6 +70,7 @@ export declare class PkEditableTable extends PkFormAssociatedElement {
     firstUpdated(changed: PropertyValues): void;
     protected shouldUpdate(changed: PropertyValues): boolean;
     updated(changed: PropertyValues): void;
+    connectedCallback(): void;
     disconnectedCallback(): void;
     /** Serialized rows, used for form submission and required validation (empty when no rows). */
     get value(): string;

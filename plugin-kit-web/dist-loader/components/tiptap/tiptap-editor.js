@@ -1,21 +1,22 @@
-import { n as uniqueId } from "../../chunks/pk-a11y-CreNMUmx.js";
+import { t as getCraftHost } from "../../chunks/craftHost-aruM3MiC.js";
+import { n as uniqueId } from "../../chunks/pk-a11y-HKDreArT.js";
 import { _ as i, c as r, d as o, g as b, l as n, m as A, s as e, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
 import { c as __decorate, i as PkFormAssociatedElement, n as formControlStyles } from "../../chunks/pk-base-BcA0-_NA.js";
 import { $ as subscript, A as h1, C as code, D as fileDashedLine, F as h6, G as minus, H as listOl, I as heading, K as paragraph, L as highlighter, M as h3, N as h4, P as h5, Q as strikethrough, U as listUl, V as link, Y as quoteRight, Z as smallCaps, d as bracketsCurly, et as superscript, i as alignRight, it as underline, j as h2, m as chevronDown, n as alignJustify, nt as textSlash, o as arrowRotateLeft, r as alignLeft, rt as triangleExclamation, s as arrowRotateRight, t as alignCenter, tt as table, u as bold, z as italic } from "../../chunks/icons-DwCpnq8R.js";
 import { n as renderIconHtml } from "../../chunks/render-C-pfUipf.js";
-import "../../chunks/pk-field-Ckeap5WA.js";
+import "../../chunks/pk-field-DXKvzKAU.js";
 import "../../chunks/pk-button-CRtPpP2y.js";
 import { t as MirrorValidator } from "../../chunks/mirror-validator-BkZlEv1Z.js";
 import "../../chunks/pk-checkbox-Cymzb5nA.js";
-import "../../chunks/pk-tooltip-BO5rwV15.js";
-import "../../chunks/pk-input-gtVM-s7-.js";
+import "../../chunks/pk-tooltip-pS_Tmdr3.js";
+import "../../chunks/pk-input-BjciFEEZ.js";
 import { A as Editor, N as getMarkRange, P as posToDOMRect } from "../../chunks/tiptap-8eb-VekZ.js";
-import { a as refreshVariableTagPresentation, i as createVariableTagDomNodeView, l as getRegisteredTiptapToolbarControl, o as resolveTiptapTextStyleToolbarConfig, r as tiptapProseMirrorStyles, s as createTiptapExtensions, u as isRegisteredTiptapToolbarControl } from "../../chunks/tiptap.styles-Bcw5t6hh.js";
+import { a as refreshVariableTagPresentation, i as createVariableTagDomNodeView, l as getRegisteredTiptapToolbarControl, o as resolveTiptapTextStyleToolbarConfig, r as tiptapProseMirrorStyles, s as createTiptapExtensions, u as isRegisteredTiptapToolbarControl } from "../../chunks/tiptap.styles-Bc72ruRZ.js";
 import { n as normalizeContentArray, r as valueToContent, t as getFatalTiptapContentError } from "../../chunks/editor-CS16rBkM.js";
-import "../../chunks/pk-dialog-DEe8i_41.js";
+import "../../chunks/pk-dialog-BtbM1f71.js";
 import "../../chunks/pk-dropdown-item-CFVmHK5T.js";
 import "../../chunks/pk-dropdown-label-BbDgL-FV.js";
-import "../../chunks/pk-dropdown-menu-BUjBN1BO.js";
+import "../../chunks/pk-dropdown-menu-F6Zqx8E2.js";
 import "../dropdown-menu/dropdown-separator.js";
 //#region ../plugin-kit-tiptap-core/dist/links/craft-element.js
 function isLinkOptionsArray(value) {
@@ -665,7 +666,7 @@ var TiptapEditorHost = class {
 //#region src/components/tiptap/tiptap-utils.ts
 function createCraftElementSelectorHost() {
 	return { openElementSelector: (elementType, options) => {
-		const craft = window.Craft;
+		const craft = getCraftHost();
 		if (!craft?.createElementSelectorModal) throw new Error("Craft element selector is not available in this environment.");
 		craft.createElementSelectorModal(elementType, options);
 	} };

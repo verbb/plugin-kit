@@ -18,6 +18,7 @@ export declare class PkTiptapContent extends PkElement {
      * Falls back to `variableTransformerRegistry` when it returns nothing.
      */
     variableTransformerLabel: PkVariableTransformerLabelResolver | null;
+    connectedCallback(): void;
     disconnectedCallback(): void;
     updated(changed: PropertyValues): void;
     firstUpdated(): void;

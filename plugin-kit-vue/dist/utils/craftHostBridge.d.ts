@@ -11,7 +11,7 @@ declare global {
         Craft?: CraftApi;
     }
 }
-/** Wire package host utilities to `window.Craft` in the Craft control panel. */
+/** Wire package host utilities to Craft in the control panel. */
 export declare const createCraftHostBridge: () => Partial<PluginKitHostBridge>;
 export {};
 //# sourceMappingURL=craftHostBridge.d.ts.map

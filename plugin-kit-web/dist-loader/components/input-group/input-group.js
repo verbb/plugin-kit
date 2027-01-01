@@ -163,6 +163,13 @@ var PkInputGroup = class PkInputGroup extends PkElement {
 	static {
 		this.styles = pkInputGroupStyles;
 	}
+	connectedCallback() {
+		super.connectedCallback();
+		if (this.hasUpdated) {
+			this.connectAriaMirror();
+			this.connectControlStateObserver();
+		}
+	}
 	disconnectedCallback() {
 		this.hostAriaMirror?.disconnect();
 		this.hostAriaMirror = void 0;

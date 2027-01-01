@@ -1,9 +1,11 @@
+import { getCraftHost } from "@verbb/plugin-kit-core";
 //#region src/utils/craftHostBridge.ts
 var getCraft = () => {
-	if (!window.Craft) throw new Error("Craft host bridge is unavailable because window.Craft is not defined.");
-	return window.Craft;
+	const craft = getCraftHost();
+	if (!craft) throw new Error("Craft host bridge is unavailable because window.Craft is not defined.");
+	return craft;
 };
-/** Wire package host utilities to `window.Craft` in the Craft control panel. */
+/** Wire package host utilities to Craft in the control panel. */
 var createCraftHostBridge = () => {
 	return {
 		request: (method, action, requestConfig = {}) => {

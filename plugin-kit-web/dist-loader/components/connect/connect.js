@@ -4,8 +4,8 @@ import "../../chunks/pk-button-CRtPpP2y.js";
 import "../../chunks/pk-icon-DHUCTfZa.js";
 import "../../chunks/pk-state-panel-VRLxDg9p.js";
 import "../../chunks/pk-status-C9_yp-mq.js";
-import "../../chunks/pk-dialog-DEe8i_41.js";
-import { a as sendCpConnectRequest, c as watchCpFormDirty, i as resolveConnectError, n as buildConnectPayload, o as serializeCpForm, r as escapeCpHtml, t as pkConnectStyles } from "../../chunks/pk-connect.styles-PODcoUIK.js";
+import "../../chunks/pk-dialog-BtbM1f71.js";
+import { a as sendCpConnectRequest, c as watchCpFormDirty, i as resolveConnectError, n as buildConnectPayload, o as serializeCpForm, r as escapeCpHtml, t as pkConnectStyles } from "../../chunks/pk-connect.styles-B6Ahe456.js";
 //#region src/components/connect/pk-connect.ts
 var pkStatusForState = (status) => {
 	if (status === "connected") return "on";

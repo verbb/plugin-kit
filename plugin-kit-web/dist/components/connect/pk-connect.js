@@ -4,7 +4,7 @@ import "../../chunks/pk-button-D_M3YLnt.js";
 import "../../chunks/pk-status-BFquVYqh.js";
 import "../icon/pk-icon.js";
 import "../../chunks/pk-state-panel-cNYYtD_p.js";
-import "../../chunks/pk-dialog-C2He2JSl.js";
+import "../../chunks/pk-dialog--tmN1Xh3.js";
 import { t as pkConnectStyles } from "../../chunks/pk-connect.styles-oKhxa_m2.js";
 import { LitElement, html, nothing } from "lit";
 import { buildConnectPayload, escapeCpHtml, resolveConnectError, sendCpConnectRequest, serializeCpForm, watchCpFormDirty } from "@verbb/plugin-kit-core";

@@ -46,6 +46,7 @@ export declare class PkTiptapInput extends PkFormAssociatedElement {
     protected syncFormValue(): void;
     protected resetToDefaultValue(): void;
     protected restoreFormState(state: string | File | FormData | null): void;
+    connectedCallback(): void;
     disconnectedCallback(): void;
     updated(changed: PropertyValues): void;
     firstUpdated(): void;

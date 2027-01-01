@@ -1,2 +1,2 @@
-import { t as PkTooltip } from "../../chunks/pk-tooltip-Bgbv_xUI.js";
+import { t as PkTooltip } from "../../chunks/pk-tooltip-CpTnY2rJ.js";
 export { PkTooltip };

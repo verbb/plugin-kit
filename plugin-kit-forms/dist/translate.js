@@ -1,3 +1,4 @@
+import { getCraftHost } from "@verbb/plugin-kit-core/host";
 //#region src/translate.ts
 var translationCategory = "plugin-handle";
 var translateFn;
@@ -9,11 +10,7 @@ var setTranslateFunction = (fn) => {
 };
 var translate = (message, params) => {
 	if (translateFn) return translateFn(translationCategory, message, params);
-	if (typeof window !== "undefined") {
-		const craft = window.Craft;
-		if (craft?.t) return craft.t(translationCategory, message, params);
-	}
-	return message;
+	return getCraftHost()?.t?.(translationCategory, message, params) ?? message;
 };
 //#endregion
 export { setTranslateFunction, setTranslationCategory, translate };

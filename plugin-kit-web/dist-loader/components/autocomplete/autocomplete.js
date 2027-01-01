@@ -1,5 +1,5 @@
 import "../../chunks/pk-popup-DGFpK3Zl.js";
-import { h as unregisterDismissible, m as registerDismissible, n as uniqueId, p as isTopDismissible, s as scrollIntoView, t as LiveRegion } from "../../chunks/pk-a11y-CreNMUmx.js";
+import { g as unregisterDismissible, h as registerDismissible, m as isTopDismissible, n as uniqueId, s as scrollIntoView, t as LiveRegion } from "../../chunks/pk-a11y-HKDreArT.js";
 import { _ as i, c as r, d as o, g as b, l as n, m as A, o as e, s as e$1, u as customElement } from "../../chunks/lit-CF2z8Mxl.js";
 import { c as __decorate, i as PkFormAssociatedElement, s as iconStyles } from "../../chunks/pk-base-BcA0-_NA.js";
 import { at as xmark } from "../../chunks/icons-DwCpnq8R.js";
