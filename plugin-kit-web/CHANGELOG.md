@@ -4,6 +4,7 @@
 
 ### Fixed
 - Fixed row dragging in `pk-editable-table`, and editing in `pk-code-editor`, `pk-tiptap-input`, `pk-tiptap-content`, `pk-input-group` and `pk-tooltip`, not working after the element was moved in the page.
+- Fixed Escape closing a `pk-dialog` along with a browser modal opened above it, such as Craft 6's element picker, and the modal not scrolling.
 
 ## 2.6.4 - 2027-01-01
 

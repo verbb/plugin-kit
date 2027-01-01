@@ -19,6 +19,7 @@
  * (Craft fixed tip bars ignore body padding and jump).
  */
 
+import { isFromModalAbove } from '../utils/modal-above.js';
 import { getOffset } from './offset.js';
 
 const locks = new Set<HTMLElement>();
@@ -51,7 +52,7 @@ function allowsScrolling(event: Event): boolean {
             return true;
         }
     }
-    return false;
+    return [...locks].every((lock) => isFromModalAbove(event, lock));
 }
 
 function isEditableTarget(target: EventTarget | null): boolean {

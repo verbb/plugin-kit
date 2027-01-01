@@ -25,6 +25,7 @@ import { animateWithClass } from '../../utils/animate-with-class.js';
 import type { PkDropdownMenu } from '../dropdown-menu/pk-dropdown-menu.js';
 import { observeCraftHostModal, type CraftHostModalObserver } from '../../utils/craft-host-modal.js';
 import { deepActiveElement, rememberFocus, type FocusMemory } from '../../utils/focus-memory.js';
+import { isFromModalAbove } from '../../utils/modal-above.js';
 import { pkDialogStyles } from './pk-dialog.styles.js';
 
 const CLOSE_ICON = renderIconHtml(xmark);
@@ -167,6 +168,14 @@ export class PkDialog extends PkElement {
         this.pressBelowOverlay = isTopDismissible(this) ? null : event;
     };
 
+    /** The latest Escape that belongs to a modal above this dialog, such as Craft 6's element picker. */
+    private escapeAbove: Event | null = null;
+
+    // That modal closes before the key reaches the document, so look for it on the window first.
+    private handleWindowKeyDown = (event: KeyboardEvent): void => {
+        this.escapeAbove = event.key === 'Escape' && isFromModalAbove(event, this) ? event : null;
+    };
+
     /**
      * Whether a key was pressed in an open menu inside this dialog. The menu closes itself. It can come from another
      * plugin's older copy of Plugin Kit, which keeps a stack of its own, so `isTopDismissible()` doesn't know about it.
@@ -180,6 +189,10 @@ export class PkDialog extends PkElement {
     private handleDocumentKeyDown = (event: KeyboardEvent): void => {
         // Craft modal owns Escape while we have yielded the top layer.
         if (this.yieldingToHostModal) {
+            return;
+        }
+
+        if (event === this.escapeAbove) {
             return;
         }
 
@@ -582,6 +595,7 @@ export class PkDialog extends PkElement {
 
     private addOpenListeners(): void {
         document.addEventListener('keydown', this.handleDocumentKeyDown);
+        window.addEventListener('keydown', this.handleWindowKeyDown, true);
         window.addEventListener('pointerdown', this.handleWindowPointerDown, true);
         registerDismissible(this);
         this.hostModalObserver?.disconnect();
@@ -590,8 +604,10 @@ export class PkDialog extends PkElement {
 
     private removeOpenListeners(): void {
         document.removeEventListener('keydown', this.handleDocumentKeyDown);
+        window.removeEventListener('keydown', this.handleWindowKeyDown, true);
         window.removeEventListener('pointerdown', this.handleWindowPointerDown, true);
         this.pressBelowOverlay = null;
+        this.escapeAbove = null;
         unregisterDismissible(this);
         this.hostModalObserver?.disconnect();
         this.hostModalObserver = null;
