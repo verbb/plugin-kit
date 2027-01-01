@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.6.4 - 2027-01-01
+
 ### Fixed
 - Fixed the first arrow key in `pk-autocomplete` choosing the second option and closing the list. Up and Down now move through the options, and Enter chooses one.
 - Fixed Space, Left, Right, Home and End in `pk-autocomplete` choosing an option instead of editing the text.
