@@ -274,6 +274,15 @@ export class PkEditableTable extends PkFormAssociatedElement {
         }
     }
 
+    override connectedCallback(): void {
+        super.connectedCallback();
+
+        // Moving this element disconnects and reconnects it, and it only updates for the first time once.
+        if (this.hasUpdated) {
+            this.scheduleDndHydration();
+        }
+    }
+
     override disconnectedCallback(): void {
         this.cancelDndHydration();
         this.dndController.destroy();

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Fixed
+- Fixed row dragging in `pk-editable-table`, and editing in `pk-code-editor`, `pk-tiptap-input`, `pk-tiptap-content`, `pk-input-group` and `pk-tooltip`, not working after the element was moved in the page.
+
 ## 2.6.4 - 2027-01-01
 
 ### Fixed

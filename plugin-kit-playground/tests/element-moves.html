@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Components keep working after they're moved</title>
+</head>
+<body>
+    <div id="first"></div>
+    <div id="second"></div>
+    <script type="module">
+        import '@verbb/plugin-kit-web/components/button/pk-button.js';
+        import '@verbb/plugin-kit-web/components/code-editor/pk-code-editor.js';
+        import '@verbb/plugin-kit-web/components/editable-table/pk-editable-table.js';
+        import '@verbb/plugin-kit-web/components/input-group/pk-input-group.js';
+        import '@verbb/plugin-kit-web/components/input-group/pk-input-group-input.js';
+        import '@verbb/plugin-kit-web/components/tiptap/pk-tiptap-content.js';
+        import '@verbb/plugin-kit-web/components/tiptap/pk-tiptap-input.js';
+        import '@verbb/plugin-kit-web/components/tooltip/pk-tooltip.js';
+
+        const block = document.createElement('div');
+        block.id = 'block';
+        block.innerHTML = `
+            <pk-editable-table style="display:block;width:720px"></pk-editable-table>
+            <pk-code-editor value="one"></pk-code-editor>
+            <pk-tiptap-input value="one"></pk-tiptap-input>
+            <pk-tiptap-content value='[{"type":"paragraph","content":[{"type":"text","text":"Shown text"}]}]'></pk-tiptap-content>
+            <pk-input-group><pk-input-group-input></pk-input-group-input></pk-input-group>
+            <pk-tooltip content="Helpful"><button slot="trigger">Hover</button></pk-tooltip>
+        `;
+        const table = block.querySelector('pk-editable-table');
+        table.columns = [{ name: 'label', label: 'Label', type: 'text' }];
+        table.rows = ['One', 'Two', 'Three'].map((label, index) => ({ _id: `row${index}`, label }));
+        document.querySelector('#first').append(block);
+
+        window.move = () => document.querySelector('#second').append(block);
+        document.body.dataset.ready = 'true';
+    </script>
+</body>
+</html>

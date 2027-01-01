@@ -57,6 +57,15 @@ export class PkTiptapContent extends PkElement {
     @property({ attribute: false })
     variableTransformerLabel: PkVariableTransformerLabelResolver | null = null;
 
+    override connectedCallback(): void {
+        super.connectedCallback();
+
+        // Moving this element disconnects and reconnects it, and it only updates for the first time once.
+        if (this.hasUpdated) {
+            this.mountEditor();
+        }
+    }
+
     override disconnectedCallback(): void {
         this.editor?.destroy();
         this.editor = null;

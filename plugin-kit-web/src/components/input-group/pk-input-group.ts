@@ -45,6 +45,16 @@ export class PkInputGroup extends PkElement {
     /** Watch slotted control `invalid` / `disabled` / `aria-invalid` for host state attributes. */
     private controlStateObserver?: MutationObserver;
 
+    override connectedCallback(): void {
+        super.connectedCallback();
+
+        // Moving this element disconnects and reconnects it, and it only updates for the first time once.
+        if (this.hasUpdated) {
+            this.connectAriaMirror();
+            this.connectControlStateObserver();
+        }
+    }
+
     override disconnectedCallback(): void {
         this.hostAriaMirror?.disconnect();
         this.hostAriaMirror = undefined;

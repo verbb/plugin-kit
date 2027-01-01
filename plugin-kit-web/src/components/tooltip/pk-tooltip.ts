@@ -85,6 +85,15 @@ export class PkTooltip extends PkElement {
     private showGeneration = 0;
     private exitGeneration = 0;
 
+    override connectedCallback(): void {
+        super.connectedCallback();
+
+        // Moving this element disconnects and reconnects it, and it only updates for the first time once.
+        if (this.hasUpdated) {
+            this.popupElement.addEventListener('pk-reposition', this.syncPlacementAnimation);
+        }
+    }
+
     override disconnectedCallback(): void {
         this.popupElement?.removeEventListener('pk-reposition', this.syncPlacementAnimation);
         this.clearTimers();

@@ -42,7 +42,8 @@
         "test:element-select": "node scripts/test-element-select.mjs",
         "test:avatar": "node scripts/test-avatar.mjs",
         "test:charts": "node scripts/test-charts.mjs",
-        "test:fouce": "node scripts/test-fouce.mjs"
+        "test:fouce": "node scripts/test-fouce.mjs",
+        "test:element-moves": "node scripts/test-element-moves.mjs"
     },
     "dependencies": {
         "@verbb/plugin-kit-react": "*",
