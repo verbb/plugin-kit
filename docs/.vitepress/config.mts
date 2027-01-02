@@ -429,6 +429,10 @@ export default defineConfig({
                     replacement: `${fileURLToPath(new URL('../../plugin-kit-web/src/styles/overlay-content.css', import.meta.url))}$1`,
                 },
                 {
+                    find: /^@verbb\/plugin-kit-web\/styles\/timeline\.css(\?.*)?$/,
+                    replacement: `${fileURLToPath(new URL('../../plugin-kit-web/src/styles/timeline.css', import.meta.url))}$1`,
+                },
+                {
                     find: /^@verbb\/plugin-kit-web\/plugin-kit\.css(\?.*)?$/,
                     replacement: `${fileURLToPath(new URL('../../plugin-kit-web/src/styles/plugin-kit.css', import.meta.url))}$1`,
                 },
@@ -516,6 +520,7 @@ export default defineConfig({
                     text: 'Guides',
                     items: [
                         { text: 'Craft 6', link: '/web/guides/craft-6' },
+                        { text: 'Timelines', link: '/web/guides/timelines' },
                         { text: 'Extending TipTap', link: '/web/guides/tiptap-extensibility' },
                     ],
                 },

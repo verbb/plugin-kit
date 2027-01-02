@@ -47,6 +47,10 @@ const STATIC_EXPORTS = {
         style: './dist/styles/overlay-content.css',
         default: './dist/styles/overlay-content.css',
     },
+    './styles/timeline.css': {
+        style: './dist/styles/timeline.css',
+        default: './dist/styles/timeline.css',
+    },
     './styles/connect/pk-connect.css': {
         style: './dist/styles/connect/pk-connect.css',
         default: './dist/styles/connect/pk-connect.css',

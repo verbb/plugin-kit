@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Added
+- Added `@verbb/plugin-kit-web/styles/timeline.css`, with `pk-timeline` classes for a list of events rendered on the server, such as a record's history.
+
 ## 2.7.0 - 2027-01-01
 
 ### Added

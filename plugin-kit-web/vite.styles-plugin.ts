@@ -14,9 +14,11 @@ export const emitPluginKitStyles = (outDir: string) => ({
         const dist = path.resolve(outDir);
         const tokensSrc = path.resolve(__dirname, 'src/tokens/tokens.css');
         const overlaySrc = path.resolve(__dirname, 'src/styles/overlay-content.css');
+        const timelineSrc = path.resolve(__dirname, 'src/styles/timeline.css');
         const connectSrc = path.resolve(__dirname, 'src/styles/connect/pk-connect.css');
         const tokensCss = await fs.readFile(tokensSrc, 'utf8');
         const overlayCss = await fs.readFile(overlaySrc, 'utf8');
+        const timelineCss = await fs.readFile(timelineSrc, 'utf8');
         const connectCss = await fs.readFile(connectSrc, 'utf8');
         const fouceCss = generateFouceCss();
 
@@ -31,6 +33,9 @@ export const emitPluginKitStyles = (outDir: string) => ({
         const overlayDest = path.join(dist, 'styles/overlay-content.css');
         await fs.mkdir(path.dirname(overlayDest), { recursive: true });
         await fs.writeFile(overlayDest, overlayCss, 'utf8');
+
+        // For markup the server renders. Left out of `plugin-kit.css`, because few screens have a timeline.
+        await fs.writeFile(path.join(dist, 'styles/timeline.css'), timelineCss, 'utf8');
 
         const connectDest = path.join(dist, 'styles/connect/pk-connect.css');
         await fs.mkdir(path.dirname(connectDest), { recursive: true });
