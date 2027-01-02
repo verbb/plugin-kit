@@ -1,0 +1,98 @@
+/**
+ * A list of events down a line, such as a record's history. Light DOM classes for markup the server renders, so it
+ * isn't a component and isn't part of `plugin-kit.css`. It needs the tokens.
+ */
+.pk-timeline {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pk-timeline__item {
+    --_tone: var(--pk-color-gray-600);
+    --_fill: var(--pk-color-gray-100);
+
+    position: relative;
+    display: grid;
+    /* The date's column only exists when an item has one, so there's no empty gap without it. */
+    grid-template-columns: 28px minmax(0, 1fr);
+    grid-auto-columns: auto;
+    grid-auto-flow: column;
+    column-gap: 12px;
+    margin: 0;
+    padding-block: 0 18px;
+}
+
+.pk-timeline__item:last-child {
+    padding-block-end: 0;
+}
+
+/* The line to the next item. */
+.pk-timeline__item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    inset-block: 32px 4px;
+    inset-inline-start: 13px;
+    width: 2px;
+    background-color: var(--pk-color-gray-100);
+}
+
+/* Done or allowed. */
+.pk-timeline__item--teal { --_tone: var(--pk-color-teal-700); --_fill: var(--pk-color-teal-50); }
+/* Created or edited. */
+.pk-timeline__item--blue { --_tone: var(--pk-color-blue-600); --_fill: var(--pk-color-blue-50); }
+/* Waiting or paused. */
+.pk-timeline__item--amber { --_tone: var(--pk-color-amber-700); --_fill: var(--pk-color-orange-50); }
+/* Removed or refused. */
+.pk-timeline__item--red { --_tone: var(--pk-color-red-700); --_fill: var(--pk-color-red-50); }
+/* Spam. */
+.pk-timeline__item--violet { --_tone: var(--pk-color-violet-600); --_fill: var(--pk-color-violet-50); }
+/* Someone's note. */
+.pk-timeline__item--yellow { --_tone: var(--pk-color-yellow-750); --_fill: var(--pk-color-yellow-100); }
+
+.pk-timeline__icon {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    color: var(--_tone);
+    background-color: var(--_fill);
+    /* A faint ring in the icon's own colour, so the soft fill doesn't disappear on white. */
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--_tone) 22%, transparent);
+}
+
+.pk-timeline__icon svg {
+    display: block;
+    width: 13px;
+    height: 13px;
+    fill: currentColor;
+}
+
+/* Lines the first line of text up with the middle of the icon. */
+.pk-timeline__body,
+.pk-timeline__date {
+    padding-block-start: 4px;
+    line-height: 20px;
+}
+
+.pk-timeline__body {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.pk-timeline__title,
+.pk-timeline__details {
+    margin: 0;
+}
+
+.pk-timeline__details,
+.pk-timeline__date {
+    color: var(--pk-color-gray-600);
+    font-size: var(--pk-font-size-sm);
+}
+
+.pk-timeline__date {
+    white-space: nowrap;
+}
